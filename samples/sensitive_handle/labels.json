@@ -1,0 +1,140 @@
+{
+  "9765bf6f-54d0-4eba-a130-6cc712ed0ac6": {
+    "H01": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized sensitive Registry handle-request investigation scenario",
+      "rationale": "Unauthorized actor requests LSA query access; grant and use are unverified."
+    },
+    "H02": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized sensitive Registry handle-request investigation scenario",
+      "rationale": "Unauthorized SAM request with supplied failure audit keyword; actual grant/use not inferred."
+    },
+    "H03": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized sensitive Registry handle-request investigation scenario",
+      "rationale": "Unauthorized SECURITY handle request; optional process/actor data absent."
+    },
+    "H04": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized sensitive Registry handle-request investigation scenario",
+      "rationale": "Change record explicitly approves backup software requesting SAM access."
+    },
+    "H05": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized sensitive Registry handle-request investigation scenario",
+      "rationale": "Change record explicitly approves security audit requests to LSA."
+    },
+    "H06": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized sensitive Registry handle-request investigation scenario",
+      "rationale": "Change record explicitly approves endpoint scanner requests to SECURITY."
+    },
+    "H07": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized sensitive Registry handle-request investigation scenario",
+      "rationale": "Authorized environment-key request outside declared trees."
+    },
+    "H08": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized sensitive Registry handle-request investigation scenario",
+      "rationale": "Injected File-type negative control; query bit is Registry-specific only with Key type."
+    },
+    "H09": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized sensitive Registry handle-request investigation scenario",
+      "rationale": "Injected mask control without query-value bit; no unauthorized query request in scenario."
+    },
+    "H10": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized sensitive Registry handle-request investigation scenario",
+      "rationale": "Authorized LsaBackup near-miss request."
+    },
+    "H11": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized sensitive Registry handle-request investigation scenario",
+      "rationale": "Unauthorized request to another credential-provider configuration tree; scope-limit FN, no assertion secrets exist or request succeeded."
+    },
+    "H12": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized sensitive Registry handle-request investigation scenario",
+      "rationale": "Unauthorized request scenario; target lost, label cannot repair telemetry."
+    },
+    "H13": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized sensitive Registry handle-request investigation scenario",
+      "rationale": "Unauthorized request scenario; access mask damaged, keep UNKNOWN."
+    },
+    "H14": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized sensitive Registry handle-request investigation scenario",
+      "rationale": "Unauthorized request scenario; ObjectType lost, keep UNKNOWN."
+    },
+    "H15": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized sensitive Registry handle-request investigation scenario",
+      "rationale": "Unauthorized request scenario; hive spelling lacks mapping evidence."
+    },
+    "H16": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized sensitive Registry handle-request investigation scenario",
+      "rationale": "Injected empty component in request target, keep UNKNOWN."
+    }
+  },
+  "2e3cda32-932c-4b16-9300-60ae4036991a": {
+    "H20": {
+      "expected_positive": true,
+      "source": "IMAGE-D19",
+      "rationale": "Unchanged PowerShell target."
+    }
+  },
+  "62c1d5e8-b0f1-4b35-a361-d3ba13e5eb84": {
+    "H21": {
+      "expected_positive": true,
+      "source": "IMAGE-D20",
+      "rationale": "Unchanged LSASS target."
+    }
+  },
+  "49e56192-32cf-4e0c-956d-42eb73b1597f": {
+    "H22": {
+      "expected_positive": true,
+      "source": "IMAGE-D21",
+      "rationale": "Unchanged Registry target."
+    }
+  },
+  "904647d2-5e19-40ea-830f-b2c53cf48d4c": {
+    "H23": {
+      "expected_positive": true,
+      "source": "IMAGE-D22",
+      "rationale": "Unchanged Audit target."
+    }
+  },
+  "b6aff1a8-bbe2-49d0-ae99-f399474bd09d": {
+    "H24": {
+      "expected_positive": true,
+      "source": "IMAGE-D01",
+      "rationale": "Scenario defines unauthorized target loading from AppData."
+    }
+  },
+  "693e71bb-9473-4f14-8a09-821bfb90065f": {
+    "H25": {
+      "expected_positive": true,
+      "source": "Independent synthetic scenario specification: unauthorized service/driver lifecycle investigation",
+      "rationale": "Scenario operator creates an unauthorized service configuration key; investigation required."
+    }
+  },
+  "26d91d47-7485-4918-a09b-9cff718c0851": {
+    "H26": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized service binary-configuration scenario specification",
+      "rationale": "Unauthorized actor sets service ImagePath; canonical target needs investigation, without proving a different old value or execution."
+    }
+  },
+  "1bc8cc83-12ec-4463-87f1-e958f2730259": {
+    "H27": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized sensitive Registry query investigation scenario",
+      "rationale": "Unauthorized actor uses query-value access on LSA; investigate, without claiming recovered secrets."
+    }
+  }
+}

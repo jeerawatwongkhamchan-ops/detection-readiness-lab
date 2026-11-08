@@ -1,0 +1,19 @@
+title: Console Ready - Detlab
+id: 9d283f45-9337-5b9a-aee1-55d537a8d14f
+status: experimental
+description: Narrow lifecycle/listener visibility, not malicious intent or authorization
+  proof.
+author: Detection Readiness Lab
+logsource:
+  product: windows
+  category: console_ready
+  service: detlab_final
+detection:
+  selection_channel:
+    Channel|equals: Microsoft-Windows-PowerShell/Operational
+  selection_message:
+    Message|equals: PowerShell console is ready for user input
+  condition: selection_channel and selection_message
+falsepositives:
+- Ordinary approved lifecycle, diagnostic or listener activity
+level: low

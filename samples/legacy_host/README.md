@@ -1,0 +1,2 @@
+# Legacy host context fixtures
+40 synthetic records. E01–03 unauthorized host-startup context (fragment2/2 does not require body reassembly), E04–06 approved automation FPs, E07–10 controls, E11 Core scopeFN, E12–16 missing/ambiguous/localized/fragment-invalid UNKNOWN, E17/E19 other source/type, E18 string source, E20–40 old21 controls. TP3/TN4/FP3/FN1 only11scored,6UNKNOWN excluded. Curated fixture not production accuracy. Message authenticity unverified; no actual process or body execution.

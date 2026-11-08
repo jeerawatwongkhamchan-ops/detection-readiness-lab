@@ -1,0 +1,147 @@
+{
+  "5b87dd1e-03d4-4a2c-8175-641d0ce3d30a": {
+    "M01": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized network-client construction investigation scenario",
+      "rationale": "Unauthorized operator records New-Object WebClient invocation and type binding; no successful creation or download inferred."
+    },
+    "M02": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized network-client construction investigation scenario",
+      "rationale": "Unauthorized case-varied WebClient construction scenario."
+    },
+    "M03": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized network-client construction investigation scenario",
+      "rationale": "Unauthorized WebClient invocation with optional ContextInfo absent; do not invent user identity."
+    },
+    "M04": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized network-client construction investigation scenario",
+      "rationale": "Change record explicitly approves network healthcheck automation constructing WebClient."
+    },
+    "M05": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized network-client construction investigation scenario",
+      "rationale": "Change record explicitly approves updater automation constructing WebClient."
+    },
+    "M06": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized network-client construction investigation scenario",
+      "rationale": "Change record explicitly approves developer tests constructing WebClient."
+    },
+    "M07": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized network-client construction investigation scenario",
+      "rationale": "Authorized different New-Object type outside network-client target."
+    },
+    "M08": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized network-client construction investigation scenario",
+      "rationale": "Authorized output text mentioning WebClient; not construction evidence."
+    },
+    "M09": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized network-client construction investigation scenario",
+      "rationale": "Authorized unrelated cmdlet invocation."
+    },
+    "M10": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized network-client construction investigation scenario",
+      "rationale": "Injected type-name near-miss control, not a real .NET object-creation success claim."
+    },
+    "M11": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized network-client construction investigation scenario",
+      "rationale": "Unauthorized different network-client construction needs broader review; scope-limit FN for HttpClient, without claiming any download."
+    },
+    "M12": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized network-client construction investigation scenario",
+      "rationale": "Unauthorized scenario with Payload lost; label cannot fill telemetry."
+    },
+    "M13": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized network-client construction investigation scenario",
+      "rationale": "Injected damaged Payload field, retain UNKNOWN."
+    },
+    "M14": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized network-client construction investigation scenario",
+      "rationale": "Multiple invocations require richer parser; do not associate type across command sections."
+    },
+    "M15": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized network-client construction investigation scenario",
+      "rationale": "Injected cross-command binding control; keep UNKNOWN."
+    },
+    "M16": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized network-client construction investigation scenario",
+      "rationale": "Missing TypeName binding means UNKNOWN, not a negative."
+    }
+  },
+  "2e3cda32-932c-4b16-9300-60ae4036991a": {
+    "M20": {
+      "expected_positive": true,
+      "source": "IMAGE-D19",
+      "rationale": "Unchanged PowerShell target."
+    }
+  },
+  "62c1d5e8-b0f1-4b35-a361-d3ba13e5eb84": {
+    "M21": {
+      "expected_positive": true,
+      "source": "IMAGE-D20",
+      "rationale": "Unchanged LSASS target."
+    }
+  },
+  "49e56192-32cf-4e0c-956d-42eb73b1597f": {
+    "M22": {
+      "expected_positive": true,
+      "source": "IMAGE-D21",
+      "rationale": "Unchanged Registry target."
+    }
+  },
+  "904647d2-5e19-40ea-830f-b2c53cf48d4c": {
+    "M23": {
+      "expected_positive": true,
+      "source": "IMAGE-D22",
+      "rationale": "Unchanged Audit target."
+    }
+  },
+  "b6aff1a8-bbe2-49d0-ae99-f399474bd09d": {
+    "M24": {
+      "expected_positive": true,
+      "source": "IMAGE-D01",
+      "rationale": "Scenario defines unauthorized target loading from AppData."
+    }
+  },
+  "693e71bb-9473-4f14-8a09-821bfb90065f": {
+    "M25": {
+      "expected_positive": true,
+      "source": "Independent synthetic scenario specification: unauthorized service/driver lifecycle investigation",
+      "rationale": "Scenario operator creates an unauthorized service configuration key; investigation required."
+    }
+  },
+  "26d91d47-7485-4918-a09b-9cff718c0851": {
+    "M26": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized service binary-configuration scenario specification",
+      "rationale": "Unauthorized actor sets service ImagePath; canonical target needs investigation, without proving a different old value or execution."
+    }
+  },
+  "1bc8cc83-12ec-4463-87f1-e958f2730259": {
+    "M27": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized sensitive Registry query investigation scenario",
+      "rationale": "Unauthorized actor uses query-value access on LSA; investigate, without claiming recovered secrets."
+    }
+  },
+  "9765bf6f-54d0-4eba-a130-6cc712ed0ac6": {
+    "M28": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized sensitive Registry handle-request investigation scenario",
+      "rationale": "Unauthorized actor requests LSA query access; grant and use are unverified."
+    }
+  }
+}

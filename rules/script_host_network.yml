@@ -1,0 +1,22 @@
+title: Locally Initiated Script Host Network Activity - Detlab
+id: e94441cd-55ea-4b8a-b8f8-8aefc66369ea
+status: experimental
+description: Low severity visibility into recorded script-host network activity initiated locally, including internal and loopback endpoints; not application success or C2 proof.
+author: Detection Readiness Lab
+references:
+  - https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+logsource:
+  product: windows
+  category: network_script_initiated
+  service: sysmon
+detection:
+  selection_image:
+    Image|script_host: PowerShell/WSH/HTA
+  selection_initiated:
+    Initiated|sysmon_initiated: Local
+  condition: selection_image and selection_initiated
+falsepositives:
+  - Approved administrative health checks or updater scripts
+  - Authorized developer network tests including loopback
+  - Routine internal automation from script hosts
+level: low

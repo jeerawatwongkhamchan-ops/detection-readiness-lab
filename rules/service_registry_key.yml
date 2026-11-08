@@ -1,0 +1,24 @@
+title: Service or Driver Registry Key Created or Deleted - Detlab
+id: 693e71bb-9473-4f14-8a09-821bfb90065f
+status: experimental
+description: Investigate direct service or driver configuration key lifecycle; no installation or execution verdict.
+author: Detection Readiness Lab
+references:
+  - https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+  - https://learn.microsoft.com/en-us/windows-hardware/drivers/install/hklm-system-currentcontrolset-services-registry-tree
+  - https://attack.mitre.org/techniques/T1543/003/
+logsource:
+  product: windows
+  category: registry_service_key
+  service: sysmon
+detection:
+  selection_path:
+    TargetObject|service_root_key: CurrentControlSet
+  selection_action:
+    EventType|registry_key_action: CreateKey/DeleteKey
+  condition: selection_path and selection_action
+falsepositives:
+  - Approved software or service installation and removal
+  - Approved driver deployment, update or repair
+  - Authorized administration and incident response
+level: medium

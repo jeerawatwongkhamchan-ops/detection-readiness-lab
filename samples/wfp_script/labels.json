@@ -1,0 +1,161 @@
+{
+  "6c91e0f7-4503-4bd6-83ae-4c95f08425a5": {
+    "R01": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized outbound script-host WFP permit investigation scenario",
+      "rationale": "Unauthorized PowerShell outbound permit requires investigation; no remote acceptance or transfer claimed."
+    },
+    "R02": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized outbound script-host WFP permit investigation scenario",
+      "rationale": "Unauthorized WSH UDP outbound permit; not a completed TCP-handshake or C2 claim."
+    },
+    "R03": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized outbound script-host WFP permit investigation scenario",
+      "rationale": "Unauthorized recorded script-host outbound permit with optional endpoint data absent."
+    },
+    "R04": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized outbound script-host WFP permit investigation scenario",
+      "rationale": "Change record explicitly approves PowerShell loopback healthcheck."
+    },
+    "R05": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized outbound script-host WFP permit investigation scenario",
+      "rationale": "Change record explicitly approves updater script contacting internal service."
+    },
+    "R06": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized outbound script-host WFP permit investigation scenario",
+      "rationale": "Change record explicitly approves developer outbound network test."
+    },
+    "R07": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized outbound script-host WFP permit investigation scenario",
+      "rationale": "Authorized other system process outside the fixed script-host list."
+    },
+    "R08": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized outbound script-host WFP permit investigation scenario",
+      "rationale": "Authorized inbound event outside outbound scope."
+    },
+    "R09": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized outbound script-host WFP permit investigation scenario",
+      "rationale": "Authorized executable-name near-miss control, not script-host identity proof."
+    },
+    "R10": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized outbound script-host WFP permit investigation scenario",
+      "rationale": "Authorized kernel application label outside selected host list."
+    },
+    "R11": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized outbound script-host WFP permit investigation scenario",
+      "rationale": "Unauthorized outbound activity from a different client outside fixed host list; scope-limit FN without C2 or transfer claim."
+    },
+    "R12": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized outbound script-host WFP permit investigation scenario",
+      "rationale": "Unauthorized scenario but Application lost; label cannot fill telemetry."
+    },
+    "R13": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized outbound script-host WFP permit investigation scenario",
+      "rationale": "Unauthorized scenario but Direction lost; retain UNKNOWN."
+    },
+    "R14": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized outbound script-host WFP permit investigation scenario",
+      "rationale": "Unknown resource token requires mapping; no direction guessed from Message."
+    },
+    "R15": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized outbound script-host WFP permit investigation scenario",
+      "rationale": "Unsupported namespace needs original mapping evidence; no drive inferred."
+    },
+    "R16": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized outbound script-host WFP permit investigation scenario",
+      "rationale": "Injected ambiguous ADS-like Application path; retain UNKNOWN."
+    }
+  },
+  "2e3cda32-932c-4b16-9300-60ae4036991a": {
+    "R20": {
+      "expected_positive": true,
+      "source": "IMAGE-D19",
+      "rationale": "Unchanged PowerShell target."
+    }
+  },
+  "62c1d5e8-b0f1-4b35-a361-d3ba13e5eb84": {
+    "R21": {
+      "expected_positive": true,
+      "source": "IMAGE-D20",
+      "rationale": "Unchanged LSASS target."
+    }
+  },
+  "49e56192-32cf-4e0c-956d-42eb73b1597f": {
+    "R22": {
+      "expected_positive": true,
+      "source": "IMAGE-D21",
+      "rationale": "Unchanged Registry target."
+    }
+  },
+  "904647d2-5e19-40ea-830f-b2c53cf48d4c": {
+    "R23": {
+      "expected_positive": true,
+      "source": "IMAGE-D22",
+      "rationale": "Unchanged Audit target."
+    }
+  },
+  "b6aff1a8-bbe2-49d0-ae99-f399474bd09d": {
+    "R24": {
+      "expected_positive": true,
+      "source": "IMAGE-D01",
+      "rationale": "Scenario defines unauthorized target loading from AppData."
+    }
+  },
+  "693e71bb-9473-4f14-8a09-821bfb90065f": {
+    "R25": {
+      "expected_positive": true,
+      "source": "Independent synthetic scenario specification: unauthorized service/driver lifecycle investigation",
+      "rationale": "Scenario operator creates an unauthorized service configuration key; investigation required."
+    }
+  },
+  "26d91d47-7485-4918-a09b-9cff718c0851": {
+    "R26": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized service binary-configuration scenario specification",
+      "rationale": "Unauthorized actor sets service ImagePath; canonical target needs investigation, without proving a different old value or execution."
+    }
+  },
+  "1bc8cc83-12ec-4463-87f1-e958f2730259": {
+    "R27": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized sensitive Registry query investigation scenario",
+      "rationale": "Unauthorized actor uses query-value access on LSA; investigate, without claiming recovered secrets."
+    }
+  },
+  "9765bf6f-54d0-4eba-a130-6cc712ed0ac6": {
+    "R28": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized sensitive Registry handle-request investigation scenario",
+      "rationale": "Unauthorized actor requests LSA query access; grant and use are unverified."
+    }
+  },
+  "5b87dd1e-03d4-4a2c-8175-641d0ce3d30a": {
+    "R29": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized network-client construction investigation scenario",
+      "rationale": "Unauthorized operator records New-Object WebClient invocation and type binding; no successful creation or download inferred."
+    }
+  },
+  "13423acc-7f70-4010-9e71-e367016dd8c4": {
+    "R30": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized script-host DNS investigation scenario",
+      "rationale": "Unauthorized PowerShell DNS activity requires investigation; no connection or C2 claim."
+    }
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "277504af-0151-5965-83d2-9a23e3b73ee3": {
+    "engine_ready_encoded-TP": {
+      "expected_positive": true,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Independent investigation target"
+    },
+    "engine_ready_encoded-FP": {
+      "expected_positive": false,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Explicitly approved ordinary activity"
+    },
+    "engine_ready_encoded-TN": {
+      "expected_positive": false,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Negative scope control"
+    },
+    "engine_ready_encoded-FN": {
+      "expected_positive": true,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Independent investigation target"
+    }
+  },
+  "e89855de-e5e7-5e93-92db-9b5d7274b464": {
+    "console_start-TP": {
+      "expected_positive": true,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Independent investigation target"
+    },
+    "console_start-FP": {
+      "expected_positive": false,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Explicitly approved ordinary activity"
+    },
+    "console_start-TN": {
+      "expected_positive": false,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Negative scope control"
+    },
+    "console_start-FN": {
+      "expected_positive": true,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Independent investigation target"
+    }
+  },
+  "9d283f45-9337-5b9a-aee1-55d537a8d14f": {
+    "console_ready-TP": {
+      "expected_positive": true,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Independent investigation target"
+    },
+    "console_ready-FP": {
+      "expected_positive": false,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Explicitly approved ordinary activity"
+    },
+    "console_ready-TN": {
+      "expected_positive": false,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Negative scope control"
+    },
+    "console_ready-FN": {
+      "expected_positive": true,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Independent investigation target"
+    }
+  },
+  "e7deeced-15e0-59b7-b019-b6d1a3f9c220": {
+    "powershell_ipc-TP": {
+      "expected_positive": true,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Independent investigation target"
+    },
+    "powershell_ipc-FP": {
+      "expected_positive": false,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Explicitly approved ordinary activity"
+    },
+    "powershell_ipc-TN": {
+      "expected_positive": false,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Negative scope control"
+    },
+    "powershell_ipc-FN": {
+      "expected_positive": true,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Independent investigation target"
+    }
+  },
+  "6675a8ca-b8c1-527f-bfe6-36a23a18c220": {
+    "wmi_provider_start-TP": {
+      "expected_positive": true,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Independent investigation target"
+    },
+    "wmi_provider_start-FP": {
+      "expected_positive": false,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Explicitly approved ordinary activity"
+    },
+    "wmi_provider_start-TN": {
+      "expected_positive": false,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Negative scope control"
+    },
+    "wmi_provider_start-FN": {
+      "expected_positive": true,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Independent investigation target"
+    }
+  },
+  "104c2e2f-4cb4-5215-9d83-ad6e6b6c2bea": {
+    "tcp_wildcard_listen-TP": {
+      "expected_positive": true,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Independent investigation target"
+    },
+    "tcp_wildcard_listen-FP": {
+      "expected_positive": false,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Explicitly approved ordinary activity"
+    },
+    "tcp_wildcard_listen-TN": {
+      "expected_positive": false,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Negative scope control"
+    },
+    "tcp_wildcard_listen-FN": {
+      "expected_positive": true,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Independent investigation target"
+    }
+  }
+}

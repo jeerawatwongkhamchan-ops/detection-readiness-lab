@@ -1,0 +1,15 @@
+# Multi-rule inventory and LSASS implementation contract
+
+User-approved scope: offline summary of all log types, multiple explicitly supported rules and a tested LSASS ProcessAccess rule. Preserve single-rule CLI, prior labels and all legacy comparisons. No payload execution, live ingestion, full Sigma engine or publication is required.
+
+1. Add a process_access profile (Sysmon 10), TargetImage exact basename plus unsigned 32-bit GrantedAccess bitmask. Ship lsass.exe + PROCESS_VM_READ 0x0010. Accept exact integer masks or 0x-prefixed hexadecimal strings, reject booleans/ambiguous/overflow values as UNKNOWN. Missing detection fields still block decisions even when another predicate is false. SourceImage is optional investigation context, not an invented required predicate.
+2. Extract shared report assembly from immutable input snapshots. Add evaluate-pack --rules FILE [FILE ...] --events FILE [--labels FILE] [--output DIR] [--overwrite]. Allow 1–32 distinct rule IDs as of v0.17 (initial limit16). Pack labels are a JSON object keyed by rule ID, then event ID; reject unknown IDs and labels outside the rule's confirmed scope. Existing single-rule labels remain unchanged.
+3. Inventory every source event by typed provider/EventID. Account separately for confirmed covered events, confirmed no-rule events and unknown/invalid source context. Count unique events independently from event-rule evaluations. Route only compatible or possibly applicable unknown-source events to rule detail reports; missing context must not be hidden as a negative.
+4. Build an offline paginated inventory UI using the existing paper/teal report design, explicit labels, keyboard controls and mobile layouts. Include source-type counts, rule summaries, per-rule metric links, search/filter and original evidence for all events. Keep metrics per rule, with N/A for absent truth. Escape embedded JSON and use textContent for dynamic content; no external requests.
+5. Stage child reports under a fresh generation directory, then publish the top-level HTML/JSON pair with the existing safe publication policy. Protect every input and existing destination; never delete old report generations. A failed root publication can leave an unreferenced generation, but existing linked reports remain valid.
+6. Verify failing-then-passing focused tests, full regression suite, CLI invalid-input/export checks and real Chrome/axe/keyboard/mobile/hostile-evidence tests. Run on synthetic independently labeled cases and the 3,362 public lab events without fabricating labels. Add a clean-checkout demo, source provenance, Thai code walkthrough and CI smoke command.
+
+Primary sources: Microsoft Sysmon Event ID 10 documents ProcessAccess and its legitimate diagnostic noise; Microsoft Process Security and Access Rights defines PROCESS_VM_READ = 0x0010. A granted read right does not prove memory was read, credentials were dumped or the action lacked authorization.
+
+https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+https://learn.microsoft.com/en-us/windows/win32/procthread/process-security-and-access-rights

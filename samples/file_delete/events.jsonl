@@ -1,0 +1,10 @@
+{"source": "Microsoft-Windows-Sysmon", "EventID": 23, "TargetFilename": "C:\\Temp\\cleanup.ps1", "Image": "powershell.exe", "event_id": "D01"}
+{"source": "Microsoft-Windows-Sysmon", "EventID": 23, "TargetFilename": "C:\\Temp\\cleanup.ps1", "Image": "powershell.exe", "event_id": "D02"}
+{"source": "Microsoft-Windows-Sysmon", "EventID": 23, "TargetFilename": "C:\\Temp\\cleanup.ps1", "Image": "powershell.exe", "event_id": "D03"}
+{"source": "Microsoft-Windows-Sysmon", "EventID": 23, "TargetFilename": "C:\\Temp\\cleanup.ps1", "Image": "powershell.exe", "event_id": "D04"}
+{"source": "Microsoft-Windows-Sysmon", "EventID": 23, "TargetFilename": "C:\\Temp\\__PSScriptPolicyTest_test.psm1", "Image": "powershell.exe", "event_id": "D05"}
+{"source": "Microsoft-Windows-Sysmon", "EventID": 23, "TargetFilename": "C:\\Temp\\cleanup.ps1", "Image": "powershell.exe", "event_id": "D06"}
+{"source": "Microsoft-Windows-Sysmon", "EventID": 23, "TargetFilename": "C:\\Temp\\notes.txt", "Image": "powershell.exe", "event_id": "D07"}
+{"source": "Microsoft-Windows-Sysmon", "EventID": 23, "TargetFilename": "C:\\Windows\\System32\\cleanup.ps1", "Image": "powershell.exe", "event_id": "D08"}
+{"source": "Microsoft-Windows-Sysmon", "EventID": 23, "Image": "powershell.exe", "event_id": "D09"}
+{"source": "Microsoft-Windows-Sysmon", "EventID": 23, "TargetFilename": true, "Image": "powershell.exe", "event_id": "D10"}

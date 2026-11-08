@@ -1,0 +1,23 @@
+title: Script File Deleted in User or Temp Folders - Detlab
+id: ea93a41e-cc29-45d1-8dcb-54a3f4ef7d30
+status: experimental
+description: Low severity visibility into script artefacts deleted in declared user and Temp paths; not execution or maliciousness proof.
+author: Detection Readiness Lab
+references:
+  - https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+  - https://learn.microsoft.com/en-us/powershell/scripting/security/app-control/application-control
+logsource:
+  product: windows
+  category: file_delete_script
+  service: sysmon
+detection:
+  selection_path:
+    TargetFilename|candidate_script_location: UserTemp
+  selection_extension:
+    TargetFilename|script_extension: PowerShell/WSH/HTA/Batch
+  condition: selection_path and selection_extension
+falsepositives:
+  - PowerShell policy-test scripts created during routine policy checks
+  - Authorized updater or administrative script staging
+  - Developer scripts saved in user folders
+level: low

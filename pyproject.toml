@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "detection-readiness-lab"
+dynamic = ["version"]
+description = "Explainable rule-pack coverage and detection evaluation with offline HTML and JSON evidence"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["PyYAML==6.0.3"]
+
+[project.scripts]
+detlab = "detlab.__main__:main"
+
+[tool.setuptools]
+packages = ["detlab", "detlab.templates"]
+
+[tool.setuptools.dynamic]
+version = {attr = "detlab.__version__"}
+
+[tool.setuptools.package-data]
+detlab = ["templates/*.html", "templates/*.css", "templates/*.js"]

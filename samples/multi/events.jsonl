@@ -1,0 +1,16 @@
+{"event_id":"P01","source":"Microsoft-Windows-Sysmon","EventID":1,"Image":"powershell.exe","CommandLine":"powershell.exe -enc SAMPLE","scenario":"Unauthorized encoded startup"}
+{"event_id":"P02","source":"Microsoft-Windows-Sysmon","EventID":1,"Image":"powershell.exe","CommandLine":"powershell.exe -File approved.ps1","scenario":"Ordinary approved script"}
+{"event_id":"P03","source":"Microsoft-Windows-Sysmon","EventID":1,"Image":"powershell.exe","CommandLine":"powershell.exe -enc ADMIN_SAMPLE","scenario":"Authorized encoded automation"}
+{"event_id":"P04","source":"Microsoft-Windows-Sysmon","EventID":1,"Image":"powershell.exe","scenario":"Unauthorized activity but command evidence missing"}
+{"event_id":"L01","source":"Microsoft-Windows-Sysmon","EventID":10,"SourceImage":"C:\\Lab\\reader.exe","TargetImage":"C:\\Windows\\System32\\lsass.exe","GrantedAccess":"0x1410","scenario":"Unauthorized LSASS access with read rights"}
+{"event_id":"L02","source":"Microsoft-Windows-Sysmon","EventID":10,"SourceImage":"C:\\Lab\\query.exe","TargetImage":"C:\\Windows\\System32\\lsass.exe","GrantedAccess":"0x1000","scenario":"Authorized query-only access without VM_READ"}
+{"event_id":"L03","source":"Microsoft-Windows-Sysmon","EventID":10,"SourceImage":"C:\\Lab\\approved-scanner.exe","TargetImage":"C:\\Windows\\System32\\lsass.exe","GrantedAccess":"0x1fffff","scenario":"Explicitly authorized security scanner with LSASS read rights"}
+{"event_id":"L04","source":"Microsoft-Windows-Sysmon","EventID":10,"SourceImage":"C:\\Lab\\reader.exe","TargetImage":"C:\\Windows\\notepad.exe","GrantedAccess":"0x1410","scenario":"Other target process"}
+{"event_id":"L05","source":"Microsoft-Windows-Sysmon","EventID":10,"SourceImage":"C:\\Lab\\reader.exe","TargetImage":"lsass.exe","scenario":"Unauthorized read activity but access mask withheld"}
+{"event_id":"L06","source":"Microsoft-Windows-Sysmon","EventID":10,"SourceImage":"C:\\Lab\\reader.exe","TargetImage":"lsass.exe","GrantedAccess":"not-a-mask","scenario":"Unauthorized read activity but malformed mask evidence"}
+{"event_id":"L07","source":"Microsoft-Windows-Sysmon","EventID":10,"SourceImage":"C:\\Lab\\reader.exe","TargetImage":"LSASS.EXE","GrantedAccess":16,"scenario":"Unauthorized read activity with normalized integer mask"}
+{"event_id":"L08","source":"Microsoft-Windows-Sysmon","EventID":10,"SourceImage":"C:\\Lab\\reader.exe","TargetImage":"C:\\Lab\\notlsass.exe","GrantedAccess":"0x10","scenario":"Similar but different target basename"}
+{"event_id":"U01","source":"Microsoft-Windows-Sysmon","EventID":22,"QueryName":"example.test","scenario":"DNS event without a shipped rule"}
+{"event_id":"U02","source":"Microsoft-Windows-Security-Auditing","EventID":4624,"scenario":"Logon event without a shipped rule"}
+{"event_id":"U03","EventID":10,"TargetImage":"lsass.exe","GrantedAccess":"0x10","scenario":"Provider missing; applicability unresolved"}
+{"event_id":"U04","source":"Other-Provider","EventID":10,"TargetImage":"lsass.exe","GrantedAccess":"0x10","scenario":"Same numeric EventID under another provider"}

@@ -1,0 +1,22 @@
+{"event_id":"D01","source":"Microsoft-Windows-Sysmon","EventID":7,"Image":"C:\\Lab\\loader.exe","ImageLoaded":"C:\\Users\\lab\\AppData\\Local\\module.dll","Signed":"false","SignatureStatus":"Unavailable","scenario":"Unauthorized reported-unsigned DLL from AppData"}
+{"event_id":"D02","source":"Microsoft-Windows-Sysmon","EventID":7,"ImageLoaded":"C:\\Windows\\Temp\\module.dll","Signed":"false","scenario":"Unauthorized reported-unsigned DLL from Windows Temp"}
+{"event_id":"D03","source":"Microsoft-Windows-Sysmon","EventID":7,"ImageLoaded":"C:\\Users\\lab\\Downloads\\module.dll","Signed":false,"scenario":"Unauthorized DLL from Downloads, normalized boolean flag"}
+{"event_id":"D04","source":"Microsoft-Windows-Sysmon","EventID":7,"Image":"C:\\Lab\\debugger.exe","ImageLoaded":"C:\\Users\\lab\\Desktop\\debug-build.dll","Signed":"false","scenario":"Explicitly approved developer debug build"}
+{"event_id":"D05","source":"Microsoft-Windows-Sysmon","EventID":7,"Image":"C:\\Lab\\approved-updater.exe","ImageLoaded":"C:\\Users\\lab\\AppData\\Local\\update.dll","Signed":"false","scenario":"Explicitly approved application updater"}
+{"event_id":"D06","source":"Microsoft-Windows-Sysmon","EventID":7,"Image":"C:\\Lab\\approved-setup.exe","ImageLoaded":"C:\\Temp\\setup-helper.dll","Signed":"false","scenario":"Explicitly approved installer helper"}
+{"event_id":"D07","source":"Microsoft-Windows-Sysmon","EventID":7,"ImageLoaded":"C:\\Users\\lab\\AppData\\Local\\module.dll","Signed":"true","scenario":"Approved signed module, not the unsigned target"}
+{"event_id":"D08","source":"Microsoft-Windows-Sysmon","EventID":7,"ImageLoaded":"C:\\Windows\\System32\\module.dll","Signed":"false","scenario":"Outside declared location target, not a global safety verdict"}
+{"event_id":"D09","source":"Microsoft-Windows-Sysmon","EventID":7,"ImageLoaded":"C:\\Windows\\Tempest\\module.dll","Signed":"false","scenario":"Similar directory name outside target"}
+{"event_id":"D10","source":"Microsoft-Windows-Sysmon","EventID":7,"ImageLoaded":"C:\\Temp\\module.dll.bak","Signed":"false","scenario":"Filename suffix outside .dll target"}
+{"event_id":"D11","source":"Microsoft-Windows-Sysmon","EventID":7,"Signed":"false","scenario":"Unauthorized target according to scenario, DLL path withheld"}
+{"event_id":"D12","source":"Microsoft-Windows-Sysmon","EventID":7,"ImageLoaded":"C:\\Temp\\module.dll","scenario":"Unauthorized target according to scenario, signing flag withheld"}
+{"event_id":"D13","source":"Microsoft-Windows-Sysmon","EventID":7,"ImageLoaded":"C:\\Temp\\module.dll","Signed":"failed: Signing queue is full","scenario":"Unauthorized target according to scenario, signature collection failed"}
+{"event_id":"D14","source":"Microsoft-Windows-Sysmon","EventID":7,"ImageLoaded":"module.dll","Signed":"false","scenario":"Unauthorized target according to scenario, unresolved relative path"}
+{"event_id":"D15","source":"Microsoft-Windows-Sysmon","EventID":7,"ImageLoaded":"C:\\Users\\lab\\AppData\\..\\module.dll","Signed":"false","scenario":"Unauthorized target according to scenario, dot path ambiguity"}
+{"event_id":"D16","source":"Other-Provider","EventID":7,"ImageLoaded":"C:\\Temp\\module.dll","Signed":"false","scenario":"Different provider, same numeric EventID"}
+{"event_id":"D17","source":"Microsoft-Windows-Sysmon","EventID":"7","ImageLoaded":"C:\\Temp\\module.dll","Signed":"false","scenario":"Invalid source ID type, do not coerce"}
+{"event_id":"D18","source":"Microsoft-Windows-Sysmon","EventID":6,"ImageLoaded":"C:\\Temp\\driver.sys","Signed":"false","scenario":"Driver event outside the DLL-load source scope"}
+{"event_id":"D19","source":"Microsoft-Windows-Sysmon","EventID":1,"Image":"powershell.exe","CommandLine":"powershell.exe -enc SAMPLE","scenario":"Unchanged PowerShell target"}
+{"event_id":"D20","source":"Microsoft-Windows-Sysmon","EventID":10,"TargetImage":"lsass.exe","GrantedAccess":"0x1410","scenario":"Unchanged LSASS target"}
+{"event_id":"D21","source":"Microsoft-Windows-Sysmon","EventID":13,"EventType":"SetValue","TargetObject":"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\LabAgent","scenario":"Unchanged Registry target"}
+{"event_id":"D22","source":"Microsoft-Windows-Eventlog","EventID":1102,"Channel":"Security","scenario":"Unchanged Audit target"}

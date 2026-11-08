@@ -1,0 +1,19 @@
+title: Script Host Process Terminated - Detlab
+id: 62702123-c9b4-49b6-96c6-e483f7499563
+status: experimental
+description: Low severity script-host lifecycle context, not forced termination, killer identity or task success proof.
+author: Detection Readiness Lab
+references:
+  - https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+logsource:
+  product: windows
+  category: script_termination
+  service: sysmon
+detection:
+  selection_image:
+    Image|script_host: PowerShell/WSH/HTA
+  condition: selection_image
+falsepositives:
+  - Ordinary approved management or developer script completion
+  - Authorized script-host shutdown
+level: low

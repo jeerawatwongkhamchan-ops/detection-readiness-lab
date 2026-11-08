@@ -1,0 +1,22 @@
+title: Script Host DNS Query - Detlab
+id: 13423acc-7f70-4010-9e71-e367016dd8c4
+status: experimental
+description: Low severity visibility into recorded DNS queries from fixed PowerShell WSH HTA executable names; not a C2 verdict.
+author: Detection Readiness Lab
+references:
+  - https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+logsource:
+  product: windows
+  category: dns_query_script
+  service: sysmon
+detection:
+  selection_image:
+    Image|script_host: PowerShell/WSH/HTA
+  selection_query:
+    QueryName|dns_name: ASCII
+  condition: selection_image and selection_query
+falsepositives:
+  - Approved PowerShell health checks and administration
+  - Authorized updater or developer scripts
+  - Routine local and internal DNS queries from script hosts
+level: low

@@ -1,0 +1,19 @@
+title: Wmi Provider Start - Detlab
+id: 6675a8ca-b8c1-527f-bfe6-36a23a18c220
+status: experimental
+description: Narrow lifecycle/listener visibility, not malicious intent or authorization
+  proof.
+author: Detection Readiness Lab
+logsource:
+  product: windows
+  category: wmi_provider_start
+  service: detlab_final
+detection:
+  selection_channel:
+    Channel|equals: Microsoft-Windows-WMI-Activity/Operational
+  selection_message:
+    Message|contains: provider started with result code
+  condition: selection_channel and selection_message
+falsepositives:
+- Ordinary approved lifecycle, diagnostic or listener activity
+level: low

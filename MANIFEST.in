@@ -1,0 +1,109 @@
+include requirements.txt requirements-dev.txt CHANGELOG.md CONTRIBUTING.md
+include samples/events.jsonl samples/labels.json samples/SCENARIOS.md
+include rules/powershell_encoded.yml
+include tools/browser/package.json tools/browser/package-lock.json
+include tools/public_log_benchmark.py tools/public_log_sources.json
+include tools/compare_rules.py
+include rules/powershell_encoded_v2.yml
+include rules/lsass_access.yml tools/run_public_pack.py
+include rules/registry_run.yml tools/compare_registry_pack.py
+include rules/audit_log_clear.yml tools/compare_audit_pack.py
+include rules/unsigned_dll_user_temp.yml tools/compare_image_pack.py
+include rules/service_registry_key.yml tools/compare_service_pack.py
+include rules/service_binary_value.yml tools/compare_service_value_pack.py
+include rules/sensitive_registry_read.yml tools/compare_sensitive_pack.py
+include rules/sensitive_registry_handle.yml tools/compare_handle_pack.py
+include rules/powershell_module_webclient.yml tools/compare_module_pack.py
+include rules/script_host_dns.yml tools/compare_dns_pack.py
+include rules/wfp_script_outbound.yml tools/compare_wfp_pack.py
+include rules/wfp_script_bind.yml tools/compare_bind_pack.py
+include rules/script_file_create.yml tools/compare_file_pack.py
+include rules/token_privilege_enable.yml tools/compare_privilege_pack.py
+include rules/script_host_network.yml tools/compare_network_pack.py
+include rules/raw_disk_executable.yml tools/compare_raw_pack.py
+include rules/script_host_privileged_call.yml tools/compare_call_pack.py
+include rules/security_powershell_encoded.yml tools/compare_security_ps_pack.py
+recursive-include samples/comparison *.jsonl *.json *.md
+recursive-include samples/multi *.jsonl *.json *.md
+recursive-include samples/registry *.jsonl *.json *.md
+recursive-include samples/audit *.jsonl *.json *.md
+recursive-include samples/image_load *.jsonl *.json *.md
+recursive-include samples/service_registry *.jsonl *.json *.md
+recursive-include samples/service_values *.jsonl *.json *.md
+recursive-include samples/sensitive_read *.jsonl *.json *.md
+recursive-include samples/sensitive_handle *.jsonl *.json *.md
+recursive-include samples/module_webclient *.jsonl *.json *.md
+recursive-include samples/script_dns *.jsonl *.json *.md
+recursive-include samples/wfp_script *.jsonl *.json *.md
+recursive-include samples/wfp_bind *.jsonl *.json *.md
+recursive-include samples/script_file *.jsonl *.json *.md
+recursive-include samples/token_privilege *.jsonl *.json *.md
+recursive-include samples/script_network *.jsonl *.json *.md
+recursive-include samples/raw_access *.jsonl *.json *.md
+recursive-include samples/privileged_call *.jsonl *.json *.md
+recursive-include samples/security_powershell *.jsonl *.json *.md
+recursive-include detlab/templates *.html *.css *.js
+recursive-include lessons *.md
+recursive-include docs *.md *.png
+recursive-include tests *.py *.cjs
+include .github/workflows/tests.yml
+
+include rules/script_host_pipe.yml tools/compare_pipe_pack.py
+recursive-include samples/script_pipe *.jsonl *.json *.md
+
+include rules/cross_process_handle.yml tools/compare_duplicate_pack.py
+recursive-include samples/handle_duplicate *.jsonl *.json *.md
+
+include rules/legacy_host_encoded.yml tools/compare_legacy_pack.py
+recursive-include samples/legacy_host *.jsonl *.json *.md
+
+include rules/script_handle_close.yml tools/compare_close_pack.py
+recursive-include samples/handle_close *.jsonl *.json *.md
+
+include rules/script_file_delete.yml tools/compare_delete_pack.py
+recursive-include samples/file_delete *.jsonl *.json *.md
+
+include rules/special_logon.yml tools/compare_logon_pack.py
+recursive-include samples/special_logon *.jsonl *.json *.md
+
+include rules/provider_start_encoded.yml tools/compare_provider_pack.py
+recursive-include samples/provider_start *.jsonl *.json *.md
+
+include rules/script_pipe_create.yml tools/compare_pipe_create_pack.py
+recursive-include samples/pipe_create *.jsonl *.json *.md
+
+include rules/script_termination.yml tools/compare_termination_pack.py
+recursive-include samples/script_termination *.jsonl *.json *.md
+
+include rules/network_logon.yml tools/compare_network_logon_pack.py
+recursive-include samples/network_logon *.jsonl *.json *.md
+
+include rules/security_script_termination.yml tools/compare_security_termination_pack.py
+recursive-include samples/security_termination *.jsonl *.json *.md
+
+include rules/network_logoff.yml tools/compare_logoff_pack.py
+recursive-include samples/network_logoff *.jsonl *.json *.md
+
+include rules/admin_membership.yml tools/compare_membership_pack.py
+recursive-include samples/admin_membership *.jsonl *.json *.md
+
+include rules/token_permissions.yml tools/compare_permissions_pack.py
+recursive-include samples/token_permissions *.jsonl *.json *.md
+
+include rules/scriptblock_download.yml tools/compare_scriptblock_pack.py
+recursive-include samples/scriptblock_download *.jsonl *.json *.md
+
+include tools/compare_final_pack.py
+include rules/engine_ready_encoded.yml
+include rules/console_start.yml
+include rules/console_ready.yml
+include rules/powershell_ipc.yml
+include rules/wmi_provider_start.yml
+include rules/tcp_wildcard_listen.yml
+recursive-include samples/final_profiles *.jsonl *.json *.md
+
+include tools/unknown_readiness_audit.py
+include tools/source_recovery_audit.py
+
+include tools/run_demo.py tools/run_benchmark.py tools/benign_benchmark.py
+recursive-include samples/benign *.jsonl *.json *.md

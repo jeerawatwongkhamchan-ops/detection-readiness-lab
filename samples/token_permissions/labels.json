@@ -1,0 +1,44 @@
+{
+  "de30fd3f-d2b2-41d1-848a-91c31cfc0662": {
+    "D01": {
+      "expected_positive": true,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Unauthorized permission-change investigation target"
+    },
+    "D02": {
+      "expected_positive": true,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Unauthorized permission-change investigation target"
+    },
+    "D03": {
+      "expected_positive": true,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Unauthorized permission-change investigation target"
+    },
+    "D04": {
+      "expected_positive": false,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Explicitly approved service/admin/diagnostic permission change or negative object control"
+    },
+    "D05": {
+      "expected_positive": false,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Explicitly approved service/admin/diagnostic permission change or negative object control"
+    },
+    "D06": {
+      "expected_positive": false,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Explicitly approved service/admin/diagnostic permission change or negative object control"
+    },
+    "D07": {
+      "expected_positive": false,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Explicitly approved service/admin/diagnostic permission change or negative object control"
+    },
+    "D08": {
+      "expected_positive": true,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Unauthorized permission-change investigation target"
+    }
+  }
+}

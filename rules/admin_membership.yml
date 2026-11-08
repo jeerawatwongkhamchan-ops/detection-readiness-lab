@@ -1,0 +1,20 @@
+title: Administrators SID In Logon Group Membership - Detlab
+id: 806f6bbd-617e-43b7-9288-57a091ee31a4
+status: experimental
+description: Recorded group-list segment contains Administrators SID, not group change or effective access proof.
+author: Detection Readiness Lab
+references:
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4627
+logsource:
+  product: windows
+  category: admin_membership
+  service: security
+detection:
+  selection_channel:
+    Channel|equals: Security
+  selection_group:
+    GroupMembership|admin_membership: S-1-5-32-544
+  condition: selection_channel and selection_group
+falsepositives:
+  - Approved administrator or SYSTEM logon group context
+level: low

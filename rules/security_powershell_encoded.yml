@@ -1,0 +1,23 @@
+title: Security4688 Windows PowerShell Encoded Startup Argument - Detlab
+id: b0e45c67-f664-4961-b33a-00a8b157a44c
+status: experimental
+description: Detect recorded Windows PowerShell -enc or -EncodedCommand startup arguments using Security4688 native fields; no decoding, script success or authorization inference.
+author: Detection Readiness Lab
+references:
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4688
+  - https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-admx-auditsettings
+logsource:
+  product: windows
+  category: security_powershell_encoded
+  service: security
+detection:
+  selection_image:
+    NewProcessName|powershell_image: powershell.exe
+  selection_commandline:
+    CommandLine|powershell_encoded_switch: EncodedCommand
+  condition: selection_image and selection_commandline
+falsepositives:
+  - Approved administrative automation using encoded PowerShell commands
+  - Authorized backup or healthcheck scripts
+  - Approved software management using encoded startup arguments
+level: medium

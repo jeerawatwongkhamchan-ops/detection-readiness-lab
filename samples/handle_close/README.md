@@ -1,0 +1,2 @@
+# Independent script-closure scenarios
+41 synthetic events. C01–03 independently stipulated investigation targets as part of unauthorized activity, not inferred from closure. C04–06 approved management/developer/diagnostic cleanup FP; C07–10 other process/zero/basename/channel controls; C11 non-script scopeFN; C12–16 missing/invalid UNKNOWN; C17/C19 other source/type; C18 string ID; C20–41 old22 controls. TP3/TN4/FP3/FN1 on11scored,6UNKNOWN excluded. Not a production benchmark or attack classifier. No OS/handle operations or automatic object correlation.

@@ -1,0 +1,24 @@
+title: Script Host Named Pipe Connection - Detlab
+id: 98183273-bc42-4da6-8d0e-a13cb18a2208
+status: experimental
+description: Recorded script-host local named-pipe connections, not peer identity, impersonation or C2 proof.
+author: Detection Readiness Lab
+references:
+  - https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+logsource:
+  product: windows
+  category: script_pipe_connect
+  service: sysmon
+detection:
+  selection_image:
+    Image|script_host: PowerShell/WSH/HTA
+  selection_pipe:
+    PipeName|named_pipe: LocalASCII
+  selection_action:
+    EventType|equals: ConnectPipe
+  condition: selection_image and selection_pipe and selection_action
+falsepositives:
+  - Approved management automation using local IPC
+  - Authorized developer pipe tests
+  - Approved administrative diagnostics
+level: low

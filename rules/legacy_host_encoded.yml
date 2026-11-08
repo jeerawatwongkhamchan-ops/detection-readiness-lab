@@ -1,0 +1,21 @@
+title: Legacy PowerShell800 Encoded Host Startup Context - Detlab
+id: e60ed39a-0599-4ea4-b47a-594f93ce78e6
+status: experimental
+description: Encoded Windows PowerShell startup shape extracted from a restricted English pipeline-event host context, not pipeline body behavior or new process evidence.
+author: Detection Readiness Lab
+references:
+  - https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_eventlogs?view=powershell-5.1
+logsource:
+  product: windows
+  category: legacy_host_encoded
+  service: powershell
+detection:
+  selection_context:
+    Message|legacy_context: EnglishHostContext
+  selection_encoded:
+    Message|legacy_host_encoded: EncodedCommand
+  condition: selection_context and selection_encoded
+falsepositives:
+  - Approved encoded automation and management sessions
+  - Repeated pipeline events from an approved encoded host
+level: low

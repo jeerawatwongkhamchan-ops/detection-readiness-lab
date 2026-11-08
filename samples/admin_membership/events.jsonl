@@ -1,0 +1,10 @@
+{"event_id": "G01", "source": "Microsoft-Windows-Security-Auditing", "EventID": 4627, "Channel": "Security", "GroupMembership": "%{S-1-5-32-544}"}
+{"event_id": "G02", "source": "Microsoft-Windows-Security-Auditing", "EventID": 4627, "Channel": "Security", "GroupMembership": "%{S-1-5-32-544}"}
+{"event_id": "G03", "source": "Microsoft-Windows-Security-Auditing", "EventID": 4627, "Channel": "Security", "GroupMembership": "%{S-1-5-32-544}"}
+{"event_id": "G04", "source": "Microsoft-Windows-Security-Auditing", "EventID": 4627, "Channel": "Security", "GroupMembership": "%{S-1-5-32-544}"}
+{"event_id": "G05", "source": "Microsoft-Windows-Security-Auditing", "EventID": 4627, "Channel": "Security", "GroupMembership": "%{S-1-5-32-544}"}
+{"event_id": "G06", "source": "Microsoft-Windows-Security-Auditing", "EventID": 4627, "Channel": "Security", "GroupMembership": "%{S-1-5-32-544}"}
+{"event_id": "G07", "source": "Microsoft-Windows-Security-Auditing", "EventID": 4627, "Channel": "Security", "GroupMembership": "%{S-1-5-32-545}"}
+{"event_id": "G08", "source": "Microsoft-Windows-Security-Auditing", "EventID": 4627, "Channel": "Security", "GroupMembership": "%{S-1-5-21-1-2-3-512}"}
+{"event_id": "G09", "source": "Microsoft-Windows-Security-Auditing", "EventID": 4627, "Channel": "Security", "GroupMembership": null}
+{"event_id": "G10", "source": "Microsoft-Windows-Security-Auditing", "EventID": 4627, "Channel": "Security"}

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-$script_hash'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Log inventory and rule coverage — Detection Readiness Lab</title><style>$css</style></head>
+<body class="pack-report" data-total="$total">
+<a class="skip" href="#evidence">Skip to event inventory</a>
+<header class="topbar"><div class="brand"><span class="brand-mark" aria-hidden="true">D/</span> Detection Readiness Lab</div><span class="offline">OFFLINE REPORT · v$version</span></header>
+<main><div class="heading"><div><p class="eyebrow">RULE PACK · EVENT INVENTORY</p><h1>Log inventory &amp; coverage</h1><p class="rule-title">$total events accounted for · $rule_count rules loaded</p></div>
+<nav aria-label="Report sections"><a href="#overview">Coverage</a><a href="#rules">Rules</a><a href="#evidence">Events</a></nav></div>
+<p class="run-meta">Generated <time>$timestamp</time> · UTC</p>
+<aside class="scope-note"><strong>Coverage is not a safety verdict.</strong> An applicable rule can evaluate an event; it does not detect every possible attack. A match needs investigation. Quality metrics remain separate for each rule.</aside>
+<section id="overview" aria-labelledby="overview-heading"><h2 id="overview-heading">Coverage across the input</h2><dl class="stats">$stats</dl>
+<p class="muted">$evaluated unique events evaluated · $incomplete events with incomplete rule evidence · $evaluations event–rule evaluations. An event may be evaluated by multiple rules; unique-event counts do not double-count it.</p>
+<div class="pack-columns"><section aria-labelledby="types-heading"><h3 id="types-heading">Log types</h3>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Log type coverage"><table class="inventory-types"><thead><tr><th scope="col">Provider / Event ID</th><th scope="col">Events</th><th scope="col">Covered</th><th scope="col">No rule</th><th scope="col">Unresolved</th></tr></thead><tbody>$inventory</tbody></table></div></section>
+<section id="rules" aria-labelledby="rules-heading"><h3 id="rules-heading">Rules &amp; evidence</h3><p class="muted">N/A means a metric has a zero denominator: labels may be absent or contain no relevant cases. It does not mean 0% detection quality. Rule details contain predicate traces and TP/TN/FP/FN when labeled.</p>$rules</section></div></section>
+<section id="evidence" aria-labelledby="evidence-heading"><h2 id="evidence-heading">Every input event</h2>
+<div class="filters"><div><label for="search">Search original evidence</label><input id="search" type="search" placeholder="Event ID, process, host or command…"></div>
+<div><label for="coverage">Coverage filter</label><select id="coverage"><option value="all">All events</option><option value="covered">Applicable rule exists</option><option value="no_applicable_rule">No applicable rule</option><option value="source_unknown">Source unresolved</option><option value="matched">With rule matches</option><option value="incomplete">With incomplete evidence</option></select></div>
+<div><label for="log-type">Log type</label><select id="log-type"><option value="all">All log types</option></select></div><button id="reset" type="button">Reset filters</button></div>
+<p id="visible-count" class="muted" role="status" aria-live="polite" aria-atomic="true"></p>
+<table class="event-table" id="inventory-events"><thead><tr><th scope="col">Event</th><th scope="col">Log type</th><th scope="col">Coverage</th><th scope="col">Rules routed</th><th scope="col">Matches</th></tr></thead></table>
+<p id="no-results" class="empty" hidden>No events match these filters. Reset filters or review the input.</p>
+<nav class="pagination" aria-label="Event pages"><button id="previous" type="button">Previous page</button><span id="page-number"></span><button id="next" type="button">Next page</button><div><label for="page-size">Events per page</label><select id="page-size"><option>25</option><option selected>50</option><option>100</option></select></div></nav>
+<noscript><p>JavaScript is required for the paginated event inventory. Coverage tables and per-rule reports remain readable; report.json contains every event.</p></noscript></section>
+<section aria-labelledby="provenance-heading"><h2 id="provenance-heading">Provenance &amp; limits</h2><div class="table-scroll" tabindex="0" role="region" aria-label="Pack input provenance"><table><thead><tr><th scope="col">Input</th><th scope="col">Path</th><th scope="col">SHA-256</th></tr></thead><tbody>$inputs</tbody></table></div><ul>$limitations</ul></section>
+<footer>Detection Readiness Lab · rule-pack schema 1.0 · Original evidence stays local.<br>No external scripts, fonts or network services are required.</footer></main>
+<script id="inventory-data" type="application/json">$data</script><script>$script</script></body></html>

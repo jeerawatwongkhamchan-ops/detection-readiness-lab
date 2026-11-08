@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-$script_hash'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Detection evaluation — $title</title>
+<style>$css</style>
+</head>
+<body data-total="$total" data-scored="$scored">
+<a class="skip" href="#evidence">Skip to event evidence</a>
+<header class="topbar"><div class="brand"><span class="brand-mark" aria-hidden="true">D/</span> Detection Readiness Lab</div><span class="offline">OFFLINE REPORT · v$version</span></header>
+<main>
+<div class="heading"><div><p class="eyebrow">ONE RULE · EVENT-LEVEL EVALUATION</p><h1>Detection evaluation</h1><p class="rule-title">$title</p></div>
+<nav aria-label="Report sections"><a href="#overview">Overview</a><a href="#readiness">Readiness</a><a href="#evidence">Evidence</a></nav></div>
+<p class="run-meta">Rule <code>$rule_id</code><br>Generated <time>$timestamp</time> · UTC</p>
+$input_scope
+<aside class="scope-note"><strong>Read the scope before the score.</strong> Only evaluated events with independent labels are scored. A match is not proof of an attack; these metrics describe this input set.</aside>
+<section id="overview" aria-labelledby="overview-heading"><h2 id="overview-heading">01 / Evaluation overview</h2>
+<dl class="stats">$stats</dl>
+<div class="overview-grid"><section class="matrix-panel" aria-labelledby="matrix-heading"><h3 id="matrix-heading">Confusion matrix</h3><p class="muted">Rows: actual positive / negative. Columns: matched / not matched.</p><div class="matrix">$matrix</div><p class="muted">Select a cell to filter the evidence below.</p></section>
+<section class="metric-panel" aria-labelledby="metrics-heading"><h3 id="metrics-heading">Quality on scored events</h3><div class="table-scroll"><table><thead><tr><th scope="col">Metric</th><th scope="col">Value</th><th scope="col">Fraction</th><th scope="col">Formula</th></tr></thead><tbody>$metrics</tbody></table></div><p class="muted">N/A means a zero denominator, not 0% performance.</p></section></div>
+<dl class="coverage">$coverage</dl></section>
+<section id="readiness" class="readiness" aria-labelledby="readiness-heading"><h2 id="readiness-heading">02 / Data and rule readiness</h2><div class="readiness-grid"><div>$readiness</div><div><p><strong>Rule scope:</strong> $rule_scope.</p><p><strong>Comparison:</strong> $comparison; $selector_count selectors joined by AND.</p><p><strong>Incomplete-data policy:</strong> $policy.</p><p class="muted">Supported subset only. Field presence does not establish complete collection.</p></div></div></section>
+<section id="evidence" aria-labelledby="evidence-heading"><div class="section-heading"><h2 id="evidence-heading">03 / Event evidence</h2><button id="expand-all" type="button">Expand visible evidence</button></div>
+<div class="filters"><div><label for="search">Search evidence</label><input id="search" type="search" placeholder="Event ID, command, user or rationale…"></div><div><label for="outcome">Filter outcome</label><select id="outcome"><option value="all">All events</option><option>TP</option><option>TN</option><option>FP</option><option>FN</option><option value="matched">Matched</option><option value="not_matched">Not matched</option><option value="insufficient_data">Insufficient data</option><option value="not_applicable">Not applicable</option><option value="unlabeled">No ground truth</option></select></div><button id="reset" type="button">Reset filters</button></div>
+<p id="visible-count" class="muted" role="status" aria-live="polite">Showing $total of $total events</p>
+<table class="event-table"><thead><tr><th scope="col">Event</th><th scope="col">Location</th><th scope="col">Rule result</th><th scope="col">Ground truth</th><th scope="col">Assessment</th></tr></thead>$events</table>
+<p id="no-results" class="empty" hidden>No events match the current filters. Reset filters or review the input file.</p></section>
+<section class="provenance" aria-labelledby="provenance-heading"><h2 id="provenance-heading">04 / Provenance and limits</h2><p>SHA-256 hashes identify the exact byte snapshots used for parsing and evaluation.</p><div class="table-scroll" tabindex="0" role="region" aria-label="Input file provenance"><table><thead><tr><th scope="col">Input</th><th scope="col">Path</th><th scope="col">SHA-256</th></tr></thead><tbody>$inputs</tbody></table></div>
+<details><summary>Full rule source</summary><pre>$rule_source</pre></details><ul>$limitations</ul></section>
+<footer>Detection Readiness Lab · schema 1.0 · HTML and JSON share the same report model.<br>No external scripts, fonts or network services are required.</footer>
+</main><script>$script</script></body></html>

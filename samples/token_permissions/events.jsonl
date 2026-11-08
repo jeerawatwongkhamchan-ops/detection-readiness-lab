@@ -1,0 +1,10 @@
+{"event_id": "D01", "source": "Microsoft-Windows-Security-Auditing", "EventID": 4670, "Channel": "Security", "ObjectType": "Token", "OldSd": "D:(A;;GA;;;SY)", "NewSd": "D:(A;;RC;;;SY)"}
+{"event_id": "D02", "source": "Microsoft-Windows-Security-Auditing", "EventID": 4670, "Channel": "Security", "ObjectType": "Token", "OldSd": "D:(A;;GA;;;SY)", "NewSd": "D:(A;;RC;;;SY)"}
+{"event_id": "D03", "source": "Microsoft-Windows-Security-Auditing", "EventID": 4670, "Channel": "Security", "ObjectType": "Token", "OldSd": "D:(A;;GA;;;SY)", "NewSd": "D:(A;;RC;;;SY)"}
+{"event_id": "D04", "source": "Microsoft-Windows-Security-Auditing", "EventID": 4670, "Channel": "Security", "ObjectType": "Token", "OldSd": "D:(A;;GA;;;SY)", "NewSd": "D:(A;;RC;;;SY)"}
+{"event_id": "D05", "source": "Microsoft-Windows-Security-Auditing", "EventID": 4670, "Channel": "Security", "ObjectType": "Token", "OldSd": "D:(A;;GA;;;SY)", "NewSd": "D:(A;;RC;;;SY)"}
+{"event_id": "D06", "source": "Microsoft-Windows-Security-Auditing", "EventID": 4670, "Channel": "Security", "ObjectType": "Token", "OldSd": "D:(A;;GA;;;SY)", "NewSd": "D:(A;;RC;;;SY)"}
+{"event_id": "D07", "source": "Microsoft-Windows-Security-Auditing", "EventID": 4670, "Channel": "Security", "ObjectType": "File", "OldSd": "D:(A;;GA;;;SY)", "NewSd": "D:(A;;RC;;;SY)"}
+{"event_id": "D08", "source": "Microsoft-Windows-Security-Auditing", "EventID": 4670, "Channel": "Security", "ObjectType": "Key", "OldSd": "D:(A;;GA;;;SY)", "NewSd": "D:(A;;RC;;;SY)"}
+{"event_id": "D09", "source": "Microsoft-Windows-Security-Auditing", "EventID": 4670, "Channel": "Security", "ObjectType": null, "OldSd": "D:(A;;GA;;;SY)", "NewSd": "D:(A;;RC;;;SY)"}
+{"event_id": "D10", "source": "Microsoft-Windows-Security-Auditing", "EventID": 4670, "Channel": "Security", "OldSd": "D:(A;;GA;;;SY)", "NewSd": "D:(A;;RC;;;SY)"}

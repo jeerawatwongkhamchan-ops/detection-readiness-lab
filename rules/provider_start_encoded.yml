@@ -1,0 +1,18 @@
+title: PowerShell Provider Started With Encoded Host Context - Detlab
+id: 5529fcf6-73e2-4dfc-92f6-b681772ecba0
+status: experimental
+description: Restricted English provider-start context with encoded startup marker; not new process or payload success proof.
+author: Detection Readiness Lab
+logsource:
+  product: windows
+  category: provider_start_encoded
+  service: powershell
+detection:
+  selection_context:
+    Message|provider_context: StartedEnglishContext
+  selection_encoded:
+    Message|provider_encoded: EncodedCommand
+  condition: selection_context and selection_encoded
+falsepositives:
+  - Authorized encoded administration or deployment host
+level: low

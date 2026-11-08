@@ -1,0 +1,10 @@
+{"event_id": "A01", "source": "Microsoft-Windows-Security-Auditing", "EventID": 4634, "Channel": "Security", "LogonType": "3", "TargetLogonId": "0x100"}
+{"event_id": "A02", "source": "Microsoft-Windows-Security-Auditing", "EventID": 4634, "Channel": "Security", "LogonType": 3, "TargetLogonId": "0x100"}
+{"event_id": "A03", "source": "Microsoft-Windows-Security-Auditing", "EventID": 4634, "Channel": "Security", "LogonType": "3", "TargetLogonId": "0x100"}
+{"event_id": "A04", "source": "Microsoft-Windows-Security-Auditing", "EventID": 4634, "Channel": "Security", "LogonType": "3", "TargetUserSid": "S-1-5-18", "TargetLogonId": "0x100"}
+{"event_id": "A05", "source": "Microsoft-Windows-Security-Auditing", "EventID": 4634, "Channel": "Security", "LogonType": "3", "TargetLogonId": "0x100"}
+{"event_id": "A06", "source": "Microsoft-Windows-Security-Auditing", "EventID": 4634, "Channel": "Security", "LogonType": "3", "TargetLogonId": "0x100"}
+{"event_id": "A07", "source": "Microsoft-Windows-Security-Auditing", "EventID": 4634, "Channel": "Security", "LogonType": "2", "TargetLogonId": "0x100"}
+{"event_id": "A08", "source": "Microsoft-Windows-Security-Auditing", "EventID": 4634, "Channel": "Security", "LogonType": "10", "TargetLogonId": "0x100"}
+{"event_id": "A09", "source": "Microsoft-Windows-Security-Auditing", "EventID": 4634, "Channel": "Security", "LogonType": true, "TargetLogonId": "0x100"}
+{"event_id": "A10", "source": "Microsoft-Windows-Security-Auditing", "EventID": 4634, "Channel": "Security", "TargetLogonId": "0x100"}

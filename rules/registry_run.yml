@@ -1,0 +1,21 @@
+title: Registry Run or RunOnce Value Set - Detlab
+id: 49e56192-32cf-4e0c-956d-42eb73b1597f
+status: experimental
+description: Detect direct Run/RunOnce value writes in supported machine/user registry views, using Sysmon Event13. Investigation signal, not proof of execution or malicious persistence. Local Detlab operators, not standard Sigma modifiers.
+author: Detection Readiness Lab
+references:
+  - https://learn.microsoft.com/en-us/windows/win32/setupapi/run-and-runonce-registry-keys
+  - https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+logsource:
+  product: windows
+  category: registry_set
+  service: sysmon
+detection:
+  selection_path:
+    TargetObject|registry_run_value: Run/RunOnce
+  selection_action:
+    EventType|equals: SetValue
+  condition: selection_path and selection_action
+falsepositives:
+  - Authorized installers, updaters and startup applications legitimately write Run/RunOnce values.
+level: medium

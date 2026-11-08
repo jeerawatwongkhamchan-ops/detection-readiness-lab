@@ -1,0 +1,44 @@
+{
+  "2ae90a0d-9cda-467e-a579-bef4d506cd16": {
+    "B01": {
+      "expected_positive": true,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Unauthorized download investigation target"
+    },
+    "B02": {
+      "expected_positive": true,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Unauthorized download investigation target"
+    },
+    "B03": {
+      "expected_positive": true,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Unauthorized download investigation target"
+    },
+    "B04": {
+      "expected_positive": false,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Explicitly approved updater/diagnostic/example text or negative marker control"
+    },
+    "B05": {
+      "expected_positive": false,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Explicitly approved updater/diagnostic/example text or negative marker control"
+    },
+    "B06": {
+      "expected_positive": false,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Explicitly approved updater/diagnostic/example text or negative marker control"
+    },
+    "B07": {
+      "expected_positive": false,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Explicitly approved updater/diagnostic/example text or negative marker control"
+    },
+    "B08": {
+      "expected_positive": true,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Unauthorized download investigation target"
+    }
+  }
+}

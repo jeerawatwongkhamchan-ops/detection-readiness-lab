@@ -1,0 +1,18 @@
+{"event_id":"A01","source":"Microsoft-Windows-Eventlog","EventID":1102,"Channel":"Security","SubjectUserName":"lab-user","SubjectDomainName":"LAB","SubjectLogonId":"0x101","TimeCreated":"2026-11-06T10:00:00Z","scenario":"Unauthorized Security log clear"}
+{"event_id":"A02","source":"Microsoft-Windows-Eventlog","EventID":1102,"Channel":"Security","SubjectUserName":"Administrator","scenario":"Unauthorized clear using an administrator account"}
+{"event_id":"A03","source":"Microsoft-Windows-Eventlog","EventID":1102,"Channel":"Security","scenario":"Unauthorized clear, actor fields unavailable"}
+{"event_id":"A04","source":"Microsoft-Windows-Eventlog","EventID":1102,"Channel":"Security","SubjectUserName":"Administrator","scenario":"Explicitly approved maintenance after evidence archival"}
+{"event_id":"A05","source":"Microsoft-Windows-Eventlog","EventID":1102,"Channel":"Security","SubjectUserName":"ir-analyst","scenario":"Explicitly approved incident-response exercise in an isolated lab"}
+{"event_id":"A06","source":"Microsoft-Windows-Eventlog","EventID":1102,"Channel":"System","scenario":"Wrong channel: inconsistent with targeted Security clear"}
+{"event_id":"A07","source":"Microsoft-Windows-Eventlog","EventID":1102,"Channel":"Application","scenario":"Wrong channel, outside the Security-channel condition"}
+{"event_id":"A08","source":"Microsoft-Windows-Eventlog","EventID":1102,"scenario":"Unauthorized clear according to scenario, channel evidence missing"}
+{"event_id":"A09","source":"Microsoft-Windows-Eventlog","EventID":1102,"Channel":[],"scenario":"Unauthorized clear according to scenario, invalid channel mapping"}
+{"event_id":"A10","source":"Microsoft-Windows-Security-Auditing","EventID":1102,"Channel":"Security","scenario":"Different provider; no silent alias to canonical Eventlog provider"}
+{"event_id":"A11","source":"Microsoft-Windows-Eventlog","EventID":104,"Channel":"System","scenario":"Other log-clear event, outside this Security1102 rule"}
+{"event_id":"A12","source":"Microsoft-Windows-Eventlog","EventID":1100,"Channel":"Security","scenario":"Event logging service shutdown, not a clear"}
+{"event_id":"A13","source":"Microsoft-Windows-Eventlog","EventID":1104,"Channel":"Security","scenario":"Log full, not a clear"}
+{"event_id":"A14","source":"Microsoft-Windows-Eventlog","EventID":"1102","Channel":"Security","scenario":"Invalid string EventID; unresolved applicability"}
+{"event_id":"A15","source":"Microsoft-Windows-Sysmon","EventID":1,"Image":"powershell.exe","CommandLine":"powershell.exe -enc SAMPLE","scenario":"Unchanged encoded PowerShell regression"}
+{"event_id":"A16","source":"Microsoft-Windows-Sysmon","EventID":10,"TargetImage":"lsass.exe","GrantedAccess":"0x1410","scenario":"Unchanged LSASS regression"}
+{"event_id":"A17","source":"Microsoft-Windows-Sysmon","EventID":13,"EventType":"SetValue","TargetObject":"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\LabAgent","scenario":"Unchanged unauthorized Registry regression"}
+{"event_id":"A18","source":"Microsoft-Windows-Eventlog","EventID":1102,"Channel":"Security","SubjectUserName":"training-reset","scenario":"Explicitly approved training-machine reset after archival"}

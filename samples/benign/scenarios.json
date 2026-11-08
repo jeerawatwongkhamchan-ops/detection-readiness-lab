@@ -1,0 +1,227 @@
+{
+  "BENIGN-001": {
+    "purpose": "approved encoded inventory",
+    "approval": "Synthetic change ticket LAB-001 explicitly approves this activity",
+    "provenance": "Hand-authored synthetic authorized activity; not production telemetry"
+  },
+  "BENIGN-002": {
+    "purpose": "approved backup file script",
+    "approval": "Synthetic change ticket LAB-002 explicitly approves this activity",
+    "provenance": "Hand-authored synthetic authorized activity; not production telemetry"
+  },
+  "BENIGN-003": {
+    "purpose": "approved text editor",
+    "approval": "Synthetic change ticket LAB-003 explicitly approves this activity",
+    "provenance": "Hand-authored synthetic authorized activity; not production telemetry"
+  },
+  "BENIGN-004": {
+    "purpose": "approved endpoint scanner process access",
+    "approval": "Synthetic change ticket LAB-004 explicitly approves this activity",
+    "provenance": "Hand-authored synthetic authorized activity; not production telemetry"
+  },
+  "BENIGN-005": {
+    "purpose": "approved updater Run value",
+    "approval": "Synthetic change ticket LAB-005 explicitly approves this activity",
+    "provenance": "Hand-authored synthetic authorized activity; not production telemetry"
+  },
+  "BENIGN-006": {
+    "purpose": "approved service setup",
+    "approval": "Synthetic change ticket LAB-006 explicitly approves this activity",
+    "provenance": "Hand-authored synthetic authorized activity; not production telemetry"
+  },
+  "BENIGN-007": {
+    "purpose": "approved service ImagePath update",
+    "approval": "Synthetic change ticket LAB-007 explicitly approves this activity",
+    "provenance": "Hand-authored synthetic authorized activity; not production telemetry"
+  },
+  "BENIGN-008": {
+    "purpose": "approved unsigned developer DLL",
+    "approval": "Synthetic change ticket LAB-008 explicitly approves this activity",
+    "provenance": "Hand-authored synthetic authorized activity; not production telemetry"
+  },
+  "BENIGN-009": {
+    "purpose": "approved signed vendor DLL",
+    "approval": "Synthetic change ticket LAB-009 explicitly approves this activity",
+    "provenance": "Hand-authored synthetic authorized activity; not production telemetry"
+  },
+  "BENIGN-010": {
+    "purpose": "approved PowerShell DNS health check",
+    "approval": "Synthetic change ticket LAB-010 explicitly approves this activity",
+    "provenance": "Hand-authored synthetic authorized activity; not production telemetry"
+  },
+  "BENIGN-011": {
+    "purpose": "approved policy test file",
+    "approval": "Synthetic change ticket LAB-011 explicitly approves this activity",
+    "provenance": "Hand-authored synthetic authorized activity; not production telemetry"
+  },
+  "BENIGN-012": {
+    "purpose": "approved policy test cleanup",
+    "approval": "Synthetic change ticket LAB-012 explicitly approves this activity",
+    "provenance": "Hand-authored synthetic authorized activity; not production telemetry"
+  },
+  "BENIGN-013": {
+    "purpose": "approved loopback script network check",
+    "approval": "Synthetic change ticket LAB-013 explicitly approves this activity",
+    "provenance": "Hand-authored synthetic authorized activity; not production telemetry"
+  },
+  "BENIGN-014": {
+    "purpose": "approved PowerShell IPC pipe creation",
+    "approval": "Synthetic change ticket LAB-014 explicitly approves this activity",
+    "provenance": "Hand-authored synthetic authorized activity; not production telemetry"
+  },
+  "BENIGN-015": {
+    "purpose": "approved PowerShell IPC connection",
+    "approval": "Synthetic change ticket LAB-015 explicitly approves this activity",
+    "provenance": "Hand-authored synthetic authorized activity; not production telemetry"
+  },
+  "BENIGN-016": {
+    "purpose": "approved script completion",
+    "approval": "Synthetic change ticket LAB-016 explicitly approves this activity",
+    "provenance": "Hand-authored synthetic authorized activity; not production telemetry"
+  },
+  "BENIGN-017": {
+    "purpose": "approved editor completion",
+    "approval": "Synthetic change ticket LAB-017 explicitly approves this activity",
+    "provenance": "Hand-authored synthetic authorized activity; not production telemetry"
+  },
+  "BENIGN-018": {
+    "purpose": "approved loopback service logon",
+    "approval": "Synthetic change ticket LAB-018 explicitly approves this activity",
+    "provenance": "Hand-authored synthetic authorized activity; not production telemetry"
+  },
+  "BENIGN-019": {
+    "purpose": "approved service logoff",
+    "approval": "Synthetic change ticket LAB-019 explicitly approves this activity",
+    "provenance": "Hand-authored synthetic authorized activity; not production telemetry"
+  },
+  "BENIGN-020": {
+    "purpose": "approved administrator group context",
+    "approval": "Synthetic change ticket LAB-020 explicitly approves this activity",
+    "provenance": "Hand-authored synthetic authorized activity; not production telemetry"
+  },
+  "BENIGN-021": {
+    "purpose": "approved backup logon rights",
+    "approval": "Synthetic change ticket LAB-021 explicitly approves this activity",
+    "provenance": "Hand-authored synthetic authorized activity; not production telemetry"
+  },
+  "BENIGN-022": {
+    "purpose": "approved local HTTP diagnostic listener",
+    "approval": "Synthetic change ticket LAB-022 explicitly approves this activity",
+    "provenance": "Hand-authored synthetic authorized activity; not production telemetry"
+  },
+  "BENIGN-023": {
+    "purpose": "approved backup token enablement",
+    "approval": "Synthetic change ticket LAB-023 explicitly approves this activity",
+    "provenance": "Hand-authored synthetic authorized activity; not production telemetry"
+  },
+  "BENIGN-024": {
+    "purpose": "approved service token ACL maintenance",
+    "approval": "Synthetic change ticket LAB-024 explicitly approves this activity",
+    "provenance": "Hand-authored synthetic authorized activity; not production telemetry"
+  },
+  "BENIGN-025": {
+    "purpose": "approved WScript cleanup",
+    "approval": "Synthetic change ticket LAB-025 explicitly approves this activity",
+    "provenance": "Hand-authored synthetic authorized activity; not production telemetry"
+  },
+  "BENIGN-026": {
+    "purpose": "approved management handle closure",
+    "approval": "Synthetic change ticket LAB-026 explicitly approves this activity",
+    "provenance": "Hand-authored synthetic authorized activity; not production telemetry"
+  },
+  "BENIGN-027": {
+    "purpose": "approved updater script example comment",
+    "approval": "Synthetic change ticket LAB-027 explicitly approves this activity",
+    "provenance": "Hand-authored synthetic authorized activity; not production telemetry"
+  },
+  "BENIGN-028": {
+    "purpose": "approved application script without download markers",
+    "approval": "Synthetic change ticket LAB-028 explicitly approves this activity",
+    "provenance": "Hand-authored synthetic authorized activity; not production telemetry"
+  },
+  "BENIGN-029": {
+    "purpose": "approved audit-retention maintenance",
+    "approval": "Synthetic change ticket LAB-029 explicitly approves this activity",
+    "provenance": "Hand-authored synthetic authorized activity; not production telemetry"
+  },
+  "BENIGN-030": {
+    "purpose": "approved forensic Registry query use",
+    "approval": "Synthetic change ticket LAB-030 explicitly approves this activity",
+    "provenance": "Hand-authored synthetic authorized activity; not production telemetry"
+  },
+  "BENIGN-031": {
+    "purpose": "approved forensic Registry handle request",
+    "approval": "Synthetic change ticket LAB-031 explicitly approves this activity",
+    "provenance": "Hand-authored synthetic authorized activity; not production telemetry"
+  },
+  "BENIGN-032": {
+    "purpose": "approved module WebClient construction",
+    "approval": "Synthetic change ticket LAB-032 explicitly approves this activity",
+    "provenance": "Hand-authored synthetic authorized activity; not production telemetry"
+  },
+  "BENIGN-033": {
+    "purpose": "approved outbound script health check",
+    "approval": "Synthetic change ticket LAB-033 explicitly approves this activity",
+    "provenance": "Hand-authored synthetic authorized activity; not production telemetry"
+  },
+  "BENIGN-034": {
+    "purpose": "approved wildcard client bind",
+    "approval": "Synthetic change ticket LAB-034 explicitly approves this activity",
+    "provenance": "Hand-authored synthetic authorized activity; not production telemetry"
+  },
+  "BENIGN-035": {
+    "purpose": "approved backup raw-drive reading",
+    "approval": "Synthetic change ticket LAB-035 explicitly approves this activity",
+    "provenance": "Hand-authored synthetic authorized activity; not production telemetry"
+  },
+  "BENIGN-036": {
+    "purpose": "approved script diagnostic privilege attempt",
+    "approval": "Synthetic change ticket LAB-036 explicitly approves this activity",
+    "provenance": "Hand-authored synthetic authorized activity; not production telemetry"
+  },
+  "BENIGN-037": {
+    "purpose": "approved encoded administrative process creation",
+    "approval": "Synthetic change ticket LAB-037 explicitly approves this activity",
+    "provenance": "Hand-authored synthetic authorized activity; not production telemetry"
+  },
+  "BENIGN-038": {
+    "purpose": "approved debugger handle duplication",
+    "approval": "Synthetic change ticket LAB-038 explicitly approves this activity",
+    "provenance": "Hand-authored synthetic authorized activity; not production telemetry"
+  },
+  "BENIGN-039": {
+    "purpose": "approved legacy encoded management host",
+    "approval": "Synthetic change ticket LAB-039 explicitly approves this activity",
+    "provenance": "Hand-authored synthetic authorized activity; not production telemetry"
+  },
+  "BENIGN-040": {
+    "purpose": "approved management provider initialization",
+    "approval": "Synthetic change ticket LAB-040 explicitly approves this activity",
+    "provenance": "Hand-authored synthetic authorized activity; not production telemetry"
+  },
+  "BENIGN-041": {
+    "purpose": "approved encoded engine initialization",
+    "approval": "Synthetic change ticket LAB-041 explicitly approves this activity",
+    "provenance": "Hand-authored synthetic authorized activity; not production telemetry"
+  },
+  "BENIGN-042": {
+    "purpose": "approved console startup",
+    "approval": "Synthetic change ticket LAB-042 explicitly approves this activity",
+    "provenance": "Hand-authored synthetic authorized activity; not production telemetry"
+  },
+  "BENIGN-043": {
+    "purpose": "approved console ready",
+    "approval": "Synthetic change ticket LAB-043 explicitly approves this activity",
+    "provenance": "Hand-authored synthetic authorized activity; not production telemetry"
+  },
+  "BENIGN-044": {
+    "purpose": "approved local PowerShell IPC thread",
+    "approval": "Synthetic change ticket LAB-044 explicitly approves this activity",
+    "provenance": "Hand-authored synthetic authorized activity; not production telemetry"
+  },
+  "BENIGN-045": {
+    "purpose": "approved WMI inventory provider initialization",
+    "approval": "Synthetic change ticket LAB-045 explicitly approves this activity",
+    "provenance": "Hand-authored synthetic authorized activity; not production telemetry"
+  }
+}

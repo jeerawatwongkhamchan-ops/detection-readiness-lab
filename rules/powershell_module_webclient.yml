@@ -1,0 +1,22 @@
+title: PowerShell Module New-Object WebClient - Detlab
+id: 5b87dd1e-03d4-4a2c-8175-641d0ce3d30a
+status: experimental
+description: Investigate a recorded New-Object invocation with literal System.Net.WebClient binding; no download or execution verdict.
+author: Detection Readiness Lab
+references:
+  - https://learn.microsoft.com/en-us/troubleshoot/azure/virtual-machines/windows/debug-customscriptextension-runcommand-scripts
+logsource:
+  product: windows
+  category: powershell_module_webclient
+  service: powershell
+detection:
+  selection_command:
+    Payload|module_command: New-Object
+  selection_type:
+    Payload|module_typename: System.Net.WebClient
+  condition: selection_command and selection_type
+falsepositives:
+  - Approved network health checks or administrative automation
+  - Authorized updater scripts
+  - Developer tests using WebClient
+level: medium

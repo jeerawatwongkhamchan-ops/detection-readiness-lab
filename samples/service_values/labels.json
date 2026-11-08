@@ -1,0 +1,131 @@
+{
+  "26d91d47-7485-4918-a09b-9cff718c0851": {
+    "V01": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized service binary-configuration scenario specification",
+      "rationale": "Unauthorized actor sets service ImagePath; canonical target needs investigation, without proving a different old value or execution."
+    },
+    "V02": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized service binary-configuration scenario specification",
+      "rationale": "Unauthorized ServiceDll write; environment text is preserved and never expanded or loaded."
+    },
+    "V03": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized service binary-configuration scenario specification",
+      "rationale": "Unauthorized driver binary configuration write; target and action sufficient, Details absent in captured event."
+    },
+    "V04": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized service binary-configuration scenario specification",
+      "rationale": "Change record explicitly approves the backup service installer setting ImagePath."
+    },
+    "V05": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized service binary-configuration scenario specification",
+      "rationale": "Change record explicitly approves driver update and ImagePath setting."
+    },
+    "V06": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized service binary-configuration scenario specification",
+      "rationale": "Change record explicitly approves ServiceDll repair/restoration."
+    },
+    "V07": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized service binary-configuration scenario specification",
+      "rationale": "Authorized Start setting is outside the two target values."
+    },
+    "V08": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized service binary-configuration scenario specification",
+      "rationale": "Authorized noncanonical Parameters/ImagePath negative shape control."
+    },
+    "V09": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized service binary-configuration scenario specification",
+      "rationale": "Authorized user-hive test location, not the machine service tree."
+    },
+    "V10": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized service binary-configuration scenario specification",
+      "rationale": "Injected action negative control, not a normal Sysmon13 SetValue record; no unauthorized scenario."
+    },
+    "V11": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized service binary-configuration scenario specification",
+      "rationale": "Authorized similar-name test value outside exact ImagePath target."
+    },
+    "V12": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized service binary-configuration scenario specification",
+      "rationale": "Independent scenario requires unauthorized DLL-like service configuration review, but direct ServiceDll is outside this rule conventional Parameters/ServiceDll scope. This is a scope-limit FN; no claim Windows consumes this value or executes it."
+    },
+    "V13": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized service binary-configuration scenario specification",
+      "rationale": "Unauthorized scenario but target lost; label cannot repair missing evidence."
+    },
+    "V14": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized service binary-configuration scenario specification",
+      "rationale": "Unauthorized scenario but action lost; label cannot repair missing evidence."
+    },
+    "V15": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized service binary-configuration scenario specification",
+      "rationale": "Unauthorized active configuration according to independent scenario; collector lacks active-set mapping, so rule remains UNKNOWN."
+    },
+    "V16": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized service binary-configuration scenario specification",
+      "rationale": "Injected damaged target field; exclude from scoring."
+    },
+    "V17": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized service binary-configuration scenario specification",
+      "rationale": "Injected empty path component; exclude from scoring."
+    }
+  },
+  "2e3cda32-932c-4b16-9300-60ae4036991a": {
+    "V21": {
+      "expected_positive": true,
+      "source": "IMAGE-D19",
+      "rationale": "Unchanged PowerShell target."
+    }
+  },
+  "62c1d5e8-b0f1-4b35-a361-d3ba13e5eb84": {
+    "V22": {
+      "expected_positive": true,
+      "source": "IMAGE-D20",
+      "rationale": "Unchanged LSASS target."
+    }
+  },
+  "49e56192-32cf-4e0c-956d-42eb73b1597f": {
+    "V23": {
+      "expected_positive": true,
+      "source": "IMAGE-D21",
+      "rationale": "Unchanged Registry target."
+    }
+  },
+  "904647d2-5e19-40ea-830f-b2c53cf48d4c": {
+    "V24": {
+      "expected_positive": true,
+      "source": "IMAGE-D22",
+      "rationale": "Unchanged Audit target."
+    }
+  },
+  "b6aff1a8-bbe2-49d0-ae99-f399474bd09d": {
+    "V25": {
+      "expected_positive": true,
+      "source": "IMAGE-D01",
+      "rationale": "Scenario defines unauthorized target loading from AppData."
+    }
+  },
+  "693e71bb-9473-4f14-8a09-821bfb90065f": {
+    "V26": {
+      "expected_positive": true,
+      "source": "Independent synthetic scenario specification: unauthorized service/driver lifecycle investigation",
+      "rationale": "Scenario operator creates an unauthorized service configuration key; investigation required."
+    }
+  }
+}

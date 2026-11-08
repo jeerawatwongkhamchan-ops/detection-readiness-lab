@@ -1,0 +1,10 @@
+{"event_id": "A01", "source": "Microsoft-Windows-Security-Auditing", "EventID": 4624, "Channel": "Security", "LogonType": "3", "IpAddress": "::1"}
+{"event_id": "A02", "source": "Microsoft-Windows-Security-Auditing", "EventID": 4624, "Channel": "Security", "LogonType": 3, "IpAddress": "::1"}
+{"event_id": "A03", "source": "Microsoft-Windows-Security-Auditing", "EventID": 4624, "Channel": "Security", "LogonType": "3", "IpAddress": "::1"}
+{"event_id": "A04", "source": "Microsoft-Windows-Security-Auditing", "EventID": 4624, "Channel": "Security", "LogonType": "3", "IpAddress": "::1", "TargetUserSid": "S-1-5-18"}
+{"event_id": "A05", "source": "Microsoft-Windows-Security-Auditing", "EventID": 4624, "Channel": "Security", "LogonType": "3", "IpAddress": "::1"}
+{"event_id": "A06", "source": "Microsoft-Windows-Security-Auditing", "EventID": 4624, "Channel": "Security", "LogonType": "3", "IpAddress": "::1"}
+{"event_id": "A07", "source": "Microsoft-Windows-Security-Auditing", "EventID": 4624, "Channel": "Security", "LogonType": "2", "IpAddress": "::1"}
+{"event_id": "A08", "source": "Microsoft-Windows-Security-Auditing", "EventID": 4624, "Channel": "Security", "LogonType": "10", "IpAddress": "::1"}
+{"event_id": "A09", "source": "Microsoft-Windows-Security-Auditing", "EventID": 4624, "Channel": "Security", "LogonType": true, "IpAddress": "::1"}
+{"event_id": "A10", "source": "Microsoft-Windows-Security-Auditing", "EventID": 4624, "Channel": "Security", "IpAddress": "::1"}

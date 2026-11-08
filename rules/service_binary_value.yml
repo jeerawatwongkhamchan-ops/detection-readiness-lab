@@ -1,0 +1,24 @@
+title: Service ImagePath or ServiceDll Value Set - Detlab
+id: 26d91d47-7485-4918-a09b-9cff718c0851
+status: experimental
+description: Investigate canonical flattened service binary value-set targets; no prior-value or execution inference.
+author: Detection Readiness Lab
+references:
+  - https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+  - https://learn.microsoft.com/en-us/windows-hardware/drivers/install/hklm-system-currentcontrolset-services-registry-tree
+  - https://attack.mitre.org/techniques/T1543/003/
+logsource:
+  product: windows
+  category: registry_service_value
+  service: sysmon
+detection:
+  selection_path:
+    TargetObject|service_binary_value: ImagePath/ServiceDll
+  selection_action:
+    EventType|equals: SetValue
+  condition: selection_path and selection_action
+falsepositives:
+  - Approved service installation or binary upgrade
+  - Approved driver deployment or update
+  - Authorized service DLL repair or restoration
+level: medium

@@ -1,0 +1,19 @@
+{
+  "C01": {"expected_positive": true, "source": "COMPARISON-SCENARIO-C01", "rationale": "Scenario defines unauthorized encoded PowerShell startup; should be investigated."},
+  "C02": {"expected_positive": true, "source": "COMPARISON-SCENARIO-C02", "rationale": "Scenario defines unauthorized encoded startup with -enc, independently of rule spelling."},
+  "C03": {"expected_positive": true, "source": "COMPARISON-SCENARIO-C03", "rationale": "Scenario defines unauthorized encoded startup with mixed case and a quoted executable path."},
+  "C04": {"expected_positive": true, "source": "COMPARISON-SCENARIO-C04", "rationale": "Scenario defines unauthorized encoded startup with other host options."},
+  "C05": {"expected_positive": false, "source": "COMPARISON-SCENARIO-C05", "rationale": "Scenario explicitly authorizes this full-switch administrator activity; investigation-policy negative, although encoded behavior is present."},
+  "C06": {"expected_positive": false, "source": "COMPARISON-SCENARIO-C06", "rationale": "Scenario explicitly authorizes this short-switch administrator activity; measures potential added investigation noise."},
+  "C07": {"expected_positive": false, "source": "COMPARISON-SCENARIO-C07", "rationale": "Scenario identifies a collector executable, not the targeted PowerShell executable."},
+  "C08": {"expected_positive": false, "source": "COMPARISON-SCENARIO-C08", "rationale": "Executable has a different basename and is outside this detection target."},
+  "C09": {"expected_positive": false, "source": "COMPARISON-SCENARIO-C09", "rationale": "Executable extension differs from the target."},
+  "C10": {"expected_positive": false, "source": "COMPARISON-SCENARIO-C10", "rationale": "Scenario only prints a marker as literal command text, without encoded host startup."},
+  "C11": {"expected_positive": false, "source": "COMPARISON-SCENARIO-C11", "rationale": "Scenario passes a parameter to an approved script, not to the PowerShell host."},
+  "C12": {"expected_positive": false, "source": "COMPARISON-SCENARIO-C12", "rationale": "Scenario passes the short marker to an approved script, without encoded host startup."},
+  "C13": {"expected_positive": false, "source": "COMPARISON-SCENARIO-C13", "rationale": "Scenario launches Notepad, outside the targeted activity."},
+  "C14": {"expected_positive": false, "source": "COMPARISON-SCENARIO-C14", "rationale": "Scenario defines ordinary startup without encoded activity."},
+  "C15": {"expected_positive": false, "source": "COMPARISON-SCENARIO-C15", "rationale": "Short marker is printed inside command text, not used as a host option."},
+  "C16": {"expected_positive": false, "source": "COMPARISON-SCENARIO-C16", "rationale": "Scenario uses an implicit approved script path; trailing marker is script input."},
+  "C17": {"expected_positive": true, "source": "COMPARISON-SCENARIO-C17", "rationale": "Scenario defines unauthorized activity but deliberately withholds the command line; labels must not repair missing evidence."}
+}

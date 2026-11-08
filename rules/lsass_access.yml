@@ -1,0 +1,21 @@
+title: LSASS Access With Memory Read Rights - Detlab
+id: 62c1d5e8-b0f1-4b35-a361-d3ba13e5eb84
+status: experimental
+description: Sysmon 10 access to exact-basename lsass.exe with PROCESS_VM_READ in GrantedAccess. Investigation signal, not proof of memory reading or credential theft. Local Detlab operators, not standard Sigma modifiers.
+author: Detection Readiness Lab
+references:
+  - https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+  - https://learn.microsoft.com/en-us/windows/win32/procthread/process-security-and-access-rights
+logsource:
+  product: windows
+  category: process_access
+  service: sysmon
+detection:
+  selection_target:
+    TargetImage|win_basename: lsass.exe
+  selection_access:
+    GrantedAccess|bitmask_any: '0x0010'
+  condition: selection_target and selection_access
+falsepositives:
+  - Authorized security, diagnostic and administration tools can access LSASS with read rights.
+level: medium

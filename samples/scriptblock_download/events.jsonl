@@ -1,0 +1,10 @@
+{"event_id": "B01", "source": "Microsoft-Windows-PowerShell", "EventID": 4104, "ScriptBlockText": "System.Net.WebClient DownloadData"}
+{"event_id": "B02", "source": "Microsoft-Windows-PowerShell", "EventID": 4104, "ScriptBlockText": "System.Net.WebClient DownloadData"}
+{"event_id": "B03", "source": "Microsoft-Windows-PowerShell", "EventID": 4104, "ScriptBlockText": "System.Net.WebClient DownloadData"}
+{"event_id": "B04", "source": "Microsoft-Windows-PowerShell", "EventID": 4104, "ScriptBlockText": "System.Net.WebClient DownloadData"}
+{"event_id": "B05", "source": "Microsoft-Windows-PowerShell", "EventID": 4104, "ScriptBlockText": "# System.Net.WebClient DownloadData documentation"}
+{"event_id": "B06", "source": "Microsoft-Windows-PowerShell", "EventID": 4104, "ScriptBlockText": "System.Net.WebClient DownloadData"}
+{"event_id": "B07", "source": "Microsoft-Windows-PowerShell", "EventID": 4104, "ScriptBlockText": "System.Net.WebClient DownloadString"}
+{"event_id": "B08", "source": "Microsoft-Windows-PowerShell", "EventID": 4104, "ScriptBlockText": "System.Net.WebClient ('Download'+'Data')"}
+{"event_id": "B09", "source": "Microsoft-Windows-PowerShell", "EventID": 4104, "ScriptBlockText": null}
+{"event_id": "B10", "source": "Microsoft-Windows-PowerShell", "EventID": 4104}

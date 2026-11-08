@@ -1,0 +1,15 @@
+# Encoded PowerShell rule v2 contract
+
+User-authorized change: detect startup `-enc` and `-EncodedCommand`, improve executable-name specificity, and compare old/new results including false positives. Preserve `rules/powershell_encoded.yml` and its original sample labels unchanged.
+
+Implementation: add `rules/powershell_encoded_v2.yml` with two explicitly local operators, `Image|win_basename` and `CommandLine|powershell_encoded_switch`. They are Detlab extensions, not standard Sigma modifiers. Arbitrary regex, shell execution and general Sigma support remain excluded. Legacy endswith/contains behavior remains unchanged.
+
+Match scope: Windows Sysmon EventID 1, exact case-insensitive filename powershell.exe (bare or a Windows path). Parse the executable token and startup arguments using a bounded, documented Windows quoting model. Accept only -enc and -EncodedCommand with a nonempty following argument. Stop at -Command, -File or an implicit script/command body; never inspect their contents as host switches. Do not decode or execute payloads, infer authorization, or whitelist administrators. Malformed/unsupported startup syntax is UNKNOWN, not a confident negative. Other abbreviations, renamed binaries and pwsh.exe remain outside this change.
+
+The command executable token may be powershell or powershell.exe; the telemetry Image must still have the exact powershell.exe basename. Both conditions must hold. A basename is not binary signature verification. The parser follows the documented space/tab, double-quote and backslash model for ordinary startup arguments; unlike permissive Windows parsing, unclosed quotes and NUL/newline are intentionally UNKNOWN. It does not implement every Windows launcher/parser quirk, PowerShell version, obfuscation, payload validity or successful execution.
+
+Primary references: [Microsoft PowerShell.exe parameters](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_powershell_exe?view=powershell-5.1) and [Microsoft command-line quoting rules](https://learn.microsoft.com/en-us/cpp/c-language/parsing-c-command-line-arguments?view=msvc-170). The documented Command/File boundary is why text passed to the script is not scanned as a host switch.
+
+Work sequence: (1) failing regression/near-miss tests; (2) implement operators and add v2 rule; (3) compare identical synthetic labeled fixtures and pinned public data under both rules; (4) run full tests and browser checks; (5) record actual counts, unchanged hashes and limits.
+
+Scoring: dedicated new fixtures label investigation-policy outcomes (including explicit authorization), independently of engine output. This intentionally exposes benign encoded-activity FPs; these labels are not simply encoding-presence labels. Existing lesson samples retain their original broader scenario/authorization labels and are reported separately. Public recordings retain unknown ground truth: alert deltas are not FP/FN counts. Results on tuning data are development evidence, not held-out validation.

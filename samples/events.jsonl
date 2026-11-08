@@ -1,0 +1,6 @@
+{"event_id":"E-001","source":"Microsoft-Windows-Sysmon","EventID":1,"Image":"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe","CommandLine":"powershell.exe -EncodedCommand SAMPLE_TARGET"}
+{"event_id":"E-002","source":"Microsoft-Windows-Sysmon","EventID":1,"Image":"C:\\Windows\\System32\\notepad.exe","CommandLine":"notepad.exe notes.txt"}
+{"event_id":"E-003","source":"Microsoft-Windows-Sysmon","EventID":1,"Image":"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe","CommandLine":"powershell.exe -EncodedCommand SAMPLE_ADMIN"}
+{"event_id":"E-004","source":"Microsoft-Windows-Sysmon","EventID":1,"Image":"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe","CommandLine":"powershell.exe -File example.ps1"}
+{"event_id":"E-005","source":"Microsoft-Windows-Sysmon","EventID":1,"Image":"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"}
+{"event_id":"E-006","source":"Microsoft-Windows-Sysmon","EventID":1,"Image":"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe","CommandLine":"powershell.exe -EncodedCommand SAMPLE_UNLABELED"}

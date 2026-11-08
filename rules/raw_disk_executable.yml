@@ -1,0 +1,22 @@
+title: Raw Disk Reads From Recorded Executable Images - Detlab
+id: 8ec5e96a-58fb-4c28-91ec-aef4de6693d5
+status: experimental
+description: Low severity visibility into native raw-disk reads from recorded EXE images; System pseudoimage outside scope, no content recovery or authorization inference.
+author: Detection Readiness Lab
+references:
+  - https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+logsource:
+  product: windows
+  category: raw_disk_executable
+  service: sysmon
+detection:
+  selection_image:
+    Image|recorded_executable: EXE
+  selection_device:
+    Device|raw_disk_device: NativeDisk
+  condition: selection_image and selection_device
+falsepositives:
+  - Authorized backup applications reading raw disks
+  - Approved forensic imaging or acquisition
+  - Authorized disk diagnostics and maintenance
+level: low

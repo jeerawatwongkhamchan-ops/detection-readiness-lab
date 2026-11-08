@@ -1,0 +1,171 @@
+{
+  "8ec5e96a-58fb-4c28-91ec-aef4de6693d5": {
+    "R01": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized-raw-disk-read scenario",
+      "rationale": "Independent scenario establishes unauthorized raw-disk reading from a recorded EXE, without recovered-content proof."
+    },
+    "R02": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized-raw-disk-read scenario",
+      "rationale": "Independent scenario establishes unauthorized raw read from System.exe, which is not the System pseudoimage."
+    },
+    "R03": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized-raw-disk-read scenario",
+      "rationale": "Independent scenario establishes unauthorized EXE raw read with optional ProcessId absent."
+    },
+    "R04": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized-raw-disk-read scenario",
+      "rationale": "Change record explicitly approves raw-disk backup operations."
+    },
+    "R05": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized-raw-disk-read scenario",
+      "rationale": "Change record explicitly approves forensic disk imaging."
+    },
+    "R06": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized-raw-disk-read scenario",
+      "rationale": "Change record explicitly approves disk diagnostics and maintenance."
+    },
+    "R07": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized-raw-disk-read scenario",
+      "rationale": "Independent scenario establishes authorized System-context raw read, outside EXE subset."
+    },
+    "R08": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized-raw-disk-read scenario",
+      "rationale": "Injected non-EXE image suffix boundary control, outside fixed EXE subset."
+    },
+    "R09": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized-raw-disk-read scenario",
+      "rationale": "Authorized optical-device read outside fixed native harddisk/volume subset."
+    },
+    "R10": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized-raw-disk-read scenario",
+      "rationale": "Injected final-suffix boundary control; .exe.bak is outside EXE subset."
+    },
+    "R11": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized-raw-disk-read scenario",
+      "rationale": "Independent scenario establishes unauthorized driver/System-context raw read: scope-limit FN outside recorded EXE subset."
+    }
+  },
+  "2e3cda32-932c-4b16-9300-60ae4036991a": {
+    "R20": {
+      "expected_positive": true,
+      "source": "IMAGE-D19",
+      "rationale": "Unchanged PowerShell target."
+    }
+  },
+  "62c1d5e8-b0f1-4b35-a361-d3ba13e5eb84": {
+    "R21": {
+      "expected_positive": true,
+      "source": "IMAGE-D20",
+      "rationale": "Unchanged LSASS target."
+    }
+  },
+  "49e56192-32cf-4e0c-956d-42eb73b1597f": {
+    "R22": {
+      "expected_positive": true,
+      "source": "IMAGE-D21",
+      "rationale": "Unchanged Registry target."
+    }
+  },
+  "904647d2-5e19-40ea-830f-b2c53cf48d4c": {
+    "R23": {
+      "expected_positive": true,
+      "source": "IMAGE-D22",
+      "rationale": "Unchanged Audit target."
+    }
+  },
+  "b6aff1a8-bbe2-49d0-ae99-f399474bd09d": {
+    "R24": {
+      "expected_positive": true,
+      "source": "IMAGE-D01",
+      "rationale": "Scenario defines unauthorized target loading from AppData."
+    }
+  },
+  "693e71bb-9473-4f14-8a09-821bfb90065f": {
+    "R25": {
+      "expected_positive": true,
+      "source": "Independent synthetic scenario specification: unauthorized service/driver lifecycle investigation",
+      "rationale": "Scenario operator creates an unauthorized service configuration key; investigation required."
+    }
+  },
+  "26d91d47-7485-4918-a09b-9cff718c0851": {
+    "R26": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized service binary-configuration scenario specification",
+      "rationale": "Unauthorized actor sets service ImagePath; canonical target needs investigation, without proving a different old value or execution."
+    }
+  },
+  "1bc8cc83-12ec-4463-87f1-e958f2730259": {
+    "R27": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized sensitive Registry query investigation scenario",
+      "rationale": "Unauthorized actor uses query-value access on LSA; investigate, without claiming recovered secrets."
+    }
+  },
+  "9765bf6f-54d0-4eba-a130-6cc712ed0ac6": {
+    "R28": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized sensitive Registry handle-request investigation scenario",
+      "rationale": "Unauthorized actor requests LSA query access; grant and use are unverified."
+    }
+  },
+  "5b87dd1e-03d4-4a2c-8175-641d0ce3d30a": {
+    "R29": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized network-client construction investigation scenario",
+      "rationale": "Unauthorized operator records New-Object WebClient invocation and type binding; no successful creation or download inferred."
+    }
+  },
+  "13423acc-7f70-4010-9e71-e367016dd8c4": {
+    "R30": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized script-host DNS investigation scenario",
+      "rationale": "Unauthorized PowerShell DNS activity requires investigation; no connection or C2 claim."
+    }
+  },
+  "6c91e0f7-4503-4bd6-83ae-4c95f08425a5": {
+    "R31": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized outbound script-host WFP permit investigation scenario",
+      "rationale": "Unauthorized PowerShell outbound permit requires investigation; no remote acceptance or transfer claimed."
+    }
+  },
+  "648f1d2d-a582-4f56-831c-fd37ff24ab65": {
+    "R32": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized script-host local bind investigation scenario",
+      "rationale": "Unauthorized PowerShell wildcard bind permission needs review; not a listener or inbound reachability claim."
+    }
+  },
+  "bdbaf865-c359-49cb-9d4c-b034255833a2": {
+    "R33": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized-script-staging scenario",
+      "rationale": "Independent scenario establishes unauthorized PowerShell script staging, without execution proof."
+    }
+  },
+  "9fb84a70-f97b-4a15-887f-3f4aa61d8f39": {
+    "R34": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized-sensitive-token-enablement scenario",
+      "rationale": "Independent scenario establishes unauthorized enablement of a debug token privilege, without actual use proof."
+    }
+  },
+  "e94441cd-55ea-4b8a-b8f8-8aefc66369ea": {
+    "R35": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized-locally-initiated-script-network scenario",
+      "rationale": "Independent scenario establishes unauthorized PowerShell locally initiated network activity to an internal endpoint, without application success proof."
+    }
+  }
+}

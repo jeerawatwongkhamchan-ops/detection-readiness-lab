@@ -1,0 +1,23 @@
+{
+  "49e56192-32cf-4e0c-956d-42eb73b1597f": {
+    "R01": {"expected_positive": true, "source": "REG-R01", "rationale": "Scenario defines an unauthorized direct startup-value write."},
+    "R02": {"expected_positive": true, "source": "REG-R02", "rationale": "Scenario defines an unauthorized RunOnce write, independently of rule output."},
+    "R03": {"expected_positive": true, "source": "REG-R03", "rationale": "Scenario defines an unauthorized user-hive WOW6432Node startup write."},
+    "R04": {"expected_positive": false, "source": "REG-R04", "rationale": "Scenario explicitly authorizes this updater; policy-negative although behavior-positive."},
+    "R05": {"expected_positive": false, "source": "REG-R05", "rationale": "Scenario explicitly authorizes the installer to complete setup using RunOnce."},
+    "R06": {"expected_positive": false, "source": "REG-R06", "rationale": "RunOnceEx is outside this specific Run/RunOnce detection target, not proof of benignness."},
+    "R07": {"expected_positive": false, "source": "REG-R07", "rationale": "Scenario defines an approved nested settings key; flattened telemetry cannot resolve the key/value boundary, so exclude as UNKNOWN."},
+    "R08": {"expected_positive": false, "source": "REG-R08", "rationale": "RunTime is an unrelated registry location outside the target behavior."},
+    "R09": {"expected_positive": true, "source": "REG-R09", "rationale": "Scenario defines unauthorized activity but target telemetry is withheld."},
+    "R10": {"expected_positive": true, "source": "REG-R10", "rationale": "Scenario defines unauthorized activity but hive mapping is unresolved."},
+    "R11": {"expected_positive": true, "source": "REG-R11", "rationale": "Scenario defines unauthorized activity but EventType is withheld."},
+    "R12": {"expected_positive": true, "source": "REG-R12", "rationale": "Scenario defines unauthorized activity but target value identity is unavailable."},
+    "R14": {"expected_positive": false, "source": "REG-R14", "rationale": "Scenario explicitly authorizes application startup registration in the 32-bit view."}
+  },
+  "2e3cda32-932c-4b16-9300-60ae4036991a": {
+    "R15": {"expected_positive": true, "source": "REG-R15", "rationale": "Existing PowerShell rule must keep its target result unchanged."}
+  },
+  "62c1d5e8-b0f1-4b35-a361-d3ba13e5eb84": {
+    "R16": {"expected_positive": true, "source": "REG-R16", "rationale": "Existing LSASS rule must keep its target result unchanged."}
+  }
+}

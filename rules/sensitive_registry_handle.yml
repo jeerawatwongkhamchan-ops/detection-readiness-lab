@@ -1,0 +1,25 @@
+title: Sensitive Registry Query Handle Requested - Detlab
+id: 9765bf6f-54d0-4eba-a130-6cc712ed0ac6
+status: experimental
+description: Investigate requests for query-value access to SAM SECURITY LSA, without inferring grant or actual use.
+author: Detection Readiness Lab
+references:
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4656
+  - https://learn.microsoft.com/en-us/windows/win32/sysinfo/registry-key-security-and-access-rights
+logsource:
+  product: windows
+  category: registry_sensitive_handle
+  service: security
+detection:
+  selection_type:
+    ObjectType|equals: Key
+  selection_path:
+    ObjectName|sensitive_registry_tree: SAM/SECURITY/LSA
+  selection_access:
+    AccessMask|bitmask_any: '0x1'
+  condition: selection_type and selection_path and selection_access
+falsepositives:
+  - Approved backup recovery or security audit requests
+  - Authorized endpoint scanner requests
+  - Routine system administration requests to LSA
+level: medium

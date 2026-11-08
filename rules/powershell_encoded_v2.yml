@@ -1,0 +1,18 @@
+title: PowerShell Encoded Startup Argument - Detlab v2
+id: 2e3cda32-932c-4b16-9300-60ae4036991a
+status: experimental
+description: Detect -enc or -EncodedCommand as a startup argument of exact-basename powershell.exe. Uses local Detlab operators, not standard Sigma modifiers.
+author: Detection Readiness Lab
+logsource:
+  product: windows
+  category: process_creation
+  service: sysmon
+detection:
+  selection_image:
+    Image|win_basename: powershell.exe
+  selection_commandline:
+    CommandLine|powershell_encoded_switch: EncodedCommand
+  condition: selection_image and selection_commandline
+falsepositives:
+  - Authorized administrator or automation activity can also use encoded commands; authorization is not inferred.
+level: medium

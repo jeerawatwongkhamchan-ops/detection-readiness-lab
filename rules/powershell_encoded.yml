@@ -1,0 +1,18 @@
+title: PowerShell Encoded Command - Learning Rule
+id: d3b5a4a3-6e30-4f64-a789-0b0e24ced501
+status: experimental
+description: Learning rule for PowerShell process events with an encoded-command marker.
+author: Detection Readiness Lab
+logsource:
+  product: windows
+  category: process_creation
+  service: sysmon
+detection:
+  selection_image:
+    Image|endswith: powershell.exe
+  selection_commandline:
+    CommandLine|contains: '-EncodedCommand'
+  condition: selection_image and selection_commandline
+falsepositives:
+  - Authorized administrator scripts using encoded commands
+level: medium

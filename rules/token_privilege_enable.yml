@@ -1,0 +1,23 @@
+title: Monitored Sensitive Token Privileges Enabled - Detlab
+id: 9fb84a70-f97b-4a15-887f-3f4aa61d8f39
+status: experimental
+description: Low severity visibility into recorded enablement of a fixed sensitive token-privilege subset, not actual use, new rights assignment or elevation proof.
+author: Detection Readiness Lab
+references:
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4703
+  - https://learn.microsoft.com/en-us/windows/win32/secbp/changing-privileges-in-a-token
+logsource:
+  product: windows
+  category: token_privilege_enable
+  service: security
+detection:
+  selection_channel:
+    Channel|equals: Security
+  selection_privilege:
+    EnabledPrivilegeList|privilege_any: SensitiveTokenRights
+  condition: selection_channel and selection_privilege
+falsepositives:
+  - Authorized backup and restore operations
+  - Approved debugging or driver maintenance
+  - Routine service management or WMI activity adjusting token privileges
+level: low

@@ -1,0 +1,44 @@
+{
+  "056bf11e-dfed-4f59-b8a2-a73e1bc2b563": {
+    "L01": {
+      "expected_positive": true,
+      "source": "Independent synthetic logon authorization scenario",
+      "rationale": "Unauthorized logon investigation target"
+    },
+    "L02": {
+      "expected_positive": true,
+      "source": "Independent synthetic logon authorization scenario",
+      "rationale": "Unauthorized logon investigation target"
+    },
+    "L03": {
+      "expected_positive": true,
+      "source": "Independent synthetic logon authorization scenario",
+      "rationale": "Unauthorized logon investigation target"
+    },
+    "L04": {
+      "expected_positive": false,
+      "source": "Independent synthetic logon authorization scenario",
+      "rationale": "Explicitly approved SYSTEM/admin/backup logon or negative control"
+    },
+    "L05": {
+      "expected_positive": false,
+      "source": "Independent synthetic logon authorization scenario",
+      "rationale": "Explicitly approved SYSTEM/admin/backup logon or negative control"
+    },
+    "L06": {
+      "expected_positive": false,
+      "source": "Independent synthetic logon authorization scenario",
+      "rationale": "Explicitly approved SYSTEM/admin/backup logon or negative control"
+    },
+    "L07": {
+      "expected_positive": false,
+      "source": "Independent synthetic logon authorization scenario",
+      "rationale": "Explicitly approved SYSTEM/admin/backup logon or negative control"
+    },
+    "L08": {
+      "expected_positive": true,
+      "source": "Independent synthetic logon authorization scenario",
+      "rationale": "Unauthorized logon investigation target"
+    }
+  }
+}

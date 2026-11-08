@@ -1,0 +1,2 @@
+# Authorized activity stress set
+45 hand-authored synthetic records, not organizational telemetry. Each scenario has explicit authorization in scenarios.json. All are expected_negative for each applicable rule; no outputs were used to assign labels. Contains realistic approved activity that broad visibility rules should match. Some rules have no applicable events and must remain N/A. Reports do not estimate production FPR or prove the activity occurred. No commands or sample content are executed.

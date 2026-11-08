@@ -1,0 +1,44 @@
+{
+  "ea93a41e-cc29-45d1-8dcb-54a3f4ef7d30": {
+    "D01": {
+      "expected_positive": true,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Unauthorized script deletion investigation target"
+    },
+    "D02": {
+      "expected_positive": true,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Unauthorized script deletion investigation target"
+    },
+    "D03": {
+      "expected_positive": true,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Unauthorized script deletion investigation target"
+    },
+    "D04": {
+      "expected_positive": false,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Explicitly approved cleanup or negative filename control"
+    },
+    "D05": {
+      "expected_positive": false,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Explicitly approved cleanup or negative filename control"
+    },
+    "D06": {
+      "expected_positive": false,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Explicitly approved cleanup or negative filename control"
+    },
+    "D07": {
+      "expected_positive": false,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Explicitly approved cleanup or negative filename control"
+    },
+    "D08": {
+      "expected_positive": true,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Unauthorized script deletion investigation target"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{"source": "Microsoft-Windows-Sysmon", "EventID": 17, "Image": "powershell.exe", "PipeName": "\\PSHost.sample", "EventType": "CreatePipe", "event_id": "N01"}
+{"source": "Microsoft-Windows-Sysmon", "EventID": 17, "Image": "powershell.exe", "PipeName": "\\PSHost.sample", "EventType": "CreatePipe", "event_id": "N02"}
+{"source": "Microsoft-Windows-Sysmon", "EventID": 17, "Image": "powershell.exe", "PipeName": "\\PSHost.sample", "EventType": "CreatePipe", "event_id": "N03"}
+{"source": "Microsoft-Windows-Sysmon", "EventID": 17, "Image": "powershell.exe", "PipeName": "\\PSHost.sample", "EventType": "CreatePipe", "event_id": "N04"}
+{"source": "Microsoft-Windows-Sysmon", "EventID": 17, "Image": "powershell.exe", "PipeName": "\\PSHost.sample", "EventType": "CreatePipe", "event_id": "N05"}
+{"source": "Microsoft-Windows-Sysmon", "EventID": 17, "Image": "powershell.exe", "PipeName": "\\PSHost.sample", "EventType": "CreatePipe", "event_id": "N06"}
+{"source": "Microsoft-Windows-Sysmon", "EventID": 17, "Image": "svchost.exe", "PipeName": "\\PSHost.sample", "EventType": "CreatePipe", "event_id": "N07"}
+{"source": "Microsoft-Windows-Sysmon", "EventID": 17, "Image": "python.exe", "PipeName": "\\PSHost.sample", "EventType": "CreatePipe", "event_id": "N08"}
+{"source": "Microsoft-Windows-Sysmon", "EventID": 17, "Image": "powershell.exe", "PipeName": "&lt;Anonymous Pipe&gt;", "EventType": "CreatePipe", "event_id": "N09"}
+{"source": "Microsoft-Windows-Sysmon", "EventID": 17, "Image": "powershell.exe", "EventType": "CreatePipe", "event_id": "N10"}

@@ -1,0 +1,17 @@
+.venv/
+.local-tmp/
+__pycache__/
+*.pyc
+output/
+data/external/
+.browser-tools/
+tools/browser/node_modules/
+*.egg-info/
+build/
+dist/
+.verify-venv/
+PROGRESS.md
+samples/practice*.json*
+samples/evaluation-practice.jsonl
+rules/practice.yml
+rules/evaluation-practice.yml

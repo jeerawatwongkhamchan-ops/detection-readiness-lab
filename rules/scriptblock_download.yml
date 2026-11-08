@@ -1,0 +1,19 @@
+title: WebClient And DownloadData Markers In Script Block - Detlab
+id: 2ae90a0d-9cda-467e-a579-bef4d506cd16
+status: experimental
+description: Literal co-occurrence in recorded script-block text, including comments and strings; not invocation or download success proof.
+author: Detection Readiness Lab
+logsource:
+  product: windows
+  category: scriptblock_download
+  service: powershell
+detection:
+  selection_client:
+    ScriptBlockText|contains: System.Net.WebClient
+  selection_method:
+    ScriptBlockText|contains: DownloadData
+  condition: selection_client and selection_method
+falsepositives:
+  - Authorized updater or diagnostic scripts
+  - Documentation comments or quoted examples containing both markers
+level: low

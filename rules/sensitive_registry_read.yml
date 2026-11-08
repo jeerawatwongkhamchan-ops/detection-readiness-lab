@@ -1,0 +1,25 @@
+title: Sensitive Registry Key Value Query Used - Detlab
+id: 1bc8cc83-12ec-4463-87f1-e958f2730259
+status: experimental
+description: Investigate recorded value-query access to machine SAM, SECURITY and LSA Registry trees; not a credential theft verdict.
+author: Detection Readiness Lab
+references:
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4663
+  - https://learn.microsoft.com/en-us/windows/win32/sysinfo/registry-key-security-and-access-rights
+logsource:
+  product: windows
+  category: registry_sensitive_read
+  service: security
+detection:
+  selection_type:
+    ObjectType|equals: Key
+  selection_path:
+    ObjectName|sensitive_registry_tree: SAM/SECURITY/LSA
+  selection_access:
+    AccessMask|bitmask_any: '0x1'
+  condition: selection_type and selection_path and selection_access
+falsepositives:
+  - Approved backup and recovery software querying sensitive Registry keys
+  - Authorized security audit or endpoint scanner
+  - Routine system or administrative value queries under LSA
+level: medium

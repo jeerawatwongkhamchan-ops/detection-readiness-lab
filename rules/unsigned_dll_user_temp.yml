@@ -1,0 +1,21 @@
+title: Reported Unsigned DLL Loaded From User or Temp Path - Detlab
+id: b6aff1a8-bbe2-49d0-ae99-f399474bd09d
+status: experimental
+description: Sysmon7 with a reported unsigned DLL in explicitly declared AppData/Desktop/Downloads or local Temp directories. Candidate path heuristic, not ACL verification or proof of malicious side-loading. Local Detlab operators.
+author: Detection Readiness Lab
+references:
+  - https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+  - https://learn.microsoft.com/en-us/windows/security/operating-system-security/sysmon/read-tune-sysmon-events
+logsource:
+  product: windows
+  category: image_load
+  service: sysmon
+detection:
+  selection_path:
+    ImageLoaded|candidate_dll_location: UserTemp
+  selection_unsigned:
+    Signed|boolean_equals: false
+  condition: selection_path and selection_unsigned
+falsepositives:
+  - Approved developer builds, application updaters and installers can load unsigned DLLs from these paths.
+level: medium

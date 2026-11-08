@@ -1,0 +1,178 @@
+{
+  "f1c4e8e2-ec15-4b6b-9985-a2859e2cf0e9": {
+    "K01": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized-script-privileged-service-call scenario",
+      "rationale": "Independent scenario establishes an unauthorized script-host privileged service-call attempt; failed audit is not successful use proof."
+    },
+    "K02": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized-script-privileged-service-call scenario",
+      "rationale": "Independent scenario establishes an unauthorized WSH profiling-privilege call attempt."
+    },
+    "K03": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized-script-privileged-service-call scenario",
+      "rationale": "Independent scenario establishes an unauthorized HTA service-call attempt with optional outcome/service/ProcessId absent."
+    },
+    "K04": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized-script-privileged-service-call scenario",
+      "rationale": "Change record explicitly approves an administrative profiling call attempt, even when the call fails."
+    },
+    "K05": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized-script-privileged-service-call scenario",
+      "rationale": "Change record explicitly approves script global-object operations; supplied success audit does not establish maliciousness."
+    },
+    "K06": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized-script-privileged-service-call scenario",
+      "rationale": "Change record explicitly approves a developer diagnostic call attempt that fails; failure does not imply unauthorized intent."
+    },
+    "K07": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized-script-privileged-service-call scenario",
+      "rationale": "Authorized non-script caller outside fixed host list."
+    },
+    "K08": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized-script-privileged-service-call scenario",
+      "rationale": "No named privilege supplied in the required service-call field."
+    },
+    "K09": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized-script-privileged-service-call scenario",
+      "rationale": "Injected exact-basename boundary control outside fixed host list."
+    },
+    "K10": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized-script-privileged-service-call scenario",
+      "rationale": "No named privilege supplied; enabled-token field and Message are not substitutes."
+    },
+    "K11": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized-script-privileged-service-call scenario",
+      "rationale": "Independent unauthorized Python privileged service-call scenario: scope-limit FN outside fixed host list."
+    }
+  },
+  "2e3cda32-932c-4b16-9300-60ae4036991a": {
+    "K20": {
+      "expected_positive": true,
+      "source": "IMAGE-D19",
+      "rationale": "Unchanged PowerShell target."
+    }
+  },
+  "62c1d5e8-b0f1-4b35-a361-d3ba13e5eb84": {
+    "K21": {
+      "expected_positive": true,
+      "source": "IMAGE-D20",
+      "rationale": "Unchanged LSASS target."
+    }
+  },
+  "49e56192-32cf-4e0c-956d-42eb73b1597f": {
+    "K22": {
+      "expected_positive": true,
+      "source": "IMAGE-D21",
+      "rationale": "Unchanged Registry target."
+    }
+  },
+  "904647d2-5e19-40ea-830f-b2c53cf48d4c": {
+    "K23": {
+      "expected_positive": true,
+      "source": "IMAGE-D22",
+      "rationale": "Unchanged Audit target."
+    }
+  },
+  "b6aff1a8-bbe2-49d0-ae99-f399474bd09d": {
+    "K24": {
+      "expected_positive": true,
+      "source": "IMAGE-D01",
+      "rationale": "Scenario defines unauthorized target loading from AppData."
+    }
+  },
+  "693e71bb-9473-4f14-8a09-821bfb90065f": {
+    "K25": {
+      "expected_positive": true,
+      "source": "Independent synthetic scenario specification: unauthorized service/driver lifecycle investigation",
+      "rationale": "Scenario operator creates an unauthorized service configuration key; investigation required."
+    }
+  },
+  "26d91d47-7485-4918-a09b-9cff718c0851": {
+    "K26": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized service binary-configuration scenario specification",
+      "rationale": "Unauthorized actor sets service ImagePath; canonical target needs investigation, without proving a different old value or execution."
+    }
+  },
+  "1bc8cc83-12ec-4463-87f1-e958f2730259": {
+    "K27": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized sensitive Registry query investigation scenario",
+      "rationale": "Unauthorized actor uses query-value access on LSA; investigate, without claiming recovered secrets."
+    }
+  },
+  "9765bf6f-54d0-4eba-a130-6cc712ed0ac6": {
+    "K28": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized sensitive Registry handle-request investigation scenario",
+      "rationale": "Unauthorized actor requests LSA query access; grant and use are unverified."
+    }
+  },
+  "5b87dd1e-03d4-4a2c-8175-641d0ce3d30a": {
+    "K29": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized network-client construction investigation scenario",
+      "rationale": "Unauthorized operator records New-Object WebClient invocation and type binding; no successful creation or download inferred."
+    }
+  },
+  "13423acc-7f70-4010-9e71-e367016dd8c4": {
+    "K30": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized script-host DNS investigation scenario",
+      "rationale": "Unauthorized PowerShell DNS activity requires investigation; no connection or C2 claim."
+    }
+  },
+  "6c91e0f7-4503-4bd6-83ae-4c95f08425a5": {
+    "K31": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized outbound script-host WFP permit investigation scenario",
+      "rationale": "Unauthorized PowerShell outbound permit requires investigation; no remote acceptance or transfer claimed."
+    }
+  },
+  "648f1d2d-a582-4f56-831c-fd37ff24ab65": {
+    "K32": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized script-host local bind investigation scenario",
+      "rationale": "Unauthorized PowerShell wildcard bind permission needs review; not a listener or inbound reachability claim."
+    }
+  },
+  "bdbaf865-c359-49cb-9d4c-b034255833a2": {
+    "K33": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized-script-staging scenario",
+      "rationale": "Independent scenario establishes unauthorized PowerShell script staging, without execution proof."
+    }
+  },
+  "9fb84a70-f97b-4a15-887f-3f4aa61d8f39": {
+    "K34": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized-sensitive-token-enablement scenario",
+      "rationale": "Independent scenario establishes unauthorized enablement of a debug token privilege, without actual use proof."
+    }
+  },
+  "e94441cd-55ea-4b8a-b8f8-8aefc66369ea": {
+    "K35": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized-locally-initiated-script-network scenario",
+      "rationale": "Independent scenario establishes unauthorized PowerShell locally initiated network activity to an internal endpoint, without application success proof."
+    }
+  },
+  "8ec5e96a-58fb-4c28-91ec-aef4de6693d5": {
+    "K36": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized-raw-disk-read scenario",
+      "rationale": "Independent scenario establishes unauthorized raw-disk reading from a recorded EXE, without recovered-content proof."
+    }
+  }
+}

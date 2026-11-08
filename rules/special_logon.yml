@@ -1,0 +1,21 @@
+title: Monitored Special Privileges Assigned To New Logon - Detlab
+id: 056bf11e-dfed-4f59-b8a2-a73e1bc2b563
+status: experimental
+description: Low severity visibility into special privileges assigned to new logons, not token enablement or unauthorized elevation proof.
+author: Detection Readiness Lab
+logsource:
+  product: windows
+  category: special_logon
+  service: security
+detection:
+  selection_channel:
+    Channel|equals: Security
+  selection_privilege:
+    PrivilegeList|privilege_assigned: SensitiveLogonRights
+  condition: selection_channel and selection_privilege
+falsepositives:
+  - Approved SYSTEM and service logons
+  - Authorized administrator and backup logons
+level: low
+references:
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4672

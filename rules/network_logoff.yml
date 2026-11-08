@@ -1,0 +1,21 @@
+title: Network Logon Session Ended - Detlab
+id: ad25d7db-9e81-4140-a747-af8b6929e9a6
+status: experimental
+description: Recorded Network type3 session termination; not user-initiated logoff or authorization proof.
+author: Detection Readiness Lab
+references:
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4624
+logsource:
+  product: windows
+  category: network_logoff
+  service: security
+detection:
+  selection_channel:
+    Channel|equals: Security
+  selection_type:
+    LogonType|network_logon: Network3
+  condition: selection_channel and selection_type
+falsepositives:
+  - Approved local service or machine-account logons
+  - Authorized network administration or file access
+level: low

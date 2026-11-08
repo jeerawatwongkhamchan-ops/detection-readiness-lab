@@ -1,0 +1,10 @@
+{"event_id": "T01", "source": "Microsoft-Windows-Sysmon", "EventID": 5, "Image": "wscript.exe"}
+{"event_id": "T02", "source": "Microsoft-Windows-Sysmon", "EventID": 5, "Image": "wscript.exe"}
+{"event_id": "T03", "source": "Microsoft-Windows-Sysmon", "EventID": 5, "Image": "wscript.exe"}
+{"event_id": "T04", "source": "Microsoft-Windows-Sysmon", "EventID": 5, "Image": "wscript.exe"}
+{"event_id": "T05", "source": "Microsoft-Windows-Sysmon", "EventID": 5, "Image": "wscript.exe"}
+{"event_id": "T06", "source": "Microsoft-Windows-Sysmon", "EventID": 5, "Image": "wscript.exe"}
+{"event_id": "T07", "source": "Microsoft-Windows-Sysmon", "EventID": 5, "Image": "whoami.exe"}
+{"event_id": "T08", "source": "Microsoft-Windows-Sysmon", "EventID": 5, "Image": "python.exe"}
+{"event_id": "T09", "source": "Microsoft-Windows-Sysmon", "EventID": 5, "Image": null}
+{"event_id": "T10", "source": "Microsoft-Windows-Sysmon", "EventID": 5}

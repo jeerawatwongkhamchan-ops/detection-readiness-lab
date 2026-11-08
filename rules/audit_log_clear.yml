@@ -1,0 +1,20 @@
+title: Windows Security Audit Log Cleared - Detlab
+id: 904647d2-5e19-40ea-830f-b2c53cf48d4c
+status: experimental
+description: Detect canonical Microsoft-Windows-Eventlog Event1102 on the Security channel. A recorded clear is an investigation signal, not proof of malicious intent. Local Detlab source profile; no log-clearing command is executed.
+author: Detection Readiness Lab
+references:
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-1102
+logsource:
+  product: windows
+  category: audit_log_clear
+  service: security
+detection:
+  selection_event:
+    EventID|equals: 1102
+  selection_channel:
+    Channel|equals: Security
+  condition: selection_event and selection_channel
+falsepositives:
+  - Explicitly approved maintenance or incident-response exercises can clear Security logs; approval is not inferred from account name.
+level: high

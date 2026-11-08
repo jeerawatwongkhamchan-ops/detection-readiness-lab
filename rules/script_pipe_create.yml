@@ -1,0 +1,24 @@
+title: Script Host Named Pipe Creation - Detlab
+id: af99158a-48b1-499b-8022-8262f642818a
+status: experimental
+description: Recorded script-host local named-pipe creation, not peer identity, impersonation or C2 proof.
+author: Detection Readiness Lab
+references:
+  - https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+logsource:
+  product: windows
+  category: script_pipe_create
+  service: sysmon
+detection:
+  selection_image:
+    Image|script_host: PowerShell/WSH/HTA
+  selection_pipe:
+    PipeName|named_pipe: LocalASCII
+  selection_action:
+    EventType|equals: CreatePipe
+  condition: selection_image and selection_pipe and selection_action
+falsepositives:
+  - Approved management automation using local IPC
+  - Authorized developer pipe tests
+  - Approved administrative diagnostics
+level: low

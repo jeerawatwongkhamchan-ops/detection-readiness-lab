@@ -1,0 +1,44 @@
+{
+  "62702123-c9b4-49b6-96c6-e483f7499563": {
+    "T01": {
+      "expected_positive": true,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Unauthorized process lifecycle investigation target"
+    },
+    "T02": {
+      "expected_positive": true,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Unauthorized process lifecycle investigation target"
+    },
+    "T03": {
+      "expected_positive": true,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Unauthorized process lifecycle investigation target"
+    },
+    "T04": {
+      "expected_positive": false,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Explicitly approved script completion or negative process control"
+    },
+    "T05": {
+      "expected_positive": false,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Explicitly approved script completion or negative process control"
+    },
+    "T06": {
+      "expected_positive": false,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Explicitly approved script completion or negative process control"
+    },
+    "T07": {
+      "expected_positive": false,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Explicitly approved script completion or negative process control"
+    },
+    "T08": {
+      "expected_positive": true,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Unauthorized process lifecycle investigation target"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "E-001": {
+    "expected_positive": true,
+    "source": "SCENARIO-01",
+    "rationale": "The synthetic scenario defines this as target PowerShell activity using the encoded-command marker; this is not inferred from the rule result."
+  },
+  "E-002": {
+    "expected_positive": false,
+    "source": "SCENARIO-02",
+    "rationale": "The synthetic scenario defines an ordinary Notepad launch outside the target activity."
+  },
+  "E-003": {
+    "expected_positive": false,
+    "source": "SCENARIO-03",
+    "rationale": "The synthetic scenario explicitly authorizes this administrator activity despite its encoded-command marker."
+  },
+  "E-004": {
+    "expected_positive": true,
+    "source": "SCENARIO-04",
+    "rationale": "The synthetic scenario defines target PowerShell activity launched via a script file; the original marker-only rule is intentionally narrow."
+  },
+  "E-005": {
+    "expected_positive": true,
+    "source": "SCENARIO-05",
+    "rationale": "The synthetic scenario defines target activity, but CommandLine was deliberately omitted; known ground truth does not supply the missing telemetry."
+  }
+}

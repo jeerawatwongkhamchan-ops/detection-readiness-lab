@@ -1,0 +1,21 @@
+title: Successful Network Logon Session - Detlab
+id: ae9e6e08-2f78-47f4-93f7-5034d8f61f29
+status: experimental
+description: Network type3 session visibility including loopback, not lateral movement or authorization proof.
+author: Detection Readiness Lab
+references:
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4624
+logsource:
+  product: windows
+  category: network_logon
+  service: security
+detection:
+  selection_channel:
+    Channel|equals: Security
+  selection_type:
+    LogonType|network_logon: Network3
+  condition: selection_channel and selection_type
+falsepositives:
+  - Approved local service or machine-account logons
+  - Authorized network administration or file access
+level: low

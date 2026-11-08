@@ -1,0 +1,18 @@
+{
+  "2e3cda32-932c-4b16-9300-60ae4036991a": {
+    "P01": {"expected_positive": true, "source": "MULTI-P01", "rationale": "Scenario explicitly defines unauthorized encoded PowerShell startup."},
+    "P02": {"expected_positive": false, "source": "MULTI-P02", "rationale": "Approved script without encoded host startup."},
+    "P03": {"expected_positive": false, "source": "MULTI-P03", "rationale": "Explicitly authorized encoded automation; a deliberate investigation-policy false positive."},
+    "P04": {"expected_positive": true, "source": "MULTI-P04", "rationale": "Scenario defines unauthorized activity but withholds CommandLine; truth must not repair missing evidence."}
+  },
+  "62c1d5e8-b0f1-4b35-a361-d3ba13e5eb84": {
+    "L01": {"expected_positive": true, "source": "MULTI-L01", "rationale": "Scenario explicitly defines unauthorized access to LSASS with VM_READ rights."},
+    "L02": {"expected_positive": false, "source": "MULTI-L02", "rationale": "Scenario defines authorized query-only access without the read right."},
+    "L03": {"expected_positive": false, "source": "MULTI-L03", "rationale": "Scenario explicitly authorizes a security scanner; presence of read rights does not supply authorization context to the rule."},
+    "L04": {"expected_positive": false, "source": "MULTI-L04", "rationale": "Target is Notepad, outside the declared LSASS behavior."},
+    "L05": {"expected_positive": true, "source": "MULTI-L05", "rationale": "Scenario defines unauthorized read activity but deliberately withholds the access mask."},
+    "L06": {"expected_positive": true, "source": "MULTI-L06", "rationale": "Scenario defines unauthorized read activity but supplies unusable access-mask evidence."},
+    "L07": {"expected_positive": true, "source": "MULTI-L07", "rationale": "Scenario defines unauthorized LSASS read access, represented by integer mask 16."},
+    "L08": {"expected_positive": false, "source": "MULTI-L08", "rationale": "Target has a different basename; it is not LSASS."}
+  }
+}

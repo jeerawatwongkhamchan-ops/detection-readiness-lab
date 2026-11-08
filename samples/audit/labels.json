@@ -1,0 +1,23 @@
+{
+  "904647d2-5e19-40ea-830f-b2c53cf48d4c": {
+    "A01": {"expected_positive": true, "source": "AUDIT-A01", "rationale": "Scenario defines an unauthorized Security Audit Log clear."},
+    "A02": {"expected_positive": true, "source": "AUDIT-A02", "rationale": "Scenario defines unauthorized clearing using Administrator; account name does not supply approval."},
+    "A03": {"expected_positive": true, "source": "AUDIT-A03", "rationale": "Scenario defines unauthorized clearing; missing actor context does not invalidate canonical source/channel evidence."},
+    "A04": {"expected_positive": false, "source": "AUDIT-A04", "rationale": "Scenario explicitly approves maintenance after archival; policy-negative despite an observed clear."},
+    "A05": {"expected_positive": false, "source": "AUDIT-A05", "rationale": "Scenario explicitly approves an isolated incident-response exercise."},
+    "A06": {"expected_positive": false, "source": "AUDIT-A06", "rationale": "System channel does not satisfy this Security-channel target; inconsistent mapping needs review, not a claim of safety."},
+    "A07": {"expected_positive": false, "source": "AUDIT-A07", "rationale": "Application channel is outside the declared Security-channel condition."},
+    "A08": {"expected_positive": true, "source": "AUDIT-A08", "rationale": "Scenario defines unauthorized clearing but deliberately withholds the channel; labels must not repair telemetry."},
+    "A09": {"expected_positive": true, "source": "AUDIT-A09", "rationale": "Scenario defines unauthorized clearing but supplies invalid channel evidence."},
+    "A18": {"expected_positive": false, "source": "AUDIT-A18", "rationale": "Scenario explicitly approves training-machine reset after archival."}
+  },
+  "2e3cda32-932c-4b16-9300-60ae4036991a": {
+    "A15": {"expected_positive": true, "source": "AUDIT-A15", "rationale": "Unchanged target PowerShell activity."}
+  },
+  "62c1d5e8-b0f1-4b35-a361-d3ba13e5eb84": {
+    "A16": {"expected_positive": true, "source": "AUDIT-A16", "rationale": "Unchanged target LSASS access."}
+  },
+  "49e56192-32cf-4e0c-956d-42eb73b1597f": {
+    "A17": {"expected_positive": true, "source": "AUDIT-A17", "rationale": "Unchanged unauthorized Registry startup-value write."}
+  }
+}

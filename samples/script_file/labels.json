@@ -1,0 +1,150 @@
+{
+  "bdbaf865-c359-49cb-9d4c-b034255833a2": {
+    "F01": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized-script-staging scenario",
+      "rationale": "Independent scenario establishes unauthorized PowerShell script staging, without execution proof."
+    },
+    "F02": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized-script-staging scenario",
+      "rationale": "Independent scenario establishes unauthorized JavaScript staging in Downloads."
+    },
+    "F03": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized-script-staging scenario",
+      "rationale": "Independent scenario establishes unauthorized batch script overwrite; creator image is optional."
+    },
+    "F04": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized-script-staging scenario",
+      "rationale": "Change record explicitly approves a routine PowerShell policy-test artefact; filename alone is not trust."
+    },
+    "F05": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized-script-staging scenario",
+      "rationale": "Change record explicitly approves updater script staging in Temp."
+    },
+    "F06": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized-script-staging scenario",
+      "rationale": "Change record explicitly approves a developer saving a script on Desktop."
+    },
+    "F07": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized-script-staging scenario",
+      "rationale": "Authorized text document, outside fixed script suffix list."
+    },
+    "F08": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized-script-staging scenario",
+      "rationale": "Authorized script in Program Files, outside declared candidate locations."
+    },
+    "F09": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized-script-staging scenario",
+      "rationale": "Authorized script in Tempest: exact folder boundary does not match Temp."
+    },
+    "F10": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized-script-staging scenario",
+      "rationale": "Authorized text file with script-looking intermediate extension."
+    },
+    "F11": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized-script-staging scenario",
+      "rationale": "Independent unauthorized Python staging scenario: scope-limit FN outside fixed suffix list."
+    }
+  },
+  "2e3cda32-932c-4b16-9300-60ae4036991a": {
+    "F20": {
+      "expected_positive": true,
+      "source": "IMAGE-D19",
+      "rationale": "Unchanged PowerShell target."
+    }
+  },
+  "62c1d5e8-b0f1-4b35-a361-d3ba13e5eb84": {
+    "F21": {
+      "expected_positive": true,
+      "source": "IMAGE-D20",
+      "rationale": "Unchanged LSASS target."
+    }
+  },
+  "49e56192-32cf-4e0c-956d-42eb73b1597f": {
+    "F22": {
+      "expected_positive": true,
+      "source": "IMAGE-D21",
+      "rationale": "Unchanged Registry target."
+    }
+  },
+  "904647d2-5e19-40ea-830f-b2c53cf48d4c": {
+    "F23": {
+      "expected_positive": true,
+      "source": "IMAGE-D22",
+      "rationale": "Unchanged Audit target."
+    }
+  },
+  "b6aff1a8-bbe2-49d0-ae99-f399474bd09d": {
+    "F24": {
+      "expected_positive": true,
+      "source": "IMAGE-D01",
+      "rationale": "Scenario defines unauthorized target loading from AppData."
+    }
+  },
+  "693e71bb-9473-4f14-8a09-821bfb90065f": {
+    "F25": {
+      "expected_positive": true,
+      "source": "Independent synthetic scenario specification: unauthorized service/driver lifecycle investigation",
+      "rationale": "Scenario operator creates an unauthorized service configuration key; investigation required."
+    }
+  },
+  "26d91d47-7485-4918-a09b-9cff718c0851": {
+    "F26": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized service binary-configuration scenario specification",
+      "rationale": "Unauthorized actor sets service ImagePath; canonical target needs investigation, without proving a different old value or execution."
+    }
+  },
+  "1bc8cc83-12ec-4463-87f1-e958f2730259": {
+    "F27": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized sensitive Registry query investigation scenario",
+      "rationale": "Unauthorized actor uses query-value access on LSA; investigate, without claiming recovered secrets."
+    }
+  },
+  "9765bf6f-54d0-4eba-a130-6cc712ed0ac6": {
+    "F28": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized sensitive Registry handle-request investigation scenario",
+      "rationale": "Unauthorized actor requests LSA query access; grant and use are unverified."
+    }
+  },
+  "5b87dd1e-03d4-4a2c-8175-641d0ce3d30a": {
+    "F29": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized network-client construction investigation scenario",
+      "rationale": "Unauthorized operator records New-Object WebClient invocation and type binding; no successful creation or download inferred."
+    }
+  },
+  "13423acc-7f70-4010-9e71-e367016dd8c4": {
+    "F30": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized script-host DNS investigation scenario",
+      "rationale": "Unauthorized PowerShell DNS activity requires investigation; no connection or C2 claim."
+    }
+  },
+  "6c91e0f7-4503-4bd6-83ae-4c95f08425a5": {
+    "F31": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized outbound script-host WFP permit investigation scenario",
+      "rationale": "Unauthorized PowerShell outbound permit requires investigation; no remote acceptance or transfer claimed."
+    }
+  },
+  "648f1d2d-a582-4f56-831c-fd37ff24ab65": {
+    "F32": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized script-host local bind investigation scenario",
+      "rationale": "Unauthorized PowerShell wildcard bind permission needs review; not a listener or inbound reachability claim."
+    }
+  }
+}

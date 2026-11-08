@@ -1,0 +1,23 @@
+title: Tcp Wildcard Listen - Detlab
+id: 104c2e2f-4cb4-5215-9d83-ad6e6b6c2bea
+status: experimental
+description: Narrow lifecycle/listener visibility, not malicious intent or authorization
+  proof.
+author: Detection Readiness Lab
+logsource:
+  product: windows
+  category: tcp_wildcard_listen
+  service: detlab_final
+detection:
+  selection_channel:
+    Channel|equals: Security
+  selection_address:
+    SourceAddress|listen_wildcard: Unspecified
+  selection_protocol:
+    Protocol|tcp_protocol: TCP6
+  selection_port:
+    SourcePort|listen_port: NonzeroUInt16
+  condition: selection_channel and selection_address and selection_protocol and selection_port
+falsepositives:
+- Ordinary approved lifecycle, diagnostic or listener activity
+level: low

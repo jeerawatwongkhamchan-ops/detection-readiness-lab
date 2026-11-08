@@ -1,0 +1,22 @@
+title: Script Host Privileged System Service Call Attempt - Detlab
+id: f1c4e8e2-ec15-4b6b-9985-a2859e2cf0e9
+status: experimental
+description: Low severity visibility into script-host privileged system service-call attempts naming privileges, including failed audits; not successful use or elevation proof.
+author: Detection Readiness Lab
+references:
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4673
+logsource:
+  product: windows
+  category: script_privileged_call
+  service: security
+detection:
+  selection_process:
+    ProcessName|script_host: PowerShell/WSH/HTA
+  selection_privilege:
+    PrivilegeList|privilege_named: Present
+  condition: selection_process and selection_privilege
+falsepositives:
+  - Approved administrative profiling or diagnostics from script hosts
+  - Authorized scripts attempting global-object operations
+  - Routine developer or management scripts including failed calls
+level: low

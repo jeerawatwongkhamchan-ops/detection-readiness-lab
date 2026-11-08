@@ -1,0 +1,19 @@
+title: Powershell Ipc - Detlab
+id: e7deeced-15e0-59b7-b019-b6d1a3f9c220
+status: experimental
+description: Narrow lifecycle/listener visibility, not malicious intent or authorization
+  proof.
+author: Detection Readiness Lab
+logsource:
+  product: windows
+  category: powershell_ipc
+  service: detlab_final
+detection:
+  selection_channel:
+    Channel|equals: Microsoft-Windows-PowerShell/Operational
+  selection_message:
+    Message|contains: 'Windows PowerShell has started an IPC listening thread on process:'
+  condition: selection_channel and selection_message
+falsepositives:
+- Ordinary approved lifecycle, diagnostic or listener activity
+level: low

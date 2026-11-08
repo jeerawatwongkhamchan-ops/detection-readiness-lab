@@ -1,0 +1,21 @@
+title: Security Audit Script Host Process Exited - Detlab
+id: 17cd0283-e01e-439a-85a2-053478621bde
+status: experimental
+description: Low severity Security4689 script-host exit context; raw exit status does not establish task success or authorization.
+author: Detection Readiness Lab
+references:
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4689
+logsource:
+  product: windows
+  category: security_script_termination
+  service: security
+detection:
+  selection_channel:
+    Channel|equals: Security
+  selection_process:
+    ProcessName|script_host: PowerShell/WSH/HTA
+  condition: selection_channel and selection_process
+falsepositives:
+  - Ordinary approved administrative or developer script exits
+  - Authorized script-host shutdown
+level: low

@@ -1,0 +1,10 @@
+{"event_id": "X01", "source": "Microsoft-Windows-Security-Auditing", "EventID": 4689, "Channel": "Security", "ProcessName": "wscript.exe", "Status": "0x0", "ExecutionProcessID": 4}
+{"event_id": "X02", "source": "Microsoft-Windows-Security-Auditing", "EventID": 4689, "Channel": "Security", "ProcessName": "wscript.exe", "Status": "0x0", "ExecutionProcessID": 4}
+{"event_id": "X03", "source": "Microsoft-Windows-Security-Auditing", "EventID": 4689, "Channel": "Security", "ProcessName": "wscript.exe", "Status": "0x0", "ExecutionProcessID": 4}
+{"event_id": "X04", "source": "Microsoft-Windows-Security-Auditing", "EventID": 4689, "Channel": "Security", "ProcessName": "wscript.exe", "Status": "0x0", "ExecutionProcessID": 4}
+{"event_id": "X05", "source": "Microsoft-Windows-Security-Auditing", "EventID": 4689, "Channel": "Security", "ProcessName": "wscript.exe", "Status": "0x0", "ExecutionProcessID": 4}
+{"event_id": "X06", "source": "Microsoft-Windows-Security-Auditing", "EventID": 4689, "Channel": "Security", "ProcessName": "wscript.exe", "Status": "0x0", "ExecutionProcessID": 4}
+{"event_id": "X07", "source": "Microsoft-Windows-Security-Auditing", "EventID": 4689, "Channel": "Security", "ProcessName": "whoami.exe", "Status": "0x0", "ExecutionProcessID": 4}
+{"event_id": "X08", "source": "Microsoft-Windows-Security-Auditing", "EventID": 4689, "Channel": "Security", "ProcessName": "python.exe", "Status": "0x0", "ExecutionProcessID": 4}
+{"event_id": "X09", "source": "Microsoft-Windows-Security-Auditing", "EventID": 4689, "Channel": "Security", "ProcessName": null, "Status": "0x0", "ExecutionProcessID": 4}
+{"event_id": "X10", "source": "Microsoft-Windows-Security-Auditing", "EventID": 4689, "Channel": "Security", "Status": "0x0", "ExecutionProcessID": 4}

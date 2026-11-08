@@ -1,0 +1,10 @@
+{"source": "Microsoft-Windows-Security-Auditing", "EventID": 4672, "Channel": "Security", "PrivilegeList": "SeDebugPrivilege", "SubjectUserName": "Student", "SubjectLogonId": "0x100", "event_id": "L01"}
+{"source": "Microsoft-Windows-Security-Auditing", "EventID": 4672, "Channel": "Security", "PrivilegeList": "SeDebugPrivilege", "SubjectUserName": "Student", "SubjectLogonId": "0x100", "event_id": "L02"}
+{"source": "Microsoft-Windows-Security-Auditing", "EventID": 4672, "Channel": "Security", "PrivilegeList": "SeDebugPrivilege", "SubjectUserName": "Student", "SubjectLogonId": "0x100", "event_id": "L03"}
+{"source": "Microsoft-Windows-Security-Auditing", "EventID": 4672, "Channel": "Security", "PrivilegeList": "SeDebugPrivilege", "SubjectUserName": "SYSTEM", "SubjectLogonId": "0x100", "event_id": "L04", "SubjectUserSid": "S-1-5-18"}
+{"source": "Microsoft-Windows-Security-Auditing", "EventID": 4672, "Channel": "Security", "PrivilegeList": "SeBackupPrivilege", "SubjectUserName": "Student", "SubjectLogonId": "0x100", "event_id": "L05"}
+{"source": "Microsoft-Windows-Security-Auditing", "EventID": 4672, "Channel": "Security", "PrivilegeList": "SeSecurityPrivilege", "SubjectUserName": "Student", "SubjectLogonId": "0x100", "event_id": "L06"}
+{"source": "Microsoft-Windows-Security-Auditing", "EventID": 4672, "Channel": "Security", "PrivilegeList": "-", "SubjectUserName": "Student", "SubjectLogonId": "0x100", "event_id": "L07"}
+{"source": "Microsoft-Windows-Security-Auditing", "EventID": 4672, "Channel": "Security", "PrivilegeList": "SeChangeNotifyPrivilege", "SubjectUserName": "Student", "SubjectLogonId": "0x100", "event_id": "L08"}
+{"source": "Microsoft-Windows-Security-Auditing", "EventID": 4672, "Channel": "Security", "SubjectUserName": "Student", "SubjectLogonId": "0x100", "event_id": "L09"}
+{"source": "Microsoft-Windows-Security-Auditing", "EventID": 4672, "Channel": "Security", "PrivilegeList": true, "SubjectUserName": "Student", "SubjectLogonId": "0x100", "event_id": "L10"}

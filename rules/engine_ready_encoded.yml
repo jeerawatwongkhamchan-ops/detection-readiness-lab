@@ -1,0 +1,19 @@
+title: Engine Ready Encoded - Detlab
+id: 277504af-0151-5965-83d2-9a23e3b73ee3
+status: experimental
+description: Narrow lifecycle/listener visibility, not malicious intent or authorization
+  proof.
+author: Detection Readiness Lab
+logsource:
+  product: windows
+  category: engine_ready_encoded
+  service: detlab_final
+detection:
+  selection_state:
+    Message|contains: Engine state is changed from None to Available.
+  selection_host:
+    Message|engine_encoded: EncodedCommand
+  condition: selection_state and selection_host
+falsepositives:
+- Ordinary approved lifecycle, diagnostic or listener activity
+level: low

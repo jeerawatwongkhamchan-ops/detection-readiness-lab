@@ -1,0 +1,154 @@
+{
+  "13423acc-7f70-4010-9e71-e367016dd8c4": {
+    "B01": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized script-host DNS investigation scenario",
+      "rationale": "Unauthorized PowerShell DNS activity requires investigation; no connection or C2 claim."
+    },
+    "B02": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized script-host DNS investigation scenario",
+      "rationale": "Unauthorized script-host query with nonzero recorded status; attempted query still in scope, success not inferred."
+    },
+    "B03": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized script-host DNS investigation scenario",
+      "rationale": "Unauthorized HTA-host DNS query requires review, not a malicious-binary verdict."
+    },
+    "B04": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized script-host DNS investigation scenario",
+      "rationale": "Change record explicitly approves PowerShell localhost healthcheck query."
+    },
+    "B05": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized script-host DNS investigation scenario",
+      "rationale": "Change record explicitly approves updater script querying internal DNS name."
+    },
+    "B06": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized script-host DNS investigation scenario",
+      "rationale": "Change record explicitly approves developer script DNS test."
+    },
+    "B07": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized script-host DNS investigation scenario",
+      "rationale": "Authorized browser query, outside the selected script-host list."
+    },
+    "B08": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized script-host DNS investigation scenario",
+      "rationale": "Authorized near-miss basename control; not a binary authenticity claim."
+    },
+    "B09": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized script-host DNS investigation scenario",
+      "rationale": "Injected executable-name near-miss, not actual program execution evidence."
+    },
+    "B10": {
+      "expected_positive": false,
+      "source": "Independent synthetic unauthorized script-host DNS investigation scenario",
+      "rationale": "Authorized endpoint service query outside script-host list."
+    },
+    "B11": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized script-host DNS investigation scenario",
+      "rationale": "Unauthorized DNS client outside fixed host list needs broader review; scope-limit FN, no C2 proof."
+    },
+    "B12": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized script-host DNS investigation scenario",
+      "rationale": "Unauthorized scenario but image lost; label cannot repair evidence."
+    },
+    "B13": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized script-host DNS investigation scenario",
+      "rationale": "Unauthorized scenario but QueryName lost; keep UNKNOWN."
+    },
+    "B14": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized script-host DNS investigation scenario",
+      "rationale": "Ambiguous image path needs mapping, not normalization to a positive."
+    },
+    "B15": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized script-host DNS investigation scenario",
+      "rationale": "Injected unsupported URL-shaped query evidence; not repaired automatically."
+    },
+    "B16": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized script-host DNS investigation scenario",
+      "rationale": "Unsupported Unicode query name requires explicit mapping; no IDNA conversion inferred."
+    }
+  },
+  "2e3cda32-932c-4b16-9300-60ae4036991a": {
+    "B20": {
+      "expected_positive": true,
+      "source": "IMAGE-D19",
+      "rationale": "Unchanged PowerShell target."
+    }
+  },
+  "62c1d5e8-b0f1-4b35-a361-d3ba13e5eb84": {
+    "B21": {
+      "expected_positive": true,
+      "source": "IMAGE-D20",
+      "rationale": "Unchanged LSASS target."
+    }
+  },
+  "49e56192-32cf-4e0c-956d-42eb73b1597f": {
+    "B22": {
+      "expected_positive": true,
+      "source": "IMAGE-D21",
+      "rationale": "Unchanged Registry target."
+    }
+  },
+  "904647d2-5e19-40ea-830f-b2c53cf48d4c": {
+    "B23": {
+      "expected_positive": true,
+      "source": "IMAGE-D22",
+      "rationale": "Unchanged Audit target."
+    }
+  },
+  "b6aff1a8-bbe2-49d0-ae99-f399474bd09d": {
+    "B24": {
+      "expected_positive": true,
+      "source": "IMAGE-D01",
+      "rationale": "Scenario defines unauthorized target loading from AppData."
+    }
+  },
+  "693e71bb-9473-4f14-8a09-821bfb90065f": {
+    "B25": {
+      "expected_positive": true,
+      "source": "Independent synthetic scenario specification: unauthorized service/driver lifecycle investigation",
+      "rationale": "Scenario operator creates an unauthorized service configuration key; investigation required."
+    }
+  },
+  "26d91d47-7485-4918-a09b-9cff718c0851": {
+    "B26": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized service binary-configuration scenario specification",
+      "rationale": "Unauthorized actor sets service ImagePath; canonical target needs investigation, without proving a different old value or execution."
+    }
+  },
+  "1bc8cc83-12ec-4463-87f1-e958f2730259": {
+    "B27": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized sensitive Registry query investigation scenario",
+      "rationale": "Unauthorized actor uses query-value access on LSA; investigate, without claiming recovered secrets."
+    }
+  },
+  "9765bf6f-54d0-4eba-a130-6cc712ed0ac6": {
+    "B28": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized sensitive Registry handle-request investigation scenario",
+      "rationale": "Unauthorized actor requests LSA query access; grant and use are unverified."
+    }
+  },
+  "5b87dd1e-03d4-4a2c-8175-641d0ce3d30a": {
+    "B29": {
+      "expected_positive": true,
+      "source": "Independent synthetic unauthorized network-client construction investigation scenario",
+      "rationale": "Unauthorized operator records New-Object WebClient invocation and type binding; no successful creation or download inferred."
+    }
+  }
+}

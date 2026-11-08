@@ -1,0 +1,82 @@
+[
+  {
+    "repo": "OTRF/Security-Datasets",
+    "commit": "d9d40ef123d2c87d5d3df28c96bcab4f0faccc87",
+    "path": "LICENSE",
+    "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/LICENSE",
+    "local": "otrf/LICENSE",
+    "sha256": "fce88163b60d67ecabd317b75f7638233e11cbe648fe608ebbf6c10161564686",
+    "bytes": 1083,
+    "lfs_sha256": null
+  },
+  {
+    "repo": "OTRF/Security-Datasets",
+    "commit": "d9d40ef123d2c87d5d3df28c96bcab4f0faccc87",
+    "path": "datasets/atomic/windows/execution/host/empire_launcher_vbs.zip",
+    "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/datasets/atomic/windows/execution/host/empire_launcher_vbs.zip",
+    "local": "otrf/empire_launcher_vbs.zip",
+    "sha256": "812da270cf8cda6f1948fb6275410f15dc1794d0bd6b623c9c25b2518285019c",
+    "bytes": 313016,
+    "lfs_sha256": null
+  },
+  {
+    "repo": "OTRF/Security-Datasets",
+    "commit": "d9d40ef123d2c87d5d3df28c96bcab4f0faccc87",
+    "path": "datasets/atomic/windows/execution/host/psh_powershell_httplistener.zip",
+    "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/datasets/atomic/windows/execution/host/psh_powershell_httplistener.zip",
+    "local": "otrf/psh_powershell_httplistener.zip",
+    "sha256": "506ba862fd76e0f8d43396e705ec6eebb7a01a5a2954bd70c9f47802d32f4843",
+    "bytes": 10491,
+    "lfs_sha256": null
+  },
+  {
+    "repo": "splunk/attack_data",
+    "commit": "c8af10d015d392fca97f9eb65181e9f06bc18e40",
+    "path": "LICENSE",
+    "url": "https://raw.githubusercontent.com/splunk/attack_data/c8af10d015d392fca97f9eb65181e9f06bc18e40/LICENSE",
+    "local": "splunk/LICENSE",
+    "sha256": "8505946b2464fa90223996d99eecbc7639a86648ca071f0cac21695be2623a0a",
+    "bytes": 11344,
+    "lfs_sha256": null
+  },
+  {
+    "repo": "splunk/attack_data",
+    "commit": "c8af10d015d392fca97f9eb65181e9f06bc18e40",
+    "path": "datasets/attack_techniques/T1059.001/encoded_powershell/encoded_powershell.yml",
+    "url": "https://raw.githubusercontent.com/splunk/attack_data/c8af10d015d392fca97f9eb65181e9f06bc18e40/datasets/attack_techniques/T1059.001/encoded_powershell/encoded_powershell.yml",
+    "local": "splunk/encoded_powershell.yml",
+    "sha256": "277881af9e5c575268a44d7fa4cf86883dee81380afebbeb2eec3db5218fc2af",
+    "bytes": 1054,
+    "lfs_sha256": null
+  },
+  {
+    "repo": "splunk/attack_data",
+    "commit": "c8af10d015d392fca97f9eb65181e9f06bc18e40",
+    "path": "datasets/attack_techniques/T1059.001/encoded_powershell/windows-sysmon.log",
+    "url": "https://media.githubusercontent.com/media/splunk/attack_data/c8af10d015d392fca97f9eb65181e9f06bc18e40/datasets/attack_techniques/T1059.001/encoded_powershell/windows-sysmon.log",
+    "local": "splunk/windows-sysmon.log",
+    "sha256": "b9c8438a0d8cd62714a38ed093fc583c3318d1cac768c6513ad40a3b8203fd05",
+    "bytes": 2012605,
+    "lfs_sha256": "b9c8438a0d8cd62714a38ed093fc583c3318d1cac768c6513ad40a3b8203fd05"
+  },
+  {
+    "repo": "OTRF/Security-Datasets",
+    "commit": "d9d40ef123d2c87d5d3df28c96bcab4f0faccc87",
+    "path": "datasets/atomic/windows/credential_access/host/psh_lsass_memory_dump_comsvcs.zip",
+    "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/datasets/atomic/windows/credential_access/host/psh_lsass_memory_dump_comsvcs.zip",
+    "local": "otrf/psh_lsass_memory_dump_comsvcs.zip",
+    "sha256": "0af9e920220d746432f0972be83ad057629695540aecd68c15869d190786e1ae",
+    "bytes": 17957,
+    "lfs_sha256": null
+  },
+  {
+    "repo": "OTRF/Security-Datasets",
+    "commit": "d9d40ef123d2c87d5d3df28c96bcab4f0faccc87",
+    "path": "datasets/atomic/windows/persistence/host/empire_persistence_registry_modification_run_keys_elevated_user.zip",
+    "url": "https://raw.githubusercontent.com/OTRF/Security-Datasets/d9d40ef123d2c87d5d3df28c96bcab4f0faccc87/datasets/atomic/windows/persistence/host/empire_persistence_registry_modification_run_keys_elevated_user.zip",
+    "local": "otrf/registry_run_elevated.zip",
+    "sha256": "2809354d679025859d723be3ceb1e2c9f9e5dde2ebec5bbea7c398e165a9b67d",
+    "bytes": 102384,
+    "lfs_sha256": null
+  }
+]

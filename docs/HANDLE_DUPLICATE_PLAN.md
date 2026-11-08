@@ -1,0 +1,9 @@
+# Cross-process handle-duplication visibility
+
+Canonical Security-Auditing integer4690. Fixed Channel Security AND SourceProcessId numerically different from TargetProcessId AND TargetProcessId valid uint32. Required source/EventID/Channel/SourceProcessId/TargetProcessId. PID accepts actual uint32 int or0x-prefixed1–8hex digits, no bool/float/decimal-string coercion. Zero/max values are syntax only, no assertion a live process exists. Compare within one record, not multi-event identity correlation.
+
+New cross-field check retains both raw values in actual dictionary; optional error_field attributes dependency errors to TargetProcessId, not valid SourceProcessId. Existing checks omit this key and retain previous behavior. All required UNKNOWN blocks match; duplicate error fields deduplicated. Fixed target validation makes both inputs explicit in required_fields. Optional handle IDs/subject/logon/audit context retained; generic process_id null, no providerPID borrowing.
+
+This adds useful handle-tracing visibility for112complete records from491remaining; no process/object identity or access rights inferred. PID4 never mapped to System/LSASS; no confirmed credential theft or unauthorized activity claimed. All112public records have different PIDs and suppliedAUDIT_SUCCESS, quality unscored. Ordinary IPC/debugging/services can match; low severity and requires independent process/object/approval evidence. No DuplicateHandle/lookup/OS operation or automatic correlation/deduplication. Raw handles optional and unverified.
+
+TDD pure parser/field-attribution tests;39-event independent synthetic fixture with20old controls;20/21comparison preserving old snapshots/results/labels/hash; full tests/browser/read-only review; lesson28/distribution verification.32cap/input limits retained. Source: https://learn.microsoft.com/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4690

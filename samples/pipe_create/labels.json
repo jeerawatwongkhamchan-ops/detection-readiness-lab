@@ -1,0 +1,44 @@
+{
+  "af99158a-48b1-499b-8022-8262f642818a": {
+    "N01": {
+      "expected_positive": true,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Unauthorized pipe investigation target"
+    },
+    "N02": {
+      "expected_positive": true,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Unauthorized pipe investigation target"
+    },
+    "N03": {
+      "expected_positive": true,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Unauthorized pipe investigation target"
+    },
+    "N04": {
+      "expected_positive": false,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Explicitly approved local IPC or negative process control"
+    },
+    "N05": {
+      "expected_positive": false,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Explicitly approved local IPC or negative process control"
+    },
+    "N06": {
+      "expected_positive": false,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Explicitly approved local IPC or negative process control"
+    },
+    "N07": {
+      "expected_positive": false,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Explicitly approved local IPC or negative process control"
+    },
+    "N08": {
+      "expected_positive": true,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Unauthorized pipe investigation target"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "b6aff1a8-bbe2-49d0-ae99-f399474bd09d": {
+    "D01": {"expected_positive": true, "source": "IMAGE-D01", "rationale": "Scenario defines unauthorized target loading from AppData."},
+    "D02": {"expected_positive": true, "source": "IMAGE-D02", "rationale": "Scenario defines unauthorized target loading from Windows Temp."},
+    "D03": {"expected_positive": true, "source": "IMAGE-D03", "rationale": "Scenario defines unauthorized target loading from Downloads."},
+    "D04": {"expected_positive": false, "source": "IMAGE-D04", "rationale": "Scenario explicitly approves a developer debug build, although the observed target behavior is present."},
+    "D05": {"expected_positive": false, "source": "IMAGE-D05", "rationale": "Scenario explicitly approves the updater and its DLL."},
+    "D06": {"expected_positive": false, "source": "IMAGE-D06", "rationale": "Scenario explicitly approves the setup helper."},
+    "D07": {"expected_positive": false, "source": "IMAGE-D07", "rationale": "Scenario defines a signed module outside the unsigned target; signing alone is not proof of safety."},
+    "D08": {"expected_positive": false, "source": "IMAGE-D08", "rationale": "Location is outside this specific target, not proof that all System32 modules are benign."},
+    "D09": {"expected_positive": false, "source": "IMAGE-D09", "rationale": "Tempest is a different directory component."},
+    "D10": {"expected_positive": false, "source": "IMAGE-D10", "rationale": "Filename is outside the explicitly selected .dll suffix."},
+    "D11": {"expected_positive": true, "source": "IMAGE-D11", "rationale": "Scenario defines target activity but path evidence is unavailable."},
+    "D12": {"expected_positive": true, "source": "IMAGE-D12", "rationale": "Scenario defines target activity but signature evidence is unavailable."},
+    "D13": {"expected_positive": true, "source": "IMAGE-D13", "rationale": "Scenario defines target activity but signature collection failed; do not infer unsigned."},
+    "D14": {"expected_positive": true, "source": "IMAGE-D14", "rationale": "Scenario defines target activity but path mapping is unresolved."},
+    "D15": {"expected_positive": true, "source": "IMAGE-D15", "rationale": "Scenario defines target activity but supplied dot path is ambiguous."}
+  },
+  "2e3cda32-932c-4b16-9300-60ae4036991a": {"D19": {"expected_positive": true, "source": "IMAGE-D19", "rationale": "Unchanged PowerShell target."}},
+  "62c1d5e8-b0f1-4b35-a361-d3ba13e5eb84": {"D20": {"expected_positive": true, "source": "IMAGE-D20", "rationale": "Unchanged LSASS target."}},
+  "49e56192-32cf-4e0c-956d-42eb73b1597f": {"D21": {"expected_positive": true, "source": "IMAGE-D21", "rationale": "Unchanged Registry target."}},
+  "904647d2-5e19-40ea-830f-b2c53cf48d4c": {"D22": {"expected_positive": true, "source": "IMAGE-D22", "rationale": "Unchanged Audit target."}}
+}

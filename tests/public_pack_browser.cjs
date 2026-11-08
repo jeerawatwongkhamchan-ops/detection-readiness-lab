@@ -1,0 +1,48 @@
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const { pathToFileURL } = require('node:url');
+const root = path.resolve(__dirname, '..');
+const { chromium } = require(path.join(root, 'tools/browser/node_modules/playwright'));
+(async () => {
+  const browser = await chromium.launch({ channel: process.env.DETLAB_BROWSER || 'chrome', headless: true });
+  const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+  const page = await context.newPage();
+  const errors = [], external = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
+  page.on('request', request => { if (/^https?:/.test(request.url())) external.push(request.url()); });
+  const open = name => page.goto(pathToFileURL(path.join(root, `output/${name}/report.html`)).href);
+  try {
+    await open('multi-public');
+    assert.equal(await page.locator('body').getAttribute('data-total'), '3362');
+    assert.equal(await page.locator('.event-group').count(), 50);
+    await page.selectOption('#coverage', 'covered');
+    assert.match(await page.locator('#visible-count').innerText(), /1475 filtered/);
+    await page.selectOption('#coverage', 'no_applicable_rule');
+    assert.match(await page.locator('#visible-count').innerText(), /1887 filtered/);
+    await page.selectOption('#coverage', 'matched');
+    assert.equal(await page.locator('.event-group').count(), 2);
+    await page.locator('.rule-card a').nth(1).click();
+    assert.equal(await page.locator('body').getAttribute('data-total'), '1406');
+    assert.match(await page.locator('#input-scope').innerText(), /Original input events: 3362/);
+    assert.match(await page.locator('#input-scope').innerText(), /Routed events: 1406/);
+    assert.match(await page.locator('#readiness').innerText(), /integer EventID 10/);
+    await page.selectOption('#outcome', 'matched');
+    assert.equal(await page.locator('.event-group:visible').count(), 0);
+    assert.match(await page.locator('body').innerText(), /N\/A/);
+    await open('multi-lsass-public');
+    assert.equal(await page.locator('body').getAttribute('data-total'), '184');
+    await page.selectOption('#coverage', 'matched');
+    assert.equal(await page.locator('.event-group').count(), 2);
+    await page.locator('.rule-card a').nth(1).click();
+    assert.equal(await page.locator('body').getAttribute('data-total'), '68');
+    await page.selectOption('#outcome', 'matched');
+    assert.equal(await page.locator('.event-group:visible').count(), 2);
+    await page.locator('.event-group:visible summary').first().click();
+    assert.match(await page.locator('.event-group:visible').first().innerText(), /bitmask_any/);
+    assert.match(await page.locator('body').innerText(), /N\/A/);
+    assert.deepEqual(errors, []);
+    assert.deepEqual(external, []);
+    console.log('PASS: 3362-event coverage reconciliation, 1406-event LSASS detail, separate public LSASS matches, N/A and offline evidence');
+  } finally { await browser.close(); }
+})().catch(error => { console.error(error); process.exitCode = 1; });

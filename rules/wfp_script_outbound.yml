@@ -1,0 +1,22 @@
+title: WFP Permitted Outbound Script Host Connection - Detlab
+id: 6c91e0f7-4503-4bd6-83ae-4c95f08425a5
+status: experimental
+description: Low severity visibility into outbound WFP permit decisions for recorded script-host filenames, not completed transfer or C2 proof.
+author: Detection Readiness Lab
+references:
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-5156
+logsource:
+  product: windows
+  category: wfp_script_outbound
+  service: security
+detection:
+  selection_application:
+    Application|wfp_script_host: PowerShell/WSH/HTA
+  selection_direction:
+    Direction|wfp_direction: Outbound
+  condition: selection_application and selection_direction
+falsepositives:
+  - Approved script health checks and administration
+  - Authorized updater or developer network automation
+  - Routine internal or loopback script-host traffic
+level: low

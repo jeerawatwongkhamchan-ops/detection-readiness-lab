@@ -1,0 +1,21 @@
+title: Token Object Permissions Changed - Detlab
+id: de30fd3f-d2b2-41d1-848a-91c31cfc0662
+status: experimental
+description: Token object permission-change audit context, not privilege enablement, effective access or elevation proof.
+author: Detection Readiness Lab
+logsource:
+  product: windows
+  category: token_permissions
+  service: security
+detection:
+  selection_channel:
+    Channel|equals: Security
+  selection_object:
+    ObjectType|equals: Token
+  condition: selection_channel and selection_object
+falsepositives:
+  - Approved Windows service token-object permission management
+  - Authorized administrative or diagnostic activity
+level: low
+references:
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4670

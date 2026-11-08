@@ -1,0 +1,234 @@
+name: Verify
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.10', '3.14']
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: python -m pip install .
+      - run: python -m pip check
+      - run: python -m compileall -q detlab tests
+      - run: python -m unittest discover -s tests -v
+      - run: python -m tools.run_demo --overwrite
+      - run: python -m tools.benign_benchmark
+      - run: detlab evaluate --rule rules/powershell_encoded.yml --events samples/events.jsonl --labels samples/labels.json --output output/ci
+      - run: detlab evaluate-pack --rules rules/powershell_encoded_v2.yml rules/lsass_access.yml --events samples/multi/events.jsonl --labels samples/multi/labels.json --output output/ci-pack
+      - run: detlab evaluate --rule rules/registry_run.yml --events samples/registry/events.jsonl --output output/ci-registry
+      - run: detlab evaluate --rule rules/audit_log_clear.yml --events samples/audit/events.jsonl --output output/ci-audit
+      - run: detlab evaluate --rule rules/unsigned_dll_user_temp.yml --events samples/image_load/events.jsonl --output output/ci-image
+      - run: detlab evaluate --rule rules/service_registry_key.yml --events samples/service_registry/events.jsonl --output output/ci-service
+      - run: detlab evaluate --rule rules/service_binary_value.yml --events samples/service_values/events.jsonl --output output/ci-service-values
+      - run: detlab evaluate --rule rules/sensitive_registry_read.yml --events samples/sensitive_read/events.jsonl --output output/ci-sensitive
+      - run: detlab evaluate --rule rules/sensitive_registry_handle.yml --events samples/sensitive_handle/events.jsonl --output output/ci-handle
+      - run: detlab evaluate --rule rules/powershell_module_webclient.yml --events samples/module_webclient/events.jsonl --output output/ci-module
+      - run: detlab evaluate --rule rules/script_host_dns.yml --events samples/script_dns/events.jsonl --output output/ci-dns
+      - run: detlab evaluate --rule rules/wfp_script_outbound.yml --events samples/wfp_script/events.jsonl --output output/ci-wfp
+      - run: detlab evaluate --rule rules/wfp_script_bind.yml --events samples/wfp_bind/events.jsonl --output output/ci-bind
+      - run: detlab evaluate --rule rules/script_file_create.yml --events samples/script_file/events.jsonl --output output/ci-file
+      - run: detlab evaluate --rule rules/token_privilege_enable.yml --events samples/token_privilege/events.jsonl --output output/ci-privilege
+      - run: detlab evaluate --rule rules/script_host_network.yml --events samples/script_network/events.jsonl --output output/ci-network
+      - run: detlab evaluate --rule rules/raw_disk_executable.yml --events samples/raw_access/events.jsonl --output output/ci-raw
+      - run: detlab evaluate --rule rules/script_host_privileged_call.yml --events samples/privileged_call/events.jsonl --output output/ci-call
+      - run: detlab evaluate --rule rules/security_powershell_encoded.yml --events samples/security_powershell/events.jsonl --output output/ci-security-ps
+
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: tools/browser/package-lock.json
+      - run: python -m pip install .
+      - run: npm ci --prefix tools/browser --ignore-scripts
+      - run: node tools/browser/node_modules/playwright/cli.js install --with-deps chromium
+      - run: python -m tests.make_browser_fixtures
+      - run: node tests/browser.cjs
+        env:
+          DETLAB_BROWSER: chromium
+      - run: python -m tests.make_pack_fixtures
+      - run: node tests/pack_browser.cjs
+        env:
+          DETLAB_BROWSER: chromium
+      - run: python -m tools.compare_registry_pack
+      - run: node tests/registry_browser.cjs
+        env:
+          DETLAB_BROWSER: chromium
+      - run: python -m tools.compare_audit_pack
+      - run: node tests/audit_browser.cjs
+        env:
+          DETLAB_BROWSER: chromium
+      - run: python -m tools.compare_image_pack
+      - run: node tests/image_browser.cjs
+        env:
+          DETLAB_BROWSER: chromium
+      - run: python -m tools.compare_service_pack
+      - run: node tests/service_browser.cjs
+        env:
+          DETLAB_BROWSER: chromium
+      - run: python -m tools.compare_service_value_pack
+      - run: node tests/service_value_browser.cjs
+        env:
+          DETLAB_BROWSER: chromium
+      - run: python -m tools.compare_sensitive_pack
+      - run: node tests/sensitive_browser.cjs
+        env:
+          DETLAB_BROWSER: chromium
+      - run: python -m tools.compare_handle_pack
+      - run: node tests/handle_browser.cjs
+        env:
+          DETLAB_BROWSER: chromium
+      - run: python -m tools.compare_module_pack
+      - run: node tests/module_browser.cjs
+        env:
+          DETLAB_BROWSER: chromium
+      - run: python -m tools.compare_dns_pack
+      - run: node tests/dns_browser.cjs
+        env:
+          DETLAB_BROWSER: chromium
+      - run: python -m tools.compare_wfp_pack
+      - run: node tests/wfp_browser.cjs
+        env:
+          DETLAB_BROWSER: chromium
+      - run: python -m tools.compare_bind_pack
+      - run: node tests/bind_browser.cjs
+        env:
+          DETLAB_BROWSER: chromium
+      - run: python -m tools.compare_file_pack
+      - run: node tests/file_browser.cjs
+        env:
+          DETLAB_BROWSER: chromium
+      - run: npm audit --prefix tools/browser --audit-level=high
+      - run: python -m tools.compare_privilege_pack
+      - run: node tests/privilege_browser.cjs
+        env:
+          DETLAB_BROWSER: chromium
+      - run: python -m tools.compare_network_pack
+      - run: node tests/network_browser.cjs
+        env:
+          DETLAB_BROWSER: chromium
+      - run: python -m tools.compare_raw_pack
+      - run: python -m tests.make_capacity_fixtures
+      - run: node tests/raw_browser.cjs
+        env:
+          DETLAB_BROWSER: chromium
+      - run: python -m tools.compare_call_pack
+      - run: node tests/call_browser.cjs
+        env:
+          DETLAB_BROWSER: chromium
+      - run: python -m tools.compare_security_ps_pack
+      - run: node tests/security_ps_browser.cjs
+        env:
+          DETLAB_BROWSER: chromium
+      - run: python -m tools.compare_pipe_pack
+      - run: node tests/pipe_browser.cjs
+        env:
+          DETLAB_BROWSER: chromium
+      - run: python -m tools.compare_duplicate_pack
+      - run: node tests/duplicate_browser.cjs
+        env:
+          DETLAB_BROWSER: chromium
+      - run: python -m tools.compare_legacy_pack
+      - run: node tests/legacy_browser.cjs
+        env:
+          DETLAB_BROWSER: chromium
+      - run: python -m tools.compare_close_pack
+      - run: node tests/close_browser.cjs
+        env:
+          DETLAB_BROWSER: chromium
+      - run: python -m tools.compare_delete_pack
+      - run: node tests/delete_browser.cjs
+        env:
+          DETLAB_BROWSER: chromium
+      - run: python -m tools.compare_logon_pack
+      - run: node tests/logon_browser.cjs
+        env:
+          DETLAB_BROWSER: chromium
+      - run: python -m tools.compare_provider_pack
+      - run: node tests/provider_browser.cjs
+        env:
+          DETLAB_BROWSER: chromium
+      - run: python -m tools.compare_pipe_create_pack
+      - run: node tests/pipe_create_browser.cjs
+        env:
+          DETLAB_BROWSER: chromium
+      - run: python -m tools.compare_termination_pack
+      - run: node tests/termination_browser.cjs
+        env:
+          DETLAB_BROWSER: chromium
+      - run: python -m tools.compare_network_logon_pack
+      - run: node tests/network_logon_browser.cjs
+        env:
+          DETLAB_BROWSER: chromium
+      - run: python -m tools.compare_security_termination_pack
+      - run: node tests/security_termination_browser.cjs
+        env:
+          DETLAB_BROWSER: chromium
+      - run: python -m tools.compare_logoff_pack
+      - run: node tests/logoff_browser.cjs
+        env:
+          DETLAB_BROWSER: chromium
+      - run: python -m tools.compare_membership_pack
+      - run: node tests/membership_browser.cjs
+        env:
+          DETLAB_BROWSER: chromium
+      - run: python -m tools.compare_permissions_pack
+      - run: node tests/permissions_browser.cjs
+        env:
+          DETLAB_BROWSER: chromium
+      - run: python -m tools.compare_scriptblock_pack
+      - run: node tests/scriptblock_browser.cjs
+        env:
+          DETLAB_BROWSER: chromium
+
+      - run: python -m tools.compare_final_pack
+      - run: node tests/final_profiles_browser.cjs
+        env:
+          DETLAB_BROWSER: chromium
+
+      - run: python -m tools.run_demo --overwrite
+      - run: python -m tools.benign_benchmark
+      - run: node tests/release_browser.cjs
+        env:
+          DETLAB_BROWSER: chromium
+
+  runtime-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
+      - run: python -m pip install pip-audit==2.10.1
+      - run: python -m pip_audit -r requirements.txt --no-deps --disable-pip
+
+
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
+      - run: python -m pip install build==1.6.1
+      - run: python -m build

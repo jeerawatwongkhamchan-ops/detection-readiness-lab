@@ -1,0 +1,44 @@
+{
+  "ae9e6e08-2f78-47f4-93f7-5034d8f61f29": {
+    "A01": {
+      "expected_positive": true,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Unauthorized logon investigation target"
+    },
+    "A02": {
+      "expected_positive": true,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Unauthorized logon investigation target"
+    },
+    "A03": {
+      "expected_positive": true,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Unauthorized logon investigation target"
+    },
+    "A04": {
+      "expected_positive": false,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Explicitly approved loopback/service/admin logon or negative control"
+    },
+    "A05": {
+      "expected_positive": false,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Explicitly approved loopback/service/admin logon or negative control"
+    },
+    "A06": {
+      "expected_positive": false,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Explicitly approved loopback/service/admin logon or negative control"
+    },
+    "A07": {
+      "expected_positive": false,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Explicitly approved loopback/service/admin logon or negative control"
+    },
+    "A08": {
+      "expected_positive": true,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Unauthorized logon investigation target"
+    }
+  }
+}

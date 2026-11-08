@@ -1,0 +1,44 @@
+{
+  "806f6bbd-617e-43b7-9288-57a091ee31a4": {
+    "G01": {
+      "expected_positive": true,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Unauthorized logon-group investigation target"
+    },
+    "G02": {
+      "expected_positive": true,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Unauthorized logon-group investigation target"
+    },
+    "G03": {
+      "expected_positive": true,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Unauthorized logon-group investigation target"
+    },
+    "G04": {
+      "expected_positive": false,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Explicitly approved administrator/SYSTEM logon or negative group control"
+    },
+    "G05": {
+      "expected_positive": false,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Explicitly approved administrator/SYSTEM logon or negative group control"
+    },
+    "G06": {
+      "expected_positive": false,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Explicitly approved administrator/SYSTEM logon or negative group control"
+    },
+    "G07": {
+      "expected_positive": false,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Explicitly approved administrator/SYSTEM logon or negative group control"
+    },
+    "G08": {
+      "expected_positive": true,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Unauthorized logon-group investigation target"
+    }
+  }
+}

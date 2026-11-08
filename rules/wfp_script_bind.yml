@@ -1,0 +1,22 @@
+title: WFP Permitted Script Host Wildcard Bind - Detlab
+id: 648f1d2d-a582-4f56-831c-fd37ff24ab65
+status: experimental
+description: Low severity visibility into wildcard local bind permissions for recorded script-host filenames, not listener or inbound reachability proof.
+author: Detection Readiness Lab
+references:
+  - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-5158
+logsource:
+  product: windows
+  category: wfp_script_bind
+  service: security
+detection:
+  selection_application:
+    Application|wfp_script_host: PowerShell/WSH/HTA
+  selection_address:
+    SourceAddress|wildcard_bind: Unspecified
+  condition: selection_application and selection_address
+falsepositives:
+  - Approved client scripts binding ephemeral local ports
+  - Authorized health checks or updater network automation
+  - Developer network tests using wildcard local addresses
+level: low

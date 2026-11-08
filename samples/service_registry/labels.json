@@ -1,0 +1,119 @@
+{
+  "693e71bb-9473-4f14-8a09-821bfb90065f": {
+    "S01": {
+      "expected_positive": true,
+      "source": "Independent synthetic scenario specification: unauthorized service/driver lifecycle investigation",
+      "rationale": "Scenario operator creates an unauthorized service configuration key; investigation required."
+    },
+    "S02": {
+      "expected_positive": true,
+      "source": "Independent synthetic scenario specification: unauthorized service/driver lifecycle investigation",
+      "rationale": "Unauthorized actor deletes a service configuration key; investigate disruption or cleanup, not proof of service removal."
+    },
+    "S03": {
+      "expected_positive": true,
+      "source": "Independent synthetic scenario specification: unauthorized service/driver lifecycle investigation",
+      "rationale": "Unauthorized driver configuration key creation; driver execution is not established."
+    },
+    "S04": {
+      "expected_positive": false,
+      "source": "Independent synthetic scenario specification: unauthorized service/driver lifecycle investigation",
+      "rationale": "Change record explicitly approves the backup service installation; authorized installer creates this key."
+    },
+    "S05": {
+      "expected_positive": false,
+      "source": "Independent synthetic scenario specification: unauthorized service/driver lifecycle investigation",
+      "rationale": "Change record explicitly approves the driver update; authorized deployment creates its configuration key."
+    },
+    "S06": {
+      "expected_positive": false,
+      "source": "Independent synthetic scenario specification: unauthorized service/driver lifecycle investigation",
+      "rationale": "Change record explicitly approves service uninstall; authorized removal deletes this key."
+    },
+    "S07": {
+      "expected_positive": false,
+      "source": "Independent synthetic scenario specification: unauthorized service/driver lifecycle investigation",
+      "rationale": "Authorized parameter-subkey creation; outside the selected direct-key behavior."
+    },
+    "S08": {
+      "expected_positive": false,
+      "source": "Independent synthetic scenario specification: unauthorized service/driver lifecycle investigation",
+      "rationale": "Authorized near-miss test key in a different tree."
+    },
+    "S09": {
+      "expected_positive": false,
+      "source": "Independent synthetic scenario specification: unauthorized service/driver lifecycle investigation",
+      "rationale": "Authorized user-hive test key, not machine service configuration."
+    },
+    "S10": {
+      "expected_positive": false,
+      "source": "Independent synthetic scenario specification: unauthorized service/driver lifecycle investigation",
+      "rationale": "Injected negative action control; DeleteValue is not evidence of key creation/deletion. Not representative service lifecycle telemetry."
+    },
+    "S11": {
+      "expected_positive": false,
+      "source": "Independent synthetic scenario specification: unauthorized service/driver lifecycle investigation",
+      "rationale": "Authorized application settings key creation in an unrelated location."
+    },
+    "S12": {
+      "expected_positive": true,
+      "source": "Independent synthetic scenario specification: unauthorized service/driver lifecycle investigation",
+      "rationale": "Independent scenario says unauthorized key creation, but captured target is missing; label cannot repair evidence."
+    },
+    "S13": {
+      "expected_positive": true,
+      "source": "Independent synthetic scenario specification: unauthorized service/driver lifecycle investigation",
+      "rationale": "Independent scenario requires investigation but action was lost; exclude from scoring."
+    },
+    "S14": {
+      "expected_positive": true,
+      "source": "Independent synthetic scenario specification: unauthorized service/driver lifecycle investigation",
+      "rationale": "Scenario says active service configuration, but active-control-set mapping is absent; no mapping is inferred."
+    },
+    "S15": {
+      "expected_positive": true,
+      "source": "Independent synthetic scenario specification: unauthorized service/driver lifecycle investigation",
+      "rationale": "Injected damaged action field; scenario label cannot turn Error into CreateKey."
+    },
+    "S16": {
+      "expected_positive": true,
+      "source": "Independent synthetic scenario specification: unauthorized service/driver lifecycle investigation",
+      "rationale": "Injected malformed path with empty component; retain uncertainty."
+    }
+  },
+  "2e3cda32-932c-4b16-9300-60ae4036991a": {
+    "S20": {
+      "expected_positive": true,
+      "source": "IMAGE-D19",
+      "rationale": "Unchanged PowerShell target."
+    }
+  },
+  "62c1d5e8-b0f1-4b35-a361-d3ba13e5eb84": {
+    "S21": {
+      "expected_positive": true,
+      "source": "IMAGE-D20",
+      "rationale": "Unchanged LSASS target."
+    }
+  },
+  "49e56192-32cf-4e0c-956d-42eb73b1597f": {
+    "S22": {
+      "expected_positive": true,
+      "source": "IMAGE-D21",
+      "rationale": "Unchanged Registry target."
+    }
+  },
+  "904647d2-5e19-40ea-830f-b2c53cf48d4c": {
+    "S23": {
+      "expected_positive": true,
+      "source": "IMAGE-D22",
+      "rationale": "Unchanged Audit target."
+    }
+  },
+  "b6aff1a8-bbe2-49d0-ae99-f399474bd09d": {
+    "S24": {
+      "expected_positive": true,
+      "source": "IMAGE-D01",
+      "rationale": "Scenario defines unauthorized target loading from AppData."
+    }
+  }
+}

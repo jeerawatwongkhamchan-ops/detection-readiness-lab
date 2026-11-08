@@ -1,0 +1,44 @@
+{
+  "17cd0283-e01e-439a-85a2-053478621bde": {
+    "X01": {
+      "expected_positive": true,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Unauthorized lifecycle investigation target"
+    },
+    "X02": {
+      "expected_positive": true,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Unauthorized lifecycle investigation target"
+    },
+    "X03": {
+      "expected_positive": true,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Unauthorized lifecycle investigation target"
+    },
+    "X04": {
+      "expected_positive": false,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Explicitly approved script exit or negative process control"
+    },
+    "X05": {
+      "expected_positive": false,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Explicitly approved script exit or negative process control"
+    },
+    "X06": {
+      "expected_positive": false,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Explicitly approved script exit or negative process control"
+    },
+    "X07": {
+      "expected_positive": false,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Explicitly approved script exit or negative process control"
+    },
+    "X08": {
+      "expected_positive": true,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Unauthorized lifecycle investigation target"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+title: Console Start - Detlab
+id: e89855de-e5e7-5e93-92db-9b5d7274b464
+status: experimental
+description: Narrow lifecycle/listener visibility, not malicious intent or authorization
+  proof.
+author: Detection Readiness Lab
+logsource:
+  product: windows
+  category: console_start
+  service: detlab_final
+detection:
+  selection_channel:
+    Channel|equals: Microsoft-Windows-PowerShell/Operational
+  selection_message:
+    Message|equals: PowerShell console is starting up
+  condition: selection_channel and selection_message
+falsepositives:
+- Ordinary approved lifecycle, diagnostic or listener activity
+level: low

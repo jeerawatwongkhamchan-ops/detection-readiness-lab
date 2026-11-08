@@ -1,0 +1,24 @@
+title: Script Host Handle Closure - Detlab
+id: 11b14b7d-59b4-421f-8aee-9d620516e368
+status: experimental
+description: Low severity investigation visibility into script-host nonzero handle closures, not suspicious intent, object identity or deletion proof.
+author: Detection Readiness Lab
+references:
+  - https://learn.microsoft.com/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4658
+logsource:
+  product: windows
+  category: script_handle_close
+  service: security
+detection:
+  selection_channel:
+    Channel|equals: Security
+  selection_process:
+    ProcessName|script_host: PowerShell/WSH/HTA
+  selection_handle:
+    HandleId|handle_nonzero: UInt64Nonzero
+  condition: selection_channel and selection_process and selection_handle
+falsepositives:
+  - Ordinary approved script handle cleanup
+  - Approved management and developer automation
+  - Authorized administrative diagnostics
+level: low

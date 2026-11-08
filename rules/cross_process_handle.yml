@@ -1,0 +1,24 @@
+title: Cross Process Handle Duplication Attempt - Detlab
+id: 91dc8d63-d3b6-430a-881f-d00f7b4c6e26
+status: experimental
+description: Low severity investigation visibility for recorded handle-duplication attempts between different numeric process IDs; not object identity or credential theft proof.
+author: Detection Readiness Lab
+references:
+  - https://learn.microsoft.com/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4690
+logsource:
+  product: windows
+  category: cross_process_handle
+  service: security
+detection:
+  selection_channel:
+    Channel|equals: Security
+  selection_source:
+    SourceProcessId|pid_different: TargetProcessId
+  selection_target:
+    TargetProcessId|pid_valid: UInt32
+  condition: selection_channel and selection_source and selection_target
+falsepositives:
+  - Authorized IPC and process management
+  - Approved debugger handle operations
+  - Routine service or backup handle sharing
+level: low

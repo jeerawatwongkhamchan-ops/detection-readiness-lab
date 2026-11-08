@@ -1,0 +1,44 @@
+{
+  "ad25d7db-9e81-4140-a747-af8b6929e9a6": {
+    "A01": {
+      "expected_positive": true,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Unauthorized session-end investigation target"
+    },
+    "A02": {
+      "expected_positive": true,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Unauthorized session-end investigation target"
+    },
+    "A03": {
+      "expected_positive": true,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Unauthorized session-end investigation target"
+    },
+    "A04": {
+      "expected_positive": false,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Explicitly approved loopback/service/admin session-end or negative control"
+    },
+    "A05": {
+      "expected_positive": false,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Explicitly approved loopback/service/admin session-end or negative control"
+    },
+    "A06": {
+      "expected_positive": false,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Explicitly approved loopback/service/admin session-end or negative control"
+    },
+    "A07": {
+      "expected_positive": false,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Explicitly approved loopback/service/admin session-end or negative control"
+    },
+    "A08": {
+      "expected_positive": true,
+      "source": "Independent synthetic authorization scenario",
+      "rationale": "Unauthorized session-end investigation target"
+    }
+  }
+}

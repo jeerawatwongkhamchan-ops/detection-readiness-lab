@@ -1,4 +1,4 @@
-"""Import offline Sysmon Process Create records through the Windows EVTX reader."""
+"""Import offline Sysmon Process Create and Process Access records on Windows."""
 
 import hashlib
 import json
@@ -14,6 +14,7 @@ MAX_EVTX_BYTES = 64 * 1024 * 1024
 MAX_XML_BYTES = 32 * 1024 * 1024
 PROVIDER = "Microsoft-Windows-Sysmon"
 NS = "{http://schemas.microsoft.com/win/2004/08/events/event}"
+RULE_FIELDS_BY_EVENT_ID = {1: ("Image", "CommandLine"), 10: ("TargetImage", "GrantedAccess")}
 
 
 def read_windows_xml(snapshot: Path) -> str:
@@ -43,7 +44,9 @@ def read_windows_xml(snapshot: Path) -> str:
         raise ValueError("Windows EVTX reader returned invalid UTF-16 XML") from error
 
 
-def normalize_sysmon_xml(xml: str, digest: str) -> tuple[list[dict], dict]:
+def normalize_sysmon_xml(xml: str, digest: str, *, event_id: int = 1) -> tuple[list[dict], dict]:
+    if type(event_id) is not int or event_id not in RULE_FIELDS_BY_EVENT_ID:
+        raise ValueError("Supported Sysmon Event IDs are 1 and 10")
     if "<!DOCTYPE" in xml or "<!ENTITY" in xml:
         raise ValueError("DTD and entity declarations are forbidden in event XML")
     try:
@@ -57,16 +60,16 @@ def normalize_sysmon_xml(xml: str, digest: str) -> tuple[list[dict], dict]:
 
     rows = []
     seen = set()
-    missing = {"Image": 0, "CommandLine": 0}
+    missing = dict.fromkeys(RULE_FIELDS_BY_EVENT_ID[event_id], 0)
     for index, event in enumerate(root, 1):
         system = event.find(NS + "System")
         provider = event.find(f"{NS}System/{NS}Provider")
         if system is None or provider is None or not provider.get("Name"):
             raise ValueError(f"Record {index}: missing Windows System/Provider metadata")
-        event_id = system.findtext(NS + "EventID", "")
-        if not event_id.isascii() or not event_id.isdecimal():
+        raw_event_id = system.findtext(NS + "EventID", "")
+        if not raw_event_id.isascii() or not raw_event_id.isdecimal():
             raise ValueError(f"Record {index}: missing or invalid EventID")
-        if provider.get("Name") != PROVIDER or event_id != "1":
+        if provider.get("Name") != PROVIDER or raw_event_id != str(event_id):
             continue
         record = system.findtext(NS + "EventRecordID", "")
         if not record.isascii() or not record.isdecimal() or len(record) > 20:
@@ -79,7 +82,7 @@ def normalize_sysmon_xml(xml: str, digest: str) -> tuple[list[dict], dict]:
         row = {
             "event_id": f"sysmon-evtx:{digest}:{record_id}",
             "source": PROVIDER,
-            "EventID": 1,
+            "EventID": event_id,
             "Computer": system.findtext(NS + "Computer"),
             "timestamp": time.get("SystemTime") if time is not None else None,
             "external_provenance": {
@@ -101,7 +104,7 @@ def normalize_sysmon_xml(xml: str, digest: str) -> tuple[list[dict], dict]:
                   "missing_fields": missing, "source_sha256": digest}
 
 
-def import_sysmon_evtx(source: Path, output: Path) -> dict:
+def import_sysmon_evtx(source: Path, output: Path, *, event_id: int = 1) -> dict:
     if source.suffix.lower() != ".evtx" or output.suffix.lower() != ".jsonl":
         raise ValueError("Use an .evtx input and a .jsonl output")
     if output.exists():
@@ -116,7 +119,7 @@ def import_sysmon_evtx(source: Path, output: Path) -> dict:
     with tempfile.TemporaryDirectory(prefix="detlab-evtx-") as folder:
         snapshot = Path(folder) / "archive.evtx"
         snapshot.write_bytes(raw)
-        rows, summary = normalize_sysmon_xml(read_windows_xml(snapshot), digest)
+        rows, summary = normalize_sysmon_xml(read_windows_xml(snapshot), digest, event_id=event_id)
     payload = "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows).encode("utf-8")
     if len(payload) > MAX_INPUT_BYTES:
         raise ValueError("Normalized JSONL exceeds the 10 MiB Detlab input limit. Export a smaller archive.")

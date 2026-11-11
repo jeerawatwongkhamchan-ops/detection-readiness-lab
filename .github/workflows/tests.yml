@@ -28,6 +28,7 @@ jobs:
       - run: python -m tools.run_demo --overwrite
       - run: python -m tools.benign_benchmark
       - run: python -m tools.run_evtx_case
+      - run: python -m tools.run_lsass_evtx_case
       - name: Import archived Sysmon EVTX and evaluate PowerShell
         if: runner.os == 'Windows'
         shell: pwsh
@@ -54,6 +55,34 @@ jobs:
           }
           if (($report.events.raw_event.external_provenance.record_id -join ',') -ne '16451,16452') {
             throw 'Missing native EventRecordID provenance'
+          }
+      - name: Import archived Sysmon Event 10 and evaluate LSASS
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $directory = 'output/ci-evtx-lsass'
+          New-Item -ItemType Directory -Force $directory | Out-Null
+          $archive = Join-Path $directory 'sample.evtx'
+          $url = 'https://raw.githubusercontent.com/sbousseaden/EVTX-ATTACK-SAMPLES/4ceed2f4706daf601c212a8f91c113dd85349a2c/Credential%20Access/sysmon_10_lsass_mimikatz_sekurlsa_logonpasswords.evtx'
+          Invoke-WebRequest -Uri $url -OutFile $archive -TimeoutSec 45
+          $sha = '9a1689574ed08c1fb18e7ff3f3bed612109aedcb7bf8efbf3537d756e669e96f'
+          if ((Get-Item -LiteralPath $archive).Length -ne 69632 -or (Get-FileHash -LiteralPath $archive).Hash -ne $sha) {
+            throw 'Pinned Sysmon 10 EVTX fixture verification failed'
+          }
+          $events = Join-Path $directory 'events.jsonl'
+          $summary = python -m detlab import-evtx --event-id 10 --input $archive --output $events | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0 -or $summary.scanned -ne 1 -or $summary.imported -ne 1 -or $summary.source_sha256 -ne $sha) {
+            throw 'Unexpected Sysmon 10 import summary'
+          }
+          python -m detlab evaluate --rule rules/lsass_access.yml --events $events --output "$directory/report"
+          if ($LASTEXITCODE -ne 0) { throw 'LSASS evaluation failed' }
+          $report = Get-Content "$directory/report/report.json" -Raw | ConvertFrom-Json
+          $event = $report.events[0].raw_event
+          if ($report.summary.counts.evaluated -ne 1 -or $report.summary.counts.matched -ne 1 -or $report.summary.counts.scored -ne 0) {
+            throw 'Unexpected result for public LSASS fixture'
+          }
+          if ($event.EventID -ne 10 -or $event.external_provenance.record_id -ne 4807 -or $event.GrantedAccess -ne '0x1010') {
+            throw 'Native Sysmon 10 evidence changed during import'
           }
       - run: detlab evaluate --rule rules/powershell_encoded.yml --events samples/events.jsonl --labels samples/labels.json --output output/ci
       - run: detlab evaluate-pack --rules rules/powershell_encoded_v2.yml rules/lsass_access.yml --events samples/multi/events.jsonl --labels samples/multi/labels.json --output output/ci-pack

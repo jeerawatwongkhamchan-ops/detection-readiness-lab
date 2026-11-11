@@ -108,3 +108,4 @@ include tools/source_recovery_audit.py
 include tools/run_demo.py tools/run_benchmark.py tools/benign_benchmark.py
 recursive-include samples/benign *.jsonl *.json *.md
 include tools/run_evtx_case.py samples/evtx_case/scenarios.json
+include tools/run_lsass_evtx_case.py samples/lsass_evtx_case/source.xml samples/lsass_evtx_case/labels.json

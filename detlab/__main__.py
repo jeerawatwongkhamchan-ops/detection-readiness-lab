@@ -7,7 +7,7 @@ import yaml
 
 from detlab import __version__
 from detlab.console import print_evaluation, safe_text
-from detlab.evtx import import_sysmon_evtx
+from detlab.evtx import RULE_FIELDS_BY_EVENT_ID, import_sysmon_evtx
 from detlab.inputs import load_events, load_labels, load_rule
 from detlab.pack import build_pack
 from detlab.pack_export import write_pack_reports
@@ -31,7 +31,9 @@ def main(argv: list[str] | None = None) -> int:
     commands = parser.add_subparsers(dest="command")
     inspect_parser = commands.add_parser("inspect", help="Read and list JSONL log events")
     inspect_parser.add_argument("--events", type=Path, required=True, help="Path to a JSONL log file")
-    evtx_parser = commands.add_parser("import-evtx", help="Convert archived Sysmon Event 1 to JSONL on Windows")
+    evtx_parser = commands.add_parser("import-evtx", help="Convert archived Sysmon Event 1 or 10 to JSONL on Windows")
+    evtx_parser.add_argument("--event-id", type=int, choices=RULE_FIELDS_BY_EVENT_ID, default=1,
+                             help="Select one Sysmon Event ID (default: 1)")
     evtx_parser.add_argument("--input", type=Path, required=True, help="Path to an archived .evtx file")
     evtx_parser.add_argument("--output", type=Path, required=True, help="New .jsonl file")
     rule_parser = commands.add_parser("inspect-rule", help="Read a YAML rule (structure only)")
@@ -59,7 +61,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "import-evtx":
         try:
-            summary = import_sysmon_evtx(args.input, args.output)
+            summary = import_sysmon_evtx(args.input, args.output, event_id=args.event_id)
         except ValueError as error:
             parser.error(safe_text(error))
         except OSError as error:

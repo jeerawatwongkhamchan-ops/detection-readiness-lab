@@ -1,0 +1,32 @@
+{
+  "synthetic-lsass-evtx:1": {
+    "expected_positive": true,
+    "source": "Predefined synthetic LSASS lab scenario",
+    "rationale": "The simulated unauthorized LSASS access includes VM_READ."
+  },
+  "synthetic-lsass-evtx:2": {
+    "expected_positive": false,
+    "source": "Predefined synthetic LSASS lab scenario",
+    "rationale": "The lab operator approved this query-only LSASS health check."
+  },
+  "synthetic-lsass-evtx:3": {
+    "expected_positive": false,
+    "source": "Predefined synthetic LSASS lab scenario",
+    "rationale": "The lab operator explicitly approved this security scanner to access LSASS with read rights."
+  },
+  "synthetic-lsass-evtx:4": {
+    "expected_positive": true,
+    "source": "Predefined synthetic LSASS lab scenario",
+    "rationale": "The study includes a simulated unauthorized LSASS discovery probe with query-only rights."
+  },
+  "synthetic-lsass-evtx:5": {
+    "expected_positive": true,
+    "source": "Predefined synthetic LSASS lab scenario",
+    "rationale": "The simulated unauthorized access has a missing mask in the supplied telemetry."
+  },
+  "synthetic-lsass-evtx:6": {
+    "expected_positive": false,
+    "source": "Predefined synthetic LSASS lab scenario",
+    "rationale": "This controlled test reads a different executable whose name ends in lsass.exe."
+  }
+}

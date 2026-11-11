@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+Add Windows EVTX import for Sysmon Process Access (`--event-id 10`), an independently labeled LSASS case study and a Windows CI check against a pinned public EVTX. Existing imports default to Sysmon Event ID 1.
+
 ## 0.37.0 — Sysmon EVTX import and PowerShell case study
 
 Import offline Sysmon Event ID 1 archives on Windows into normalized JSONL with source SHA256 and native record IDs. Compare the two PowerShell rules on seven independently labeled synthetic scenarios. CI covers the synthetic case on both OSes and the native EVTX import on Windows with a pinned public fixture.

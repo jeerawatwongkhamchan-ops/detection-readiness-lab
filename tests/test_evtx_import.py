@@ -1,5 +1,7 @@
 import hashlib
 import json
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -20,6 +22,45 @@ def xml_event(record=42, event=1, provider="Microsoft-Windows-Sysmon", fields=No
 
 
 class EvtxImportTests(unittest.TestCase):
+    def test_event_10_selects_process_access_and_preserves_original_mask(self):
+        fields = ('<Data Name="TargetImage">C:\\Windows\\System32\\lsass.exe</Data>'
+                  '<Data Name="GrantedAccess">0x1010</Data><Data Name="SourceImage">C:\\Lab\\probe.exe</Data>'
+                  '<Data Name="CallTrace">sample.dll+123</Data>')
+        xml = (f'<Events>{xml_event()}{xml_event(43, 10, fields=fields)}'
+               f'{xml_event(44, 10, fields="")}{xml_event(45, 10, provider="Other")}</Events>')
+        rows, summary = normalize_sysmon_xml(xml, '0' * 64, event_id=10)
+        self.assertEqual((summary['scanned'], summary['imported'], summary['skipped']), (4, 2, 2))
+        self.assertEqual(summary['missing_fields'], {'TargetImage': 1, 'GrantedAccess': 1})
+        row = rows[0]
+        self.assertEqual(row['EventID'], 10)
+        self.assertEqual(row['external_provenance']['record_id'], 43)
+        self.assertEqual(row['external_provenance']['record_index'], 2)
+        self.assertEqual(row['GrantedAccess'], '0x1010')
+        self.assertEqual(row['CallTrace'], 'sample.dll+123')
+        self.assertNotIn('GrantedAccess', rows[1])
+
+    def test_cli_rejects_unsupported_event_id_before_opening_input(self):
+        result = subprocess.run([sys.executable, '-m', 'detlab', 'import-evtx', '--event-id', '13',
+                                 '--input', 'missing.evtx', '--output', 'unused.jsonl'],
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn('invalid choice', result.stderr)
+
+    def test_lsass_case_scores_query_only_probe_as_fn_and_missing_mask_as_unknown(self):
+        from tools.run_lsass_evtx_case import run_case
+
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory)
+            report = run_case(output)
+            self.assertEqual(report['summary']['confusion_matrix'], {'TP': 1, 'TN': 2, 'FP': 1, 'FN': 1})
+            self.assertEqual(report['summary']['counts']['scored'], 5)
+            self.assertEqual(report['summary']['counts']['insufficient_data'], 1)
+            results = {row['raw_event']['external_provenance']['record_id']: row for row in report['events']}
+            self.assertEqual(results[3]['classification'], 'FP')
+            self.assertEqual(results[4]['classification'], 'FN')
+            self.assertIsNone(results[5]['classification'])
+            self.assertTrue((output / 'report.html').is_file())
+
     def test_case_reports_distinguish_false_negatives_from_unknown(self):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory)

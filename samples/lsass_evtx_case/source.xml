@@ -1,0 +1,85 @@
+<Events>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Sysmon"/>
+      <EventID>10</EventID>
+      <EventRecordID>1</EventRecordID>
+      <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+      <Computer>DETLAB-SYNTHETIC</Computer>
+    </System>
+    <EventData>
+      <Data Name="SourceImage">C:\Lab\reader.exe</Data>
+      <Data Name="TargetImage">C:\Windows\System32\lsass.exe</Data>
+      <Data Name="GrantedAccess">0x1410</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Sysmon"/>
+      <EventID>10</EventID>
+      <EventRecordID>2</EventRecordID>
+      <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+      <Computer>DETLAB-SYNTHETIC</Computer>
+    </System>
+    <EventData>
+      <Data Name="SourceImage">C:\Lab\monitor.exe</Data>
+      <Data Name="TargetImage">C:\Windows\System32\lsass.exe</Data>
+      <Data Name="GrantedAccess">0x1000</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Sysmon"/>
+      <EventID>10</EventID>
+      <EventRecordID>3</EventRecordID>
+      <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+      <Computer>DETLAB-SYNTHETIC</Computer>
+    </System>
+    <EventData>
+      <Data Name="SourceImage">C:\Lab\approved-scanner.exe</Data>
+      <Data Name="TargetImage">C:\Windows\System32\lsass.exe</Data>
+      <Data Name="GrantedAccess">0x1010</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Sysmon"/>
+      <EventID>10</EventID>
+      <EventRecordID>4</EventRecordID>
+      <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+      <Computer>DETLAB-SYNTHETIC</Computer>
+    </System>
+    <EventData>
+      <Data Name="SourceImage">C:\Lab\unapproved-probe.exe</Data>
+      <Data Name="TargetImage">C:\Windows\System32\lsass.exe</Data>
+      <Data Name="GrantedAccess">0x1000</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Sysmon"/>
+      <EventID>10</EventID>
+      <EventRecordID>5</EventRecordID>
+      <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+      <Computer>DETLAB-SYNTHETIC</Computer>
+    </System>
+    <EventData>
+      <Data Name="SourceImage">C:\Lab\reader.exe</Data>
+      <Data Name="TargetImage">C:\Windows\System32\lsass.exe</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Sysmon"/>
+      <EventID>10</EventID>
+      <EventRecordID>6</EventRecordID>
+      <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+      <Computer>DETLAB-SYNTHETIC</Computer>
+    </System>
+    <EventData>
+      <Data Name="SourceImage">C:\Lab\reader.exe</Data>
+      <Data Name="TargetImage">C:\Windows\System32\notlsass.exe</Data>
+      <Data Name="GrantedAccess">0x1410</Data>
+    </EventData>
+  </Event>
+</Events>

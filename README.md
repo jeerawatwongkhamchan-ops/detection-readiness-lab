@@ -2,7 +2,7 @@
 
 Test Windows detection rules and explain every decision in offline HTML and JSON.
 
-**Experimental portfolio/research tool.** 40 fixed rule profiles; packs up to 64 rules. It reads normalized JSONL, not EVTX or live telemetry. Some rules provide lifecycle visibility; a match is not proof of an attack. Local Detlab operators are not general Sigma support.
+**Experimental portfolio/research tool.** 40 fixed rule profiles and up to 64 rules per pack. Evaluation reads normalized JSONL. On Windows, `import-evtx` converts archived Sysmon Process Create events to that format. Some rules provide lifecycle visibility. Rule matches report observed behavior and require investigation to establish intent.
 
 ![Report preview](docs/screenshots/pack-overview.png)
 
@@ -38,8 +38,12 @@ The demo has16 synthetic events and2rules. Expected:12 source-covered,9 fully ev
 | Approved-activity FP stress set | `python -m tools.benign_benchmark` | Included 45 synthetic authorized scenarios | output/benign |
 | 40-rule pack / six lifecycle examples | `python -m tools.compare_final_pack` | Included synthetic samples | output/final-profiles-comparison/synthetic |
 | Optional public benchmark | `python -m tools.run_benchmark --fetch` | Downloads pinned public lab exports | output/public-benchmark |
+| Import a Windows archive | `python -m detlab import-evtx --input sample.evtx --output output/imported.jsonl` | Sysmon Event ID 1 in archived EVTX on Windows | output/imported.jsonl |
+| PowerShell FP/FN case study | `python -m tools.run_evtx_case` | Seven independently labeled synthetic Windows Event XML scenarios | output/evtx-case |
 
 Use the virtual environment's Python path shown above. The benign and benchmark tools regenerate their documented output folders. [Demo versus benchmark](docs/DEMO_AND_BENCHMARK.md) · [FP methodology](docs/BENIGN_VALIDATION.md).
+
+To go from a Sysmon archive to a PowerShell report, follow [Import EVTX and evaluate PowerShell](docs/EVTX_POWERSHELL.md).
 
 ## Use your own normalized events
 
@@ -60,7 +64,7 @@ The pinned3,362-event public emulation benchmark currently has100% source covera
 
 ## Limits
 
-40 narrowly defined profiles, including informational lifecycle rules. Several message parsers support restricted English renderings only.64 rules/pack,5,000 events/file,10 MiB/input. No EVTX import, live collection, general Sigma engine, automatic cross-event correlation or script execution. Use independently reviewed data before operational deployment.
+40 narrowly defined profiles, including informational lifecycle rules. Several message parsers support restricted English renderings only. Evaluation limits are 64 rules per pack, 5,000 events per file and 10 MiB per input. EVTX import is limited to archived Sysmon Event ID 1 on Windows. Live collection, general Sigma, automatic cross-event correlation and script execution are outside the current scope. Use independently reviewed data before operational deployment.
 
 ## Verify and contribute
 

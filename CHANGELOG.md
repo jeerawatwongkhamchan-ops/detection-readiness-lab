@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.37.0 — Sysmon EVTX import and PowerShell case study
+
+Import offline Sysmon Event ID 1 archives on Windows into normalized JSONL with source SHA256 and native record IDs. Compare the two PowerShell rules on seven independently labeled synthetic scenarios. CI covers the synthetic case on both OSes and the native EVTX import on Windows with a pinned public fixture.
+
 ## 0.36.0 — First-user workflows and FP stress validation
 
 RewriteREADME around offline demo, separate public benchmark with pinned downloader, add45 authorized synthetic scenarios with per-ruleFP denominators, and CI demo/benign/package gates. Preserve detection rules and limits;no production FPR claims.

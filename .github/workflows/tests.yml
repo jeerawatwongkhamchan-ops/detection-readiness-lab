@@ -27,6 +27,34 @@ jobs:
       - run: python -m unittest discover -s tests -v
       - run: python -m tools.run_demo --overwrite
       - run: python -m tools.benign_benchmark
+      - run: python -m tools.run_evtx_case
+      - name: Import archived Sysmon EVTX and evaluate PowerShell
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $directory = 'output/ci-evtx'
+          New-Item -ItemType Directory -Force $directory | Out-Null
+          $archive = Join-Path $directory 'sample.evtx'
+          $url = 'https://raw.githubusercontent.com/sbousseaden/EVTX-ATTACK-SAMPLES/4ceed2f4706daf601c212a8f91c113dd85349a2c/Execution/exec_sysmon_1_lolbin_rundll32_advpack_RegisterOCX.evtx'
+          Invoke-WebRequest -Uri $url -OutFile $archive -TimeoutSec 45
+          $sha = '6d5b52398a67b36c160ec22db8e027efbc3e40943075d2d79c748931bc8d9982'
+          if ((Get-Item -LiteralPath $archive).Length -ne 69632 -or (Get-FileHash -LiteralPath $archive).Hash -ne $sha) {
+            throw 'Pinned EVTX fixture verification failed'
+          }
+          $events = Join-Path $directory 'events.jsonl'
+          $summary = python -m detlab import-evtx --input $archive --output $events | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0 -or $summary.scanned -ne 2 -or $summary.imported -ne 2 -or $summary.source_sha256 -ne $sha) {
+            throw 'Unexpected EVTX import summary'
+          }
+          python -m detlab evaluate --rule rules/powershell_encoded_v2.yml --events $events --output "$directory/report"
+          if ($LASTEXITCODE -ne 0) { throw 'PowerShell evaluation failed' }
+          $report = Get-Content "$directory/report/report.json" -Raw | ConvertFrom-Json
+          if ($report.summary.counts.evaluated -ne 2 -or $report.summary.counts.matched -ne 0 -or $report.summary.counts.scored -ne 0) {
+            throw 'Unexpected result for public non-PowerShell process events'
+          }
+          if (($report.events.raw_event.external_provenance.record_id -join ',') -ne '16451,16452') {
+            throw 'Missing native EventRecordID provenance'
+          }
       - run: detlab evaluate --rule rules/powershell_encoded.yml --events samples/events.jsonl --labels samples/labels.json --output output/ci
       - run: detlab evaluate-pack --rules rules/powershell_encoded_v2.yml rules/lsass_access.yml --events samples/multi/events.jsonl --labels samples/multi/labels.json --output output/ci-pack
       - run: detlab evaluate --rule rules/registry_run.yml --events samples/registry/events.jsonl --output output/ci-registry

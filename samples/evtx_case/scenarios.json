@@ -1,0 +1,44 @@
+{
+  "1": {
+    "image": "powershell.exe",
+    "arguments": "-EncodedCommand {payload}",
+    "expected_positive": true,
+    "rationale": "The lab operator designated this long-switch encoded launch as an attack simulation. The payload only prints a marker."
+  },
+  "2": {
+    "image": "powershell.exe",
+    "arguments": "-enc {payload}",
+    "expected_positive": true,
+    "rationale": "The lab operator designated the short-switch launch as a second attack simulation."
+  },
+  "3": {
+    "image": "powershell.exe",
+    "arguments": "-EncodedCommand {payload}",
+    "expected_positive": false,
+    "rationale": "The lab operator preauthorized the same encoded launch for inventory automation. This record is intentionally indistinguishable from scenario 1 by the two rule fields."
+  },
+  "4": {
+    "image": "powershell.exe",
+    "arguments": "-Command \"Write-Output '-EncodedCommand is a startup option'\"",
+    "expected_positive": false,
+    "rationale": "An authorized documentation check prints the flag name as text inside a command body."
+  },
+  "5": {
+    "image": "pwsh.exe",
+    "arguments": "-EncodedCommand {payload}",
+    "expected_positive": true,
+    "rationale": "The lab study targets encoded launches across both PowerShell editions. This simulation uses PowerShell 7, outside the Windows PowerShell image constraint of both rules."
+  },
+  "6": {
+    "image": "powershell.exe",
+    "arguments": "-NoProfile -Command \"Write-Output OK\"",
+    "expected_positive": false,
+    "rationale": "An authorized interactive health check runs an ordinary PowerShell command."
+  },
+  "7": {
+    "image": "powershell.exe",
+    "arguments": null,
+    "expected_positive": true,
+    "rationale": "The lab scenario marks a simulated attack but deliberately withholds its command line from the telemetry."
+  }
+}

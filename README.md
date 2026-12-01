@@ -1,6 +1,6 @@
 # Detection Readiness Lab
 
-Test Windows detection rules and explain every decision in offline HTML and JSON.
+Upload Windows logs in a local web workspace and explain detection decisions with HTML and JSON evidence.
 
 **Experimental portfolio/research tool.** 40 fixed rule profiles and up to 64 rules per pack. Evaluation reads normalized JSONL. On Windows, `import-evtx` converts archived Sysmon Process Create (Event 1) or Process Access (Event 10) records to that format. Some rules provide lifecycle visibility. Rule matches report observed behavior and require investigation to establish intent.
 
@@ -8,14 +8,14 @@ Test Windows detection rules and explain every decision in offline HTML and JSON
 
 ## Start here — no external dataset needed
 
-Download or clone this repository and open a terminal in its root folder. Python 3.10+ is required. Installation downloads the Python dependency; running the demo afterwards is offline. No Node, web server or account is needed.
+Download or clone this repository and open a terminal in its root folder. Python 3.10+ is required. Installation downloads the Python dependency. The workspace then runs locally in your browser.
 
 Windows PowerShell:
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install .
-.\.venv\Scripts\python.exe -m tools.run_demo
+.\.venv\Scripts\python.exe -m detlab web
 ```
 
 Linux/macOS:
@@ -23,17 +23,22 @@ Linux/macOS:
 ```sh
 python3 -m venv .venv
 .venv/bin/python -m pip install .
-.venv/bin/python -m tools.run_demo
+.venv/bin/python -m detlab web
 ```
 
-Open **output/demo/report.html** in a browser. The adjacent report.json is for other programs. Repeat with `--overwrite` to replace that demo report deliberately. These commands require a source checkout; the wheel contains the runtime, while rules/samples/tools are supplied by the checkout or source archive.
+The browser opens at **http://127.0.0.1:8765**. On Windows, after installation you can double-click **Open Web.cmd** for subsequent launches. Choose rules, drop a `.jsonl` file, and results appear automatically. For `.evtx`, choose Sysmon Event 1 or 10 and click evaluate. The sample button demonstrates the workflow with included data. Optional independent label files enable TP/TN/FP/FN per rule.
 
-The demo has16 synthetic events and2rules. Expected:12 source-covered,9 fully evaluated,3 without an applicable rule,1 unresolved source and4 incomplete events (including the unresolved source). Missing evidence and missing labels stay visible. Filter FP to inspect authorized activity; expand a row to see the predicates and original event.
+The workspace displays event filters, predicate traces, original records, a full HTML report and a JSON download. Only the latest successful report is retained in memory, so download JSON before evaluating another file or closing the server. CLI workflows below continue to generate persistent offline reports. See the [Thai web guide](docs/WEB_WORKSPACE.md).
+
+These commands require a source checkout; the wheel contains the runtime and UI assets, while rules/samples/tools are supplied by the checkout or source archive. The server binds to the local loopback address. Use `--port 8766` if the default port is busy, or `--no-browser` to print the address without opening it.
+
+The sample demonstration has16 synthetic events and2rules. Expected:12 source-covered,9 fully evaluated,3 without an applicable rule,1 unresolved source and4 incomplete events (including the unresolved source). Missing evidence and missing labels stay visible. Filter FP to inspect authorized activity; expand a row to see the predicates and original event.
 
 ## Choose the right workflow
 
 | Workflow | Command after installation | Inputs | Output |
 |---|---|---|---|
+| Local web workspace | `python -m detlab web` | Drop JSONL or archived EVTX (Windows, Event 1/10) | In-browser analysis and JSON download |
 | First demo | `python -m tools.run_demo` | Included synthetic samples | output/demo |
 | Approved-activity FP stress set | `python -m tools.benign_benchmark` | Included 45 synthetic authorized scenarios | output/benign |
 | 40-rule pack / six lifecycle examples | `python -m tools.compare_final_pack` | Included synthetic samples | output/final-profiles-comparison/synthetic |
@@ -74,6 +79,6 @@ The pinned3,362-event public emulation benchmark currently has100% source covera
 .\.venv\Scripts\python.exe -m pip check
 ```
 
-Tests and the synthetic demos do not need downloaded logs or prior output. Browser checks additionally need Node and Playwright: [verification guide](docs/RELEASE_VALIDATION.md). GitHub Actions targets Windows/Ubuntu andPython 3.10/3.14; local results and remotely executed CI results are reported separately.
+Tests and the synthetic demos do not need downloaded logs or prior output. Browser checks additionally need Node and Playwright. Run `node tests/workspace_browser.cjs` to test the upload workflow with Chrome, or set `DETLAB_BROWSER=chromium` for Playwright's installed Chromium. See the [verification guide](docs/RELEASE_VALIDATION.md). GitHub Actions targets Windows/Ubuntu andPython 3.10/3.14; local results and remotely executed CI results are reported separately.
 
 [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE) · [Changelog](CHANGELOG.md) · [Thai walkthroughs](docs/DEVELOPMENT_HISTORY.md#learn-the-code-thai-walkthroughs) · [Development history](docs/DEVELOPMENT_HISTORY.md)

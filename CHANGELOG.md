@@ -1,8 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.38.0 — Local web workspace
 
-Add Windows EVTX import for Sysmon Process Access (`--event-id 10`), an independently labeled LSASS case study and a Windows CI check against a pinned public EVTX. Existing imports default to Sysmon Event ID 1.
+Add a local browser workspace for JSONL drag-and-drop, Windows EVTX Event 1/10 import, selection from 40 profiles and optional independent labels. Display per-rule quality metrics, filterable event evidence and predicate traces. Keep one report in memory and generate report views on demand. Add upload/API security checks, browser accessibility and responsive tests, a Windows launcher and a Thai walkthrough.
+
+Includes the Sysmon Process Access importer (`--event-id 10`), independently labeled LSASS case study and pinned public EVTX CI check added after 0.37.0. Imports default to Sysmon Event ID 1.
 
 ## 0.37.0 — Sysmon EVTX import and PowerShell case study
 

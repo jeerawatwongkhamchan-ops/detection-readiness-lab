@@ -268,6 +268,9 @@ jobs:
       - run: node tests/release_browser.cjs
         env:
           DETLAB_BROWSER: chromium
+      - run: node tests/workspace_browser.cjs
+        env:
+          DETLAB_BROWSER: chromium
 
   runtime-audit:
     runs-on: ubuntu-latest

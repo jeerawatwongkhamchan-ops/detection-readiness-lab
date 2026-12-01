@@ -30,7 +30,7 @@ class CliTests(unittest.TestCase):
         )
 
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(result.stdout.strip(), "detlab 0.37.0")
+        self.assertEqual(result.stdout.strip(), "detlab 0.38.0")
 
     def test_unknown_command_exits_two(self):
         result = subprocess.run(

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="detlab-token" content="__TOKEN__">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'">
+  <title>ตรวจ Log · Detection Readiness Lab</title>
+  <link rel="stylesheet" href="/workspace.css"><script src="/workspace.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">ข้ามไปส่วนตรวจ log</a>
+<aside class="sidebar" aria-label="พื้นที่ทำงาน">
+  <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">D/</span><span>Detection<br>Readiness Lab</span></a>
+  <p class="nav-caption">พื้นที่ทำงาน</p>
+  <a class="nav-item active" href="#main" aria-current="page">ตรวจ Log</a>
+  <a class="nav-item" href="#results">ผลการประเมิน</a>
+  <a class="nav-item" href="#guide">วิธีอ่านผล</a>
+  <div class="sidebar-foot"><span class="local-dot" aria-hidden="true"></span> ประมวลผลในเครื่องนี้<br><span class="muted">v__VERSION__ · Local workspace</span></div>
+</aside>
+<div class="workspace">
+<header class="topbar"><span>Detection Engineering <span class="slash">/</span> ตรวจหลักฐาน</span><span class="muted">JSONL · Sysmon EVTX</span></header>
+<main id="main">
+  <div class="page-heading"><div><h1>ตรวจ log และไล่ดูหลักฐาน</h1><p class="muted">วางไฟล์ เลือกกฎ แล้วดูว่าเหตุการณ์ไหนตรวจพบหรือยังขาดข้อมูล</p></div><button id="demo" type="button" class="secondary">ลองด้วยข้อมูลตัวอย่าง</button></div>
+  <div id="error" role="alert" tabindex="-1" hidden><strong>ประเมินไฟล์ไม่สำเร็จ</strong><p id="error-message"></p><a href="#log-file">กลับไปเลือกไฟล์</a></div>
+  <form id="upload-form" novalidate>
+    <div class="input-layout">
+      <section class="panel upload-panel" aria-labelledby="upload-title">
+        <div class="section-heading"><h2 id="upload-title">ไฟล์ Log</h2><span id="file-kind" class="muted">รอเลือกไฟล์</span></div>
+        <div id="drop-zone" class="drop-zone">
+          <span class="upload-mark" aria-hidden="true">↥</span><h3 id="file-name">วางไฟล์ log ที่นี่</h3>
+          <p id="file-meta" class="muted">JSONL สูงสุด 10 MiB · EVTX สูงสุด 64 MiB</p>
+          <label for="log-file" class="file-label">เลือกไฟล์จากเครื่อง</label>
+          <input id="log-file" type="file" accept=".jsonl,.evtx" aria-describedby="file-meta" class="file-input">
+        </div>
+        <div id="evtx-options" hidden><label for="event-id">Sysmon Event ID ที่ต้องการนำเข้า</label><select id="event-id"><option value="1">1 · Process Create — PowerShell</option><option value="10">10 · Process Access — LSASS</option></select><p id="evtx-support" class="muted">อ่าน EVTX ด้วย Windows Event Log</p></div>
+        <details class="label-options"><summary>เพิ่ม Ground truth เพื่อวัด TP / TN / FP / FN</summary><p class="muted">เลือก labels JSON ที่กำหนดคำตอบไว้ก่อนประเมิน รองรับ single-rule labels เมื่อเลือกหนึ่งกฎ และ pack labels เมื่อเลือกหลายกฎ</p><label for="labels-file">ไฟล์ Labels (ไม่บังคับ)</label><input id="labels-file" type="file" accept=".json"><button id="clear-labels" class="text-button" type="button">ล้าง Labels</button><p id="labels-name" class="muted">ยังไม่ได้เลือก labels</p></details>
+        <div class="run-row"><button id="run" class="primary" type="submit" disabled>ประเมิน Log</button><p id="status" role="status" aria-live="polite">เลือกกฎแล้ววางไฟล์เพื่อเริ่มประเมินอัตโนมัติ</p></div>
+      </section>
+      <section class="panel rule-panel" aria-labelledby="rule-title">
+        <div class="section-heading"><h2 id="rule-title">กฎที่ใช้ตรวจ</h2><span id="selected-count" class="count">กำลังโหลด</span></div>
+        <label for="rule-search" class="sr-only">ค้นหากฎ</label><input id="rule-search" type="search" placeholder="ค้นหากฎ หรือ Event ID…">
+        <div class="rule-actions"><button type="button" id="core-rules" class="text-button">PowerShell + LSASS</button><button type="button" id="all-rules" class="text-button">เลือกทั้งหมด</button><button type="button" id="no-rules" class="text-button">ล้าง</button></div>
+        <div id="rule-list" class="rule-list" role="group" aria-labelledby="rule-title"></div>
+        <p class="muted rule-note">แต่ละกฎจะประเมินเฉพาะชนิด log ที่รองรับ</p>
+      </section>
+    </div>
+  </form>
+  <section id="results" aria-labelledby="results-title">
+    <div class="results-heading"><div><h2 id="results-title">ผลการประเมิน</h2><p id="result-source" class="muted">ผลจะปรากฏที่นี่หลังวางไฟล์หรือทดลองข้อมูลตัวอย่าง</p></div><nav id="exports" aria-label="ส่งออกรายงาน" hidden><a id="html-report" target="_blank" rel="noopener" class="secondary">เปิดรายงาน HTML</a><a id="json-report" class="secondary">ดาวน์โหลด JSON</a></nav></div>
+    <div id="empty-state" class="empty-state"><span class="empty-symbol" aria-hidden="true">{ }</span><div><h3>เริ่มจากหลักฐานที่คุณมี</h3><p>เลือก PowerShell และ LSASS ไว้ให้แล้ว ลองไฟล์ของคุณหรือข้อมูลตัวอย่าง 16 เหตุการณ์</p></div></div>
+    <div id="result-content" hidden>
+      <dl class="stats"><div><dt>เหตุการณ์ทั้งหมด</dt><dd id="total">0</dd></div><div><dt>ประเมินได้</dt><dd id="evaluated">0</dd></div><div><dt>พบเงื่อนไขกฎ · MATCH</dt><dd id="matched" class="accent-number">0</dd></div><div><dt>ข้อมูลไม่ครบ · UNKNOWN</dt><dd id="incomplete">0</dd></div></dl>
+      <p id="coverage-note" class="muted"></p><p id="import-note" class="import-note" hidden></p>
+      <details class="rule-results" open><summary>ผลรายกฎและคุณภาพการตรวจ</summary><p class="muted">TP/TN/FP/FN แยกตามกฎ เมื่อไม่มี labels จะแสดง —</p><div class="table-scroll" tabindex="0" role="region" aria-label="ผลรายกฎ"><table><thead><tr><th>กฎ</th><th>ประเมินได้</th><th>Match</th><th>TP</th><th>TN</th><th>FP</th><th>FN</th><th>หลักฐาน</th></tr></thead><tbody id="rule-results-body"></tbody></table></div></details>
+      <div class="event-toolbar"><h3>เหตุการณ์และหลักฐาน</h3><div class="event-filters"><label class="sr-only" for="event-search">ค้นหาหลักฐาน</label><input id="event-search" type="search" placeholder="ค้นหา process, command, event…"><label class="sr-only" for="outcome">กรองผล</label><select id="outcome"><option value="all">ทุกเหตุการณ์</option><option value="matched">MATCH</option><option value="incomplete">UNKNOWN / ข้อมูลไม่ครบ</option><option value="no_match">NO MATCH</option><option value="unsupported">ไม่มีกฎรองรับ</option><option>TP</option><option>TN</option><option>FP</option><option>FN</option></select></div></div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="เหตุการณ์ log"><table class="events-table"><thead><tr><th>เหตุการณ์ / Event ID</th><th>Process / หลักฐาน</th><th>ผลการตรวจ</th><th>รายละเอียด</th></tr></thead><tbody id="event-body"></tbody></table></div>
+      <p id="no-events" class="empty-state" hidden>ไม่พบเหตุการณ์ตามตัวกรองนี้ ลองเปลี่ยนคำค้นหาหรือเลือกทุกเหตุการณ์</p>
+      <div class="pagination"><span id="visible-count" role="status" aria-live="polite"></span><div><button id="previous" type="button" class="secondary">ก่อนหน้า</button><button id="next" type="button" class="secondary">ถัดไป</button></div></div>
+    </div>
+  </section>
+  <aside id="guide" class="guide"><h2>อ่านผลอย่างไร</h2><p><strong>MATCH</strong> หมายถึงหลักฐานตรงเงื่อนไขกฎ ให้ตรวจบริบทและการอนุญาตต่อ · <strong>UNKNOWN</strong> หมายถึงยังขาดข้อมูลที่ใช้ตัดสิน · ตัวเลข TP/TN/FP/FN ต้องมี labels กำกับ</p><p class="muted">รายงานล่าสุดอยู่ในหน่วยความจำจนกว่าจะประเมินสำเร็จครั้งใหม่หรือปิดโปรแกรม ดาวน์โหลด JSON เพื่อเก็บหลักฐานก่อนปิด</p></aside>
+</main><footer>Detection Readiness Lab <span>Local workspace · v__VERSION__</span></footer>
+</div>
+</body></html>

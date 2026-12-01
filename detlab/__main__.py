@@ -29,6 +29,10 @@ def main(argv: list[str] | None = None) -> int:
         version=f"%(prog)s {__version__}",
     )
     commands = parser.add_subparsers(dest="command")
+    web_parser = commands.add_parser("web", help="Open the local log upload workspace")
+    web_parser.add_argument("--project", type=Path, default=Path.cwd(), help="Checkout containing rules/ and samples/")
+    web_parser.add_argument("--port", type=int, default=8765, help="Local port (default: 8765)")
+    web_parser.add_argument("--no-browser", action="store_true", help="Print the address without opening a browser")
     inspect_parser = commands.add_parser("inspect", help="Read and list JSONL log events")
     inspect_parser.add_argument("--events", type=Path, required=True, help="Path to a JSONL log file")
     evtx_parser = commands.add_parser("import-evtx", help="Convert archived Sysmon Event 1 or 10 to JSONL on Windows")
@@ -57,6 +61,16 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command is None:
         parser.print_help()
+        return 0
+
+    if args.command == "web":
+        from detlab.web import serve
+        try:
+            if not 0 <= args.port <= 65535:
+                parser.error("--port must be between 0 and 65535")
+            serve(args.project, args.port, not args.no_browser)
+        except (OSError, ValueError) as error:
+            parser.error(safe_text(error))
         return 0
 
     if args.command == "import-evtx":

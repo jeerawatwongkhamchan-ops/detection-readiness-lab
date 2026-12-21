@@ -1,5 +1,6 @@
 include requirements.txt requirements-dev.txt CHANGELOG.md CONTRIBUTING.md
 include *.cmd
+include requirements-windows-build.txt tools/build_windows_exe.py tools/portable_entry.py tools/smoke_windows_exe.py
 include samples/events.jsonl samples/labels.json samples/SCENARIOS.md
 include rules/powershell_encoded.yml
 include tools/browser/package.json tools/browser/package-lock.json

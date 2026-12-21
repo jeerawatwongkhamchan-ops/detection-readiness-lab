@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.39.0 — Portable Windows executable
+
+Bundle the local web workspace as a single Windows x64 EXE. Check stable GitHub Releases for compatible updates, verify the GitHub asset digest and launch the verified executable from a user-local cache. Build and smoke-test the executable in CI.
 
 The Windows launcher checks the official GitHub repository for fast-forward updates before opening the local web workspace. It keeps launching the installed version when an update is unavailable or requires manual intervention. Pass `--no-update` to skip the check.
 

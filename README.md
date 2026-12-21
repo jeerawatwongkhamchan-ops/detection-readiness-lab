@@ -8,6 +8,8 @@ Upload Windows logs in a local web workspace and explain detection decisions wit
 
 ## Start here — no external dataset needed
 
+**Windows x64:** Open [GitHub Releases](https://github.com/jeerawatwongkhamchan-ops/detection-readiness-lab/releases/latest), download `DetectionReadinessLab-Windows-x64.exe`, then double-click it. The EXE includes the Python runtime, rules, and web assets. The launcher checks for newer stable releases and verifies downloads using GitHub's SHA-256 digest. See the [Windows executable guide](docs/WINDOWS_EXE.md).
+
 Download or clone this repository and open a terminal in its root folder. Python 3.10+ is required. Installation downloads the Python dependency. The workspace then runs locally in your browser.
 
 Windows PowerShell:

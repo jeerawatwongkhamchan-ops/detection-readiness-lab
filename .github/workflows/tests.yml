@@ -292,3 +292,21 @@ jobs:
           python-version: '3.14'
       - run: python -m pip install build==1.6.1
       - run: python -m build
+
+  windows-exe:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
+          architecture: x64
+      - run: python -m pip install -r requirements-windows-build.txt
+      - run: python -m tools.build_windows_exe
+      - run: python -m tools.smoke_windows_exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DetectionReadinessLab-Windows-x64
+          path: output/windows-release/DetectionReadinessLab-Windows-x64.exe
+          if-no-files-found: error

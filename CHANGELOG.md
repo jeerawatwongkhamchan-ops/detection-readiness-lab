@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+The Windows launcher checks the official GitHub repository for fast-forward updates before opening the local web workspace. It keeps launching the installed version when an update is unavailable or requires manual intervention. Pass `--no-update` to skip the check.
+
 ## 0.38.0 — Local web workspace
 
 Add a local browser workspace for JSONL drag-and-drop, Windows EVTX Event 1/10 import, selection from 40 profiles and optional independent labels. Display per-rule quality metrics, filterable event evidence and predicate traces. Keep one report in memory and generate report views on demand. Add upload/API security checks, browser accessibility and responsive tests, a Windows launcher and a Thai walkthrough.

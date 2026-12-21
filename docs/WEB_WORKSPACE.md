@@ -8,6 +8,10 @@
 .\.venv\Scripts\python.exe -m detlab web
 ```
 
+`Open Web.cmd` ตรวจอัปเดตก่อนเปิดเว็บถ้าโปรเจกต์ดาวน์โหลดด้วย `git clone` จาก repository ทางการและอยู่บน branch `main` โปรแกรมใช้ Git แบบ fast-forward และปกป้องไฟล์ในเครื่อง หากออฟไลน์ มีโค้ดที่แก้ค้างไว้ หรืออัปเดตต้องเปลี่ยน dependencies โปรแกรมจะแจ้งในหน้าต่างตัวเปิดแล้วเปิดเวอร์ชันในเครื่องต่อ [Git fast-forward](https://git-scm.com/docs/git-merge#_fast_forward_merge)
+
+หากต้องการเปิดทันทีโดยข้ามการตรวจ GitHub ให้ใช้ `& '.\Open Web.cmd' --no-update` ใน PowerShell หรือใช้คำสั่ง `detlab web` ด้านบน สำหรับรุ่นที่มี dependencies เปลี่ยน ให้บันทึกงานในเครื่อง แล้วอัปเดตด้วย `git pull --ff-only` และรัน `.\.venv\Scripts\python.exe -m pip install .` อีกครั้ง
+
 หน้าเว็บอยู่ที่ `http://127.0.0.1:8765` ปิดโปรแกรมด้วย Ctrl+C ในหน้าต่างที่รัน หากพอร์ตถูกใช้แล้ว ให้ระบุ `--port 8766` หรือพอร์ตที่ว่าง ข้อมูลประเมินประมวลผลบนเครื่องที่เปิด workspace การนำเข้า EVTX ต้องเปิดโปรแกรมบน Windows ส่วน JSONL ใช้ได้บนระบบที่ Python รองรับ
 
 ## ทดลองครั้งแรก

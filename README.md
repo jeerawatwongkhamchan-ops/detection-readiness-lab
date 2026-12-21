@@ -26,7 +26,7 @@ python3 -m venv .venv
 .venv/bin/python -m detlab web
 ```
 
-The browser opens at **http://127.0.0.1:8765**. On Windows, after installation you can double-click **Open Web.cmd** for subsequent launches. Choose rules, drop a `.jsonl` file, and results appear automatically. For `.evtx`, choose Sysmon Event 1 or 10 and click evaluate. The sample button demonstrates the workflow with included data. Optional independent label files enable TP/TN/FP/FN per rule.
+The browser opens at **http://127.0.0.1:8765**. On Windows, after installation you can double-click **Open Web.cmd**. For a Git clone of the official repository on `main`, this launcher checks GitHub and applies compatible fast-forward updates before it opens the browser. Offline launches use the current checkout. To open without an update check, run `& '.\Open Web.cmd' --no-update` in PowerShell. Choose rules, drop a `.jsonl` file, and results appear automatically. For `.evtx`, choose Sysmon Event 1 or 10 and click evaluate. The sample button demonstrates the workflow with included data. Optional independent label files enable TP/TN/FP/FN per rule.
 
 The workspace displays event filters, predicate traces, original records, a full HTML report and a JSON download. Only the latest successful report is retained in memory, so download JSON before evaluating another file or closing the server. CLI workflows below continue to generate persistent offline reports. See the [Thai web guide](docs/WEB_WORKSPACE.md).
 

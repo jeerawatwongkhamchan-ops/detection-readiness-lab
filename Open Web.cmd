@@ -5,5 +5,5 @@ if not exist ".venv\Scripts\python.exe" (
   pause
   exit /b 1
 )
-".venv\Scripts\python.exe" -m detlab web
+".venv\Scripts\python.exe" -m detlab.launcher %*
 if errorlevel 1 pause
